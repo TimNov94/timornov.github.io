@@ -1,0 +1,41 @@
+{
+  "wildlife": {
+    "cover": "gelada-5.jpg",
+    "description": {
+      "en": "Wildlife photography by Timor Novoselsky, from the gelada of the Ethiopian highlands to the smallest insects.",
+      "de": "Wildtierfotografie von Timor Novoselsky, von den Dscheladas im äthiopischen Hochland bis zu den kleinsten Insekten."
+    },
+    "filters": [
+      { "id": "birds", "en": "Birds", "de": "Vögel" },
+      { "id": "mammals", "en": "Mammals", "de": "Säugetiere" },
+      { "id": "macro", "en": "Macro & Insects", "de": "Makro & Insekten" }
+    ]
+  },
+  "landscapes": {
+    "cover": "oeschinensee-1.jpg",
+    "description": {
+      "en": "Landscape photography by Timor Novoselsky: the Swiss Alps, lakes, forests and the city of Bern.",
+      "de": "Landschaftsfotografie von Timor Novoselsky: Schweizer Alpen, Seen, Wälder und die Stadt Bern."
+    },
+    "filters": [
+      { "id": "mountains", "en": "Mountains", "de": "Berge" },
+      { "id": "lakes", "en": "Lakes & Rivers", "de": "Seen & Flüsse" },
+      { "id": "forests", "en": "Forests & Valleys", "de": "Wälder & Täler" },
+      { "id": "cityscape", "en": "Cityscape", "de": "Stadtansichten" }
+    ]
+  },
+  "culture": {
+    "cover": "ethiopia-9.jpg",
+    "description": {
+      "en": "People and culture photography by Timor Novoselsky: portraits, rituals and daily life.",
+      "de": "Fotografien von Menschen und Kulturen von Timor Novoselsky: Porträts, Rituale und Alltag."
+    },
+    "filters": [
+      { "id": "portraits", "en": "Portraits", "de": "Porträts" },
+      { "id": "festivals", "en": "Festivals", "de": "Feste" },
+      { "id": "street", "en": "Street", "de": "Strassenfotografie" },
+      { "id": "daily-life", "en": "Daily Life", "de": "Alltag" },
+      { "id": "artisans", "en": "Artisans", "de": "Kunsthandwerk" }
+    ]
+  }
+}

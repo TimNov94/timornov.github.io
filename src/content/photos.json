@@ -1,0 +1,855 @@
+{
+  "landscapes": [
+    {
+      "file": "adelboden-1.jpg",
+      "tags": [
+        "mountains"
+      ],
+      "title": {
+        "en": "Adelboden, Bernese Oberland",
+        "de": "Adelboden, Berner Oberland"
+      },
+      "caption": {
+        "en": "Alpine slopes and dramatic peaks above the Engstligental valley.",
+        "de": "Alpine Hänge und markante Gipfel über dem Engstligental."
+      }
+    },
+    {
+      "file": "adelboden-2.jpg",
+      "tags": [
+        "mountains"
+      ],
+      "home": "tall",
+      "title": {
+        "en": "Adelboden Highlands",
+        "de": "Adelboden Hochland"
+      },
+      "caption": {
+        "en": "Expansive mountain vistas and quiet alpine pastures in Adelboden.",
+        "de": "Weite Bergpanoramen und stille Alpwiesen in Adelboden."
+      }
+    },
+    {
+      "file": "adelboden-3.jpg",
+      "tags": [
+        "mountains",
+        "forests"
+      ],
+      "title": {
+        "en": "Adelboden Valley",
+        "de": "Adelbodner Tal"
+      },
+      "caption": {
+        "en": "Mist and morning light weaving through the valleys of Adelboden.",
+        "de": "Nebel und Morgenlicht in den Tälern von Adelboden."
+      }
+    },
+    {
+      "file": "bietschhorn-1.jpg",
+      "tags": [
+        "mountains"
+      ],
+      "title": {
+        "en": "Bietschhorn",
+        "de": "Bietschhorn"
+      },
+      "caption": {
+        "en": "Majestic alpine peak rising above the Valais wilderness.",
+        "de": "Majestätischer Alpengipfel über der Wildnis des Wallises."
+      }
+    },
+    {
+      "file": "bietschhorn-2.jpg",
+      "tags": [
+        "mountains"
+      ],
+      "title": {
+        "en": "Bietschhorn Ridge",
+        "de": "Bietschhorngrat"
+      },
+      "caption": {
+        "en": "High altitude ridge bathed in ethereal mountain light.",
+        "de": "Hochalpiner Grat im ätherischen Licht der Berge."
+      }
+    },
+    {
+      "file": "buerchen.jpg",
+      "tags": [
+        "mountains",
+        "forests"
+      ],
+      "title": {
+        "en": "Bürchen",
+        "de": "Bürchen"
+      },
+      "caption": {
+        "en": "Tranquil mountain village framed by larch forests.",
+        "de": "Ruhiges Bergdorf, umrahmt von duftenden Lärchenwäldern."
+      }
+    },
+    {
+      "file": "creux-du-van-1.jpg",
+      "tags": [
+        "mountains"
+      ],
+      "home": "hero",
+      "title": {
+        "en": "Creux du Van",
+        "de": "Creux du Van"
+      },
+      "caption": {
+        "en": "Dramatic natural rock cirque carved by ancient ice.",
+        "de": "Dramatischer natürlicher Felsenkessel aus der Eiszeit."
+      }
+    },
+    {
+      "file": "creux-du-van-2.jpg",
+      "tags": [
+        "mountains",
+        "forests"
+      ],
+      "title": {
+        "en": "Creux du Van Cliff",
+        "de": "Creux du Van Klippe"
+      },
+      "caption": {
+        "en": "Panoramic precipice overlooking Jura forest canopies.",
+        "de": "Spektakuläre Aussicht über die Weiten des Juras."
+      }
+    },
+    {
+      "file": "dossenhuette-1.jpg",
+      "tags": [
+        "mountains"
+      ],
+      "title": {
+        "en": "Dossen-Hütte",
+        "de": "Dossenhütte"
+      },
+      "caption": {
+        "en": "High alpine refuge overlooking pristine glacier views.",
+        "de": "Hochalpine Schutzhütte mit Blick auf ewiges Gletschereis."
+      }
+    },
+    {
+      "file": "dossenhuette-2.jpg",
+      "tags": [
+        "mountains"
+      ],
+      "home": "tall",
+      "title": {
+        "en": "Dossen Horizon",
+        "de": "Dossen Horizont"
+      },
+      "caption": {
+        "en": "Solitary ridge path reaching toward the cloud line.",
+        "de": "Einsamer Gratweg nahe am Saum der Wolken."
+      }
+    },
+    {
+      "file": "gantrisch-1.jpg",
+      "tags": [
+        "mountains"
+      ],
+      "title": {
+        "en": "Gantrisch",
+        "de": "Gantrisch"
+      },
+      "caption": {
+        "en": "Rolling pre-Alpine crests under soft atmospheric haze.",
+        "de": "Sanfte Voralpenkämme im weichen Dunst des Morgenlichts."
+      }
+    },
+    {
+      "file": "gantrisch-2.jpg",
+      "tags": [
+        "mountains"
+      ],
+      "title": {
+        "en": "Gantrisch Summit",
+        "de": "Gantrisch Gipfel"
+      },
+      "caption": {
+        "en": "Golden sunset light glowing over Bernese mountain peaks.",
+        "de": "Goldenes Abendlicht über den Berner Alpen."
+      }
+    },
+    {
+      "file": "gantrisch-3.jpg",
+      "tags": [
+        "lakes",
+        "mountains"
+      ],
+      "title": {
+        "en": "Gantrisch Lake",
+        "de": "Gantrischsee"
+      },
+      "caption": {
+        "en": "Mirror-still alpine waters reflecting silent crags.",
+        "de": "Spiegelglattes Bergwasser vor stillen Felswänden."
+      }
+    },
+    {
+      "file": "loetschenpass.jpg",
+      "tags": [
+        "mountains"
+      ],
+      "title": {
+        "en": "Lötschenpass",
+        "de": "Lötschenpass"
+      },
+      "caption": {
+        "en": "Historic mountain pass nestled among glacial fields.",
+        "de": "Historischer Alpenübergang inmitten von Gletscherfeldern."
+      }
+    },
+    {
+      "file": "moosalp.jpg",
+      "tags": [
+        "mountains"
+      ],
+      "title": {
+        "en": "Moosalp",
+        "de": "Moosalp"
+      },
+      "caption": {
+        "en": "Highland pasture offering sweeping views of four-thousanders.",
+        "de": "Weite Hochebene mit Blick auf die Walliser Viertausender."
+      }
+    },
+    {
+      "file": "oeschinensee-1.jpg",
+      "tags": [
+        "lakes",
+        "mountains"
+      ],
+      "title": {
+        "en": "Oeschinensee",
+        "de": "Oeschinensee"
+      },
+      "caption": {
+        "en": "Pristine glacier-fed lake cradled by towering limestone walls.",
+        "de": "Kristallklarer Bergsee, eingerahmt von steilen Kalksteinwänden."
+      }
+    },
+    {
+      "file": "oeschinensee-2.jpg",
+      "tags": [
+        "lakes",
+        "mountains"
+      ],
+      "title": {
+        "en": "Oeschinensee Reflections",
+        "de": "Spiegelungen am Oeschinensee"
+      },
+      "caption": {
+        "en": "Still alpine waters mirroring the rugged peaks of the Blüemlisalp.",
+        "de": "Stilles Bergwasser mit den gespiegelten Gipfeln der Blüemlisalp."
+      }
+    },
+    {
+      "file": "lake-brienz.jpg",
+      "tags": [
+        "lakes",
+        "mountains"
+      ],
+      "home": "hero",
+      "title": {
+        "en": "Lake Brienz",
+        "de": "Brienzersee"
+      },
+      "caption": {
+        "en": "Deep turquoise alpine waters surrounded by steep wooded mountainsides.",
+        "de": "Tieftürkises Bergwasser, umgeben von steilen bewaldeten Hängen."
+      }
+    },
+    {
+      "file": "lenk-simmental.jpg",
+      "tags": [
+        "mountains",
+        "forests"
+      ],
+      "home": "tall",
+      "title": {
+        "en": "Lenk im Simmental",
+        "de": "Lenk im Simmental"
+      },
+      "caption": {
+        "en": "Lush alpine valley framed by the Wildstrubel massif in the Bernese Oberland.",
+        "de": "Grünes Alpental vor dem Wildstrubel-Massiv im Berner Oberland."
+      }
+    },
+    {
+      "file": "jura.jpg",
+      "tags": [
+        "forests",
+        "mountains"
+      ],
+      "title": {
+        "en": "Swiss Jura",
+        "de": "Schweizer Jura"
+      },
+      "caption": {
+        "en": "Rolling wooded ridges and open pastures across the Jura mountains.",
+        "de": "Bewaldete Höhenzüge und weite Jurawiesen."
+      }
+    },
+    {
+      "file": "moleson.jpg",
+      "tags": [
+        "mountains"
+      ],
+      "home": "hero",
+      "title": {
+        "en": "Le Moléson, Fribourg",
+        "de": "Le Moléson, Freiburg"
+      },
+      "caption": {
+        "en": "Sweeping pre-Alpine ridge views from the summit of Le Moléson.",
+        "de": "Weitreichender Blick über die Freiburger Voralpen vom Gipfel des Moléson."
+      }
+    },
+    {
+      "file": "morgins.jpg",
+      "tags": [
+        "mountains",
+        "forests"
+      ],
+      "title": {
+        "en": "Morgins, Valais",
+        "de": "Morgins, Wallis"
+      },
+      "caption": {
+        "en": "Quiet alpine trails and forested slopes in the Portes du Soleil region.",
+        "de": "Stille Bergpfade und bewaldete Hänge in den Walliser Alpen."
+      }
+    },
+    {
+      "file": "valais-1.jpg",
+      "tags": [
+        "mountains"
+      ],
+      "title": {
+        "en": "Valais Alps",
+        "de": "Walliser Alpen"
+      },
+      "caption": {
+        "en": "Towering four-thousand-meter peaks under crisp high-altitude skies.",
+        "de": "Aufragende Viertausender unter klarem Hochgebirgshimmel."
+      }
+    },
+    {
+      "file": "valais-2.jpg",
+      "tags": [
+        "mountains"
+      ],
+      "title": {
+        "en": "Valais High Ridge",
+        "de": "Walliser Höhenweg"
+      },
+      "caption": {
+        "en": "Dramatic alpine ridges and glacial valleys in the heart of Valais.",
+        "de": "Dramatische Bergkämme und Gletschertäler im Herzen des Wallises."
+      }
+    },
+    {
+      "file": "ticino.jpg",
+      "tags": [
+        "mountains",
+        "forests"
+      ],
+      "title": {
+        "en": "Ticino Valleys",
+        "de": "Tessiner Täler"
+      },
+      "caption": {
+        "en": "Southern alpine light and rugged stone textures in canton Ticino.",
+        "de": "Südalpines Licht und raue Felsstrukturen im Kanton Tessin."
+      }
+    },
+    {
+      "file": "lucerne.jpg",
+      "tags": [
+        "lakes",
+        "cityscape",
+        "mountains"
+      ],
+      "home": "hero",
+      "title": {
+        "en": "Lucerne & Lake Views",
+        "de": "Luzern & Vierwaldstättersee"
+      },
+      "caption": {
+        "en": "Calm waters and alpine silhouettes framing the historic heart of Lucerne.",
+        "de": "Ruhiges Wasser und alpine Silhouetten rund um das historische Luzern."
+      }
+    },
+    {
+      "file": "sweden.jpg",
+      "tags": [
+        "lakes",
+        "forests"
+      ],
+      "title": {
+        "en": "Nordic Wilderness, Sweden",
+        "de": "Nordische Wildnis, Schweden"
+      },
+      "caption": {
+        "en": "Expansive northern horizons and tranquil waters in the Swedish countryside.",
+        "de": "Weite Horizonte und stille Gewässer in der schwedischen Natur."
+      }
+    },
+    {
+      "file": "schwarzwasser-1.jpg",
+      "tags": [
+        "forests",
+        "lakes"
+      ],
+      "title": {
+        "en": "Schwarzwasserbrücke",
+        "de": "Schwarzwasserbrücke"
+      },
+      "caption": {
+        "en": "Arching historic bridge spanning a deep wooded canyon.",
+        "de": "Historische Bogenbrücke über einer bewaldeten Schlucht."
+      }
+    },
+    {
+      "file": "schwarzwasser-2.jpg",
+      "tags": [
+        "lakes",
+        "forests"
+      ],
+      "title": {
+        "en": "Schwarzwasser Gorge",
+        "de": "Schwarzwasserschlucht"
+      },
+      "caption": {
+        "en": "Wild river carving through lush green sandstone cliffs.",
+        "de": "Wilder Flusslauf durch farnbewachsene Sandsteinfelsen."
+      }
+    },
+    {
+      "file": "schwarzwasser-3.jpg",
+      "tags": [
+        "lakes",
+        "forests"
+      ],
+      "home": "tall",
+      "title": {
+        "en": "Schwarzwasser Canyon",
+        "de": "Schwarzwassercanyon"
+      },
+      "caption": {
+        "en": "Filtered autumn rays illuminating pristine river stones.",
+        "de": "Herbstliches Lichtspiel auf geschliffenen Flusssteinen."
+      }
+    },
+    {
+      "file": "schwarzwasser-4.jpg",
+      "tags": [
+        "lakes",
+        "forests"
+      ],
+      "title": {
+        "en": "Schwarzwasser Stream",
+        "de": "Schwarzwasserbach"
+      },
+      "caption": {
+        "en": "Cascading torrents winding through timeless rock formations.",
+        "de": "Schäumende Kaskaden durch uralte Felsformationen."
+      }
+    },
+    {
+      "file": "schwarzwasser-5.jpg",
+      "tags": [
+        "forests",
+        "lakes"
+      ],
+      "title": {
+        "en": "Schwarzwasser Trail",
+        "de": "Schwarzwasserpfad"
+      },
+      "caption": {
+        "en": "Solitary forest pathway along the roaring riverbank.",
+        "de": "Einsamer Waldweg entlang des rauschenden Wassers."
+      }
+    },
+    {
+      "file": "schwarzwasser-6.jpg",
+      "tags": [
+        "forests",
+        "lakes"
+      ],
+      "title": {
+        "en": "Schwarzwasser Cliff",
+        "de": "Schwarzwasserwand"
+      },
+      "caption": {
+        "en": "Monolithic rock wall standing sentinel over the waters.",
+        "de": "Monolithische Felswand im Schatten der Schlucht."
+      }
+    },
+    {
+      "file": "aletsch-glacier.jpg",
+      "tags": [
+        "mountains"
+      ],
+      "home": "hero",
+      "title": {
+        "en": "Aletsch Glacier",
+        "de": "Aletschgletscher"
+      },
+      "caption": {
+        "en": "Great ice stream carved into the heart of the Swiss Alps.",
+        "de": "Der grosse Eisstrom im Herzen der Schweizer Alpen."
+      }
+    },
+    {
+      "file": "bremgartenwald.jpg",
+      "tags": [
+        "forests"
+      ],
+      "title": {
+        "en": "Bremgartenwald, Bern",
+        "de": "Bremgartenwald, Bern"
+      },
+      "caption": {
+        "en": "Soft light filtering through the tranquil canopy of Bremgarten Forest.",
+        "de": "Sanftes Licht unter dem ruhigen Blätterdach des Bremgartenwaldes."
+      }
+    },
+    {
+      "file": "bern-1.jpg",
+      "tags": [
+        "cityscape"
+      ],
+      "home": "tall",
+      "title": {
+        "en": "Bern",
+        "de": "Bern"
+      },
+      "caption": {
+        "en": "Classic sandstone architecture framed by the Alpine horizon.",
+        "de": "Klassische Sandsteinarchitektur vor dem alpinen Horizont."
+      }
+    },
+    {
+      "file": "bern-2.jpg",
+      "tags": [
+        "cityscape",
+        "lakes"
+      ],
+      "home": "hero",
+      "title": {
+        "en": "Bern Skyline",
+        "de": "Bern Panorama"
+      },
+      "caption": {
+        "en": "Historic rooftops and river bend in morning light.",
+        "de": "Historische Dächerlandschaft und Aareschlaufe im Frühlicht."
+      }
+    },
+    {
+      "file": "bern-3.jpg",
+      "tags": [
+        "cityscape"
+      ],
+      "title": {
+        "en": "Bern Old Town",
+        "de": "Bern Altstadt"
+      },
+      "caption": {
+        "en": "Timeless arcades and cobblestone alleyways.",
+        "de": "Zeitlose Lauben und Kopfsteinpflastergassen."
+      }
+    },
+    {
+      "file": "bern-4.jpg",
+      "tags": [
+        "forests"
+      ],
+      "title": {
+        "en": "Bern Countryside",
+        "de": "Berner Umgebung"
+      },
+      "caption": {
+        "en": "Gentle rolling hills surrounding the federal capital.",
+        "de": "Sanfte Hügellandschaften rund um die Bundesstadt."
+      }
+    },
+    {
+      "file": "bern-5.jpg",
+      "tags": [
+        "cityscape"
+      ],
+      "title": {
+        "en": "Bern Architecture",
+        "de": "Berner Architektur"
+      },
+      "caption": {
+        "en": "Evening atmosphere across the historic streets and rooftops of Bern.",
+        "de": "Abendstimmung über den historischen Gassen und Dächern von Bern."
+      }
+    },
+    {
+      "file": "bern-6.jpg",
+      "tags": [
+        "cityscape",
+        "lakes"
+      ],
+      "title": {
+        "en": "Aare & Old Town, Bern",
+        "de": "Aare & Altstadt, Bern"
+      },
+      "caption": {
+        "en": "The turquoise waters of the Aare curving around the old town of Bern.",
+        "de": "Das türkisfarbene Wasser der Aare rund um die Berner Altstadt."
+      }
+    }
+  ],
+  "wildlife": [
+    {
+      "file": "gelada-1.jpg",
+      "tags": [
+        "mammals"
+      ],
+      "title": {
+        "en": "Young Gelada, Simien Mountains",
+        "de": "Junger Dschelada, Simien-Gebirge"
+      },
+      "caption": {
+        "en": "An infant Gelada baboon clinging closely to its mother in the Ethiopian highlands.",
+        "de": "Ein junger Blutbrustpavian klammert sich im äthiopischen Hochland an seine Mutter."
+      }
+    },
+    {
+      "file": "gelada-2.jpg",
+      "tags": [
+        "mammals"
+      ],
+      "title": {
+        "en": "Gelada Foraging, Ethiopia",
+        "de": "Grasender Dschelada, Äthiopien"
+      },
+      "caption": {
+        "en": "Close-up profile of a Gelada grazing on fresh highland grass.",
+        "de": "Nahaufnahme eines Blutbrustpavians beim Grasen auf den Hochlandwiesen."
+      }
+    },
+    {
+      "file": "gelada-3.jpg",
+      "tags": [
+        "mammals"
+      ],
+      "title": {
+        "en": "Gelada Troop at the Cliff Edge",
+        "de": "Dschelada-Herde an der Klippe"
+      },
+      "caption": {
+        "en": "A family troop of Gelada baboons gathered along a steep escarpment in the Simien Mountains.",
+        "de": "Eine Gruppe von Blutbrustpavianen am Rande einer steilen Klippe im Simien-Gebirge."
+      }
+    },
+    {
+      "file": "gelada-4.jpg",
+      "tags": [
+        "mammals"
+      ],
+      "title": {
+        "en": "Sentinels in the Highland Tree",
+        "de": "Wächter im Hochlandbaum"
+      },
+      "caption": {
+        "en": "Gelada baboons perched in a solitary wind-sculpted tree above the plateau.",
+        "de": "Blutbrustpaviane auf einem vom Wind geformten Baum über dem Hochplateau."
+      }
+    },
+    {
+      "file": "gelada-5.jpg",
+      "tags": [
+        "mammals"
+      ],
+      "title": {
+        "en": "Portrait in the Mist, Ethiopia",
+        "de": "Porträt im Bergnebel, Äthiopien"
+      },
+      "caption": {
+        "en": "Intimate portrait of a Gelada baboon emerging from the cool mountain fog.",
+        "de": "Ausdrucksstarkes Porträt eines Dscheladas im dichten Hochlandnebel."
+      }
+    },
+    {
+      "file": "insect-meskel-flower.jpg",
+      "tags": [
+        "macro"
+      ],
+      "title": {
+        "en": "Highland Pollinator, Ethiopia",
+        "de": "Bestäuber im Hochland, Äthiopien"
+      },
+      "caption": {
+        "en": "Macro detail of an insect resting on a vibrant yellow Meskel flower.",
+        "de": "Makroaufnahme eines Insekts auf einer leuchtend gelben Meskel-Blüte."
+      }
+    }
+  ],
+  "culture": [
+    {
+      "file": "ethiopia-1.jpg",
+      "tags": [
+        "artisans",
+        "daily-life",
+        "portraits"
+      ],
+      "title": {
+        "en": "Indigo Thread Spinner, Ethiopia",
+        "de": "Indigo-Garnspinnerin, Äthiopien"
+      },
+      "caption": {
+        "en": "Traditional cotton spinning and textile craftsmanship in Ethiopia.",
+        "de": "Traditionelles Baumwollspinnen und Textilhandwerk in Äthiopien."
+      }
+    },
+    {
+      "file": "ethiopia-2.jpg",
+      "tags": [
+        "portraits",
+        "daily-life"
+      ],
+      "title": {
+        "en": "Highland Shepherd, Ethiopia",
+        "de": "Hochlandhirte, Äthiopien"
+      },
+      "caption": {
+        "en": "A quiet portrait amidst blooming yellow wildflowers in the Ethiopian highlands.",
+        "de": "Ein stilles Porträt inmitten blühender Wildblumen im äthiopischen Hochland."
+      }
+    },
+    {
+      "file": "ethiopia-3.jpg",
+      "tags": [
+        "portraits",
+        "daily-life"
+      ],
+      "title": {
+        "en": "Among the Harvest, Ethiopia",
+        "de": "Inmitten der Ernte, Äthiopien"
+      },
+      "caption": {
+        "en": "A candid moment in the lush green maize fields of rural Ethiopia.",
+        "de": "Ein spontaner Augenblick in den grünen Maisfeldern des ländlichen Äthiopiens."
+      }
+    },
+    {
+      "file": "ethiopia-4.jpg",
+      "tags": [
+        "festivals",
+        "street",
+        "daily-life"
+      ],
+      "title": {
+        "en": "Morning Devotion, Ethiopia",
+        "de": "Morgenandacht, Äthiopien"
+      },
+      "caption": {
+        "en": "Faithful in traditional white robes gathered for an Orthodox ceremony in Ethiopia.",
+        "de": "Gläubige in traditionellen weissen Gewändern während einer orthodoxen Zeremonie in Äthiopien."
+      }
+    },
+    {
+      "file": "ethiopia-5.jpg",
+      "tags": [
+        "portraits",
+        "daily-life",
+        "street"
+      ],
+      "title": {
+        "en": "Generations at the Threshold, Ethiopia",
+        "de": "Generationen an der Türschwelle, Äthiopien"
+      },
+      "caption": {
+        "en": "Grandmother and child framed by a weathered doorway in an Ethiopian town.",
+        "de": "Grossmutter und Kind vor einer verwitterten Tür in einer äthiopischen Stadt."
+      }
+    },
+    {
+      "file": "ethiopia-6.jpg",
+      "tags": [
+        "portraits",
+        "artisans",
+        "festivals"
+      ],
+      "title": {
+        "en": "Guardian of Sacred Manuscripts, Ethiopia",
+        "de": "Hüter heiliger Handschriften, Äthiopien"
+      },
+      "caption": {
+        "en": "An Orthodox priest displaying an ancient hand-illuminated parchment manuscript.",
+        "de": "Ein orthodoxer Priester zeigt eine jahrhundertealte handbemalte Pergamenthandschrift."
+      }
+    },
+    {
+      "file": "ethiopia-7.jpg",
+      "tags": [
+        "daily-life",
+        "portraits",
+        "artisans"
+      ],
+      "title": {
+        "en": "Highland Coffee Ceremony, Ethiopia",
+        "de": "Kaffeezeremonie im Hochland, Äthiopien"
+      },
+      "caption": {
+        "en": "Three children look on as an elder prepares traditional coffee inside a dimly lit mountain home.",
+        "de": "Drei Kinder schauen zu, während eine Älteste in einer Berghütte traditionellen Kaffee zubereitet."
+      }
+    },
+    {
+      "file": "ethiopia-8.jpg",
+      "tags": [
+        "daily-life",
+        "portraits",
+        "street"
+      ],
+      "title": {
+        "en": "Path Through the Highlands, Ethiopia",
+        "de": "Pfad durch das Hochland, Äthiopien"
+      },
+      "caption": {
+        "en": "Young villagers along a mountain trail in the Ethiopian highlands.",
+        "de": "Kinder auf einem Bergpfad im äthiopischen Hochland."
+      }
+    },
+    {
+      "file": "ethiopia-9.jpg",
+      "tags": [
+        "portraits",
+        "daily-life"
+      ],
+      "title": {
+        "en": "Three Siblings, Ethiopia",
+        "de": "Drei Geschwister, Äthiopien"
+      },
+      "caption": {
+        "en": "Quiet gazes wrapped in woven shawls against the highland chill.",
+        "de": "Stille Blicke, gehüllt in gewebte Tücher gegen die Kühle des Hochlands."
+      }
+    },
+    {
+      "file": "ethiopia-10.jpg",
+      "tags": [
+        "portraits",
+        "daily-life"
+      ],
+      "title": {
+        "en": "Turquoise Wall & Tej, Ethiopia",
+        "de": "Türkise Wand & Tej, Äthiopien"
+      },
+      "caption": {
+        "en": "A young man sharing a glass of traditional honey wine against a vibrant turquoise wall.",
+        "de": "Ein junger Mann mit einem Glas traditionellem Honigwein vor einer leuchtend türkisen Wand."
+      }
+    }
+  ]
+}
