@@ -353,6 +353,11 @@ main:has(> .tall:last-child) + .site-footer { margin-top: -90px; position: relat
 .about { display: grid; grid-template-columns: 5fr 6fr; gap: 70px; align-items: start; }
 .about-photo { position: sticky; top: calc(var(--header-h) + 30px); border-radius: 2px; overflow: hidden; }
 .about-photo img { width: 100%; max-height: calc(100vh - var(--header-h) - 60px); object-fit: cover; }
+/* The photo fades into black toward the text (to the right; downward on phones) */
+.about-photo::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.7) 80%, #000 100%);
+}
 .about h1 {
     font-family: var(--serif-display); font-weight: 300; font-size: clamp(2.5rem, 4vw, 3.5rem);
     letter-spacing: 3px; margin: 0 0 30px;
@@ -441,8 +446,10 @@ main:has(> .tall:last-child) + .site-footer { margin-top: -90px; position: relat
     :root { --header-h: 70px; --pad: 18px; }
     .cards, .cards.two { grid-template-columns: 1fr; gap: 45px; margin-bottom: 70px; }
     .about { grid-template-columns: 1fr; }
-    .about-photo { position: static; }
+    .about-photo { position: relative; top: auto; }
     .about-photo img { max-height: 55vh; }
+    .about-photo::after { background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.7) 80%, #000 100%); }
+    .about { gap: 0; }
     .lightbox { padding: 70px 10px 20px; }
     .lb-prev, .lb-next { top: auto; bottom: 20px; transform: none; }
     .lb-prev { left: 20px; }
