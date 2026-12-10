@@ -1,8 +1,13 @@
 [
   {
     "slug": "rhododendron-festival-bhutan",
-    "image": null,
-    "date": "",
+    "journey": "bhutan",
+    "cover": "",
+    "photos": [],
+    "quote": {
+      "en": "One moment you are surrounded by cool mountain fog, and the next, a soft ray of light cuts through the canopy.",
+      "de": "In einem Augenblick ist man von kühlem Bergnebel umhüllt, und im nächsten bricht ein sanfter Sonnenstrahl durch das Blätterdach."
+    },
     "title": {
       "en": "Rhododendron Festival: Spring at Dochula Pass",
       "de": "Rhododendron-Festival: Frühling am Dochula-Pass"
@@ -26,8 +31,13 @@
   },
   {
     "slug": "penguins-antarctica",
-    "image": null,
-    "date": "",
+    "journey": "antarctica",
+    "cover": "",
+    "photos": [],
+    "quote": {
+      "en": "Stepping off the Zodiac onto the rocky, snow covered shore, the silence is what hits you first.",
+      "de": "Beim Verlassen des Zodiacs auf das felsige, schneebedeckte Ufer trifft einen zuerst die Stille."
+    },
     "title": {
       "en": "Silent Shores: Meeting Penguins in Antarctica",
       "de": "Stille Ufer: Begegnung mit Pinguinen in der Antarktis"

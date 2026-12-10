@@ -13,10 +13,11 @@ build.py    turns src/ into docs/
 
 | To change…                         | Edit                          |
 |------------------------------------|-------------------------------|
-| photo titles, captions, filters    | `src/content/photos.json`     |
+| photo titles, captions, filters, journey, coordinates | `src/content/photos.json` |
 | gallery covers and filter names    | `src/content/galleries.json`  |
-| stories                            | `src/content/stories.json`    |
-| menu, buttons, short page texts    | `src/content/site.json`       |
+| journeys (countries): name, cover, coordinates, intro | `src/content/journeys.json` |
+| stories, their photos and pulled-out quote | `src/content/stories.json` |
+| menu, buttons, short page texts, home-page photos | `src/content/site.json` |
 | About, Terms, Privacy pages        | `src/pages/*.en.html` / `*.de.html` |
 | colours, fonts, layout             | `src/assets/style.css`        |
 
@@ -33,8 +34,13 @@ Do not edit the `.html` files inside `docs/` by hand: the next build replaces th
 ## Adding a photo
 
 1. Put the JPEG in `docs/images/<gallery>/` (lowercase name, hyphens, e.g. `lake-thun.jpg`).
-2. Add an entry for it in `src/content/photos.json` with its tags, and a title and caption in EN and DE.
+2. Add an entry for it in `src/content/photos.json` with its journey (e.g. `"journey": "bhutan"`),
+   coordinates if you like, its tags, and a title and caption in EN and DE.
 3. Run `py build.py`. It lists any photo that is in a folder but not yet on the site.
+
+A journey appears on the site once it has at least 3 photos. A story can show photos:
+`"cover"` is the opening photo, and each entry in `"photos"` is placed after paragraph `"after"`, e.g.
+`{"file": "culture/omo-3.jpg", "after": 1, "caption": {"en": "…", "de": "…"}}`.
 
 ## Preview on this computer
 

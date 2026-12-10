@@ -37,23 +37,52 @@
     document.querySelectorAll('[data-slideshow]').forEach(function (box) {
         var list = JSON.parse(box.getAttribute('data-slideshow'));
         var imgs = box.querySelectorAll('img');
+        // The place name and coordinates in the corner of the opening photo
+        var place = box.querySelector('.hero-place');
+        function showPlace(item) {
+            if (!place) return;
+            place.querySelector('.hero-place-name').textContent = item.place;
+            place.querySelector('.hero-place-coords').textContent = item.coords;
+            place.classList.remove('is-changing');
+        }
+        showPlace(list[0]);
         if (list.length < 2 || imgs.length < 2 || reduceMotion) return;
         var index = 0;
+        var isHero = box.classList.contains('hero');
         setInterval(function () {
             if (document.hidden) return;
             index = (index + 1) % list.length;
+            var item = list[index];
             var current = box.querySelector('img.is-active');
             var next = current === imgs[0] ? imgs[1] : imgs[0];
+            var swapped = false;
             var swap = function () {
+                if (swapped) return;
+                swapped = true;
+                next.classList.remove('is-leaving');
                 next.classList.add('is-loaded', 'is-active');
                 current.classList.remove('is-active');
+                current.classList.add('is-leaving'); // keeps its zoom while it fades out
+                if (place) {
+                    place.classList.add('is-changing');
+                    setTimeout(function () { showPlace(item); }, 800);
+                }
             };
+            next.classList.remove('is-loaded', 'is-leaving');
             next.onload = swap;
-            next.alt = list[index].alt;
-            next.src = list[index].src;
+            next.alt = item.alt;
+            next.src = item.src;
             if (next.complete && next.naturalWidth) swap(); // already in the browser cache
-        }, 5500);
+        }, isHero ? 7000 : 5500);
     });
+
+    /* ---------- 3b. Header gets its dark background once you scroll past the top ---------- */
+    var header = document.querySelector('.site-header');
+    if (header) {
+        var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 60); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    }
 
     /* ---------- 4. Sections slide in as you scroll ---------- */
     var reveals = document.querySelectorAll('.reveal');
@@ -89,6 +118,7 @@
         var lbTitle = lb.querySelector('.lb-title');
         var lbCaption = lb.querySelector('.lb-caption');
         var lbCount = lb.querySelector('.lb-count');
+        var lbCoords = lb.querySelector('.lb-coords');
         var items = [], pos = 0, opener = null;
 
         function visibleItems() {
@@ -102,6 +132,7 @@
             lbImg.alt = img.alt;
             lbTitle.textContent = b.getAttribute('data-title');
             lbCaption.textContent = b.getAttribute('data-caption');
+            lbCoords.textContent = b.getAttribute('data-coords') || '';
             lbCount.textContent = (pos + 1) + ' / ' + items.length;
         }
         function open(btn) {

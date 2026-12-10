@@ -2,6 +2,8 @@
   "landscapes": [
     {
       "file": "adelboden-1.jpg",
+      "journey": "switzerland",
+      "coords": "46.49°N · 7.56°E",
       "tags": [
         "mountains"
       ],
@@ -16,10 +18,11 @@
     },
     {
       "file": "adelboden-2.jpg",
+      "journey": "switzerland",
+      "coords": "46.49°N · 7.56°E",
       "tags": [
         "mountains"
       ],
-      "home": "tall",
       "title": {
         "en": "Adelboden Highlands",
         "de": "Adelboden Hochland"
@@ -31,6 +34,8 @@
     },
     {
       "file": "adelboden-3.jpg",
+      "journey": "switzerland",
+      "coords": "46.49°N · 7.56°E",
       "tags": [
         "mountains",
         "forests"
@@ -46,6 +51,8 @@
     },
     {
       "file": "bietschhorn-1.jpg",
+      "journey": "switzerland",
+      "coords": "46.39°N · 7.85°E",
       "tags": [
         "mountains"
       ],
@@ -60,6 +67,8 @@
     },
     {
       "file": "bietschhorn-2.jpg",
+      "journey": "switzerland",
+      "coords": "46.39°N · 7.85°E",
       "tags": [
         "mountains"
       ],
@@ -74,6 +83,8 @@
     },
     {
       "file": "buerchen.jpg",
+      "journey": "switzerland",
+      "coords": "46.28°N · 7.82°E",
       "tags": [
         "mountains",
         "forests"
@@ -89,10 +100,11 @@
     },
     {
       "file": "creux-du-van-1.jpg",
+      "journey": "switzerland",
+      "coords": "46.93°N · 6.72°E",
       "tags": [
         "mountains"
       ],
-      "home": "hero",
       "title": {
         "en": "Creux du Van",
         "de": "Creux du Van"
@@ -104,6 +116,8 @@
     },
     {
       "file": "creux-du-van-2.jpg",
+      "journey": "switzerland",
+      "coords": "46.93°N · 6.72°E",
       "tags": [
         "mountains",
         "forests"
@@ -119,6 +133,8 @@
     },
     {
       "file": "dossenhuette-1.jpg",
+      "journey": "switzerland",
+      "coords": "46.64°N · 8.14°E",
       "tags": [
         "mountains"
       ],
@@ -133,10 +149,11 @@
     },
     {
       "file": "dossenhuette-2.jpg",
+      "journey": "switzerland",
+      "coords": "46.64°N · 8.14°E",
       "tags": [
         "mountains"
       ],
-      "home": "tall",
       "title": {
         "en": "Dossen Horizon",
         "de": "Dossen Horizont"
@@ -148,6 +165,8 @@
     },
     {
       "file": "gantrisch-1.jpg",
+      "journey": "switzerland",
+      "coords": "46.71°N · 7.45°E",
       "tags": [
         "mountains"
       ],
@@ -162,6 +181,8 @@
     },
     {
       "file": "gantrisch-2.jpg",
+      "journey": "switzerland",
+      "coords": "46.71°N · 7.45°E",
       "tags": [
         "mountains"
       ],
@@ -176,6 +197,8 @@
     },
     {
       "file": "gantrisch-3.jpg",
+      "journey": "switzerland",
+      "coords": "46.71°N · 7.45°E",
       "tags": [
         "lakes",
         "mountains"
@@ -191,6 +214,8 @@
     },
     {
       "file": "loetschenpass.jpg",
+      "journey": "switzerland",
+      "coords": "46.41°N · 7.70°E",
       "tags": [
         "mountains"
       ],
@@ -205,6 +230,8 @@
     },
     {
       "file": "moosalp.jpg",
+      "journey": "switzerland",
+      "coords": "46.27°N · 7.84°E",
       "tags": [
         "mountains"
       ],
@@ -219,6 +246,8 @@
     },
     {
       "file": "oeschinensee-1.jpg",
+      "journey": "switzerland",
+      "coords": "46.50°N · 7.73°E",
       "tags": [
         "lakes",
         "mountains"
@@ -234,6 +263,8 @@
     },
     {
       "file": "oeschinensee-2.jpg",
+      "journey": "switzerland",
+      "coords": "46.50°N · 7.73°E",
       "tags": [
         "lakes",
         "mountains"
@@ -249,11 +280,12 @@
     },
     {
       "file": "lake-brienz.jpg",
+      "journey": "switzerland",
+      "coords": "46.73°N · 7.95°E",
       "tags": [
         "lakes",
         "mountains"
       ],
-      "home": "hero",
       "title": {
         "en": "Lake Brienz",
         "de": "Brienzersee"
@@ -265,11 +297,12 @@
     },
     {
       "file": "lenk-simmental.jpg",
+      "journey": "switzerland",
+      "coords": "46.46°N · 7.44°E",
       "tags": [
         "mountains",
         "forests"
       ],
-      "home": "tall",
       "title": {
         "en": "Lenk im Simmental",
         "de": "Lenk im Simmental"
@@ -281,6 +314,7 @@
     },
     {
       "file": "jura.jpg",
+      "journey": "switzerland",
       "tags": [
         "forests",
         "mountains"
@@ -296,10 +330,11 @@
     },
     {
       "file": "moleson.jpg",
+      "journey": "switzerland",
+      "coords": "46.55°N · 7.02°E",
       "tags": [
         "mountains"
       ],
-      "home": "hero",
       "title": {
         "en": "Le Moléson, Fribourg",
         "de": "Le Moléson, Freiburg"
@@ -311,6 +346,8 @@
     },
     {
       "file": "morgins.jpg",
+      "journey": "switzerland",
+      "coords": "46.24°N · 6.86°E",
       "tags": [
         "mountains",
         "forests"
@@ -326,6 +363,7 @@
     },
     {
       "file": "valais-1.jpg",
+      "journey": "switzerland",
       "tags": [
         "mountains"
       ],
@@ -340,6 +378,7 @@
     },
     {
       "file": "valais-2.jpg",
+      "journey": "switzerland",
       "tags": [
         "mountains"
       ],
@@ -354,6 +393,7 @@
     },
     {
       "file": "ticino.jpg",
+      "journey": "switzerland",
       "tags": [
         "mountains",
         "forests"
@@ -369,12 +409,13 @@
     },
     {
       "file": "lucerne.jpg",
+      "journey": "switzerland",
+      "coords": "47.05°N · 8.31°E",
       "tags": [
         "lakes",
         "cityscape",
         "mountains"
       ],
-      "home": "hero",
       "title": {
         "en": "Lucerne & Lake Views",
         "de": "Luzern & Vierwaldstättersee"
@@ -386,6 +427,7 @@
     },
     {
       "file": "sweden.jpg",
+      "journey": "sweden",
       "tags": [
         "lakes",
         "forests"
@@ -401,6 +443,8 @@
     },
     {
       "file": "schwarzwasser-1.jpg",
+      "journey": "switzerland",
+      "coords": "46.84°N · 7.37°E",
       "tags": [
         "forests",
         "lakes"
@@ -416,6 +460,8 @@
     },
     {
       "file": "schwarzwasser-2.jpg",
+      "journey": "switzerland",
+      "coords": "46.84°N · 7.37°E",
       "tags": [
         "lakes",
         "forests"
@@ -431,11 +477,12 @@
     },
     {
       "file": "schwarzwasser-3.jpg",
+      "journey": "switzerland",
+      "coords": "46.84°N · 7.37°E",
       "tags": [
         "lakes",
         "forests"
       ],
-      "home": "tall",
       "title": {
         "en": "Schwarzwasser Canyon",
         "de": "Schwarzwassercanyon"
@@ -447,6 +494,8 @@
     },
     {
       "file": "schwarzwasser-4.jpg",
+      "journey": "switzerland",
+      "coords": "46.84°N · 7.37°E",
       "tags": [
         "lakes",
         "forests"
@@ -462,6 +511,8 @@
     },
     {
       "file": "schwarzwasser-5.jpg",
+      "journey": "switzerland",
+      "coords": "46.84°N · 7.37°E",
       "tags": [
         "forests",
         "lakes"
@@ -477,6 +528,8 @@
     },
     {
       "file": "schwarzwasser-6.jpg",
+      "journey": "switzerland",
+      "coords": "46.84°N · 7.37°E",
       "tags": [
         "forests",
         "lakes"
@@ -492,10 +545,11 @@
     },
     {
       "file": "aletsch-glacier.jpg",
+      "journey": "switzerland",
+      "coords": "46.45°N · 8.05°E",
       "tags": [
         "mountains"
       ],
-      "home": "hero",
       "title": {
         "en": "Aletsch Glacier",
         "de": "Aletschgletscher"
@@ -507,6 +561,8 @@
     },
     {
       "file": "bremgartenwald.jpg",
+      "journey": "switzerland",
+      "coords": "46.97°N · 7.41°E",
       "tags": [
         "forests"
       ],
@@ -521,10 +577,11 @@
     },
     {
       "file": "bern-1.jpg",
+      "journey": "switzerland",
+      "coords": "46.95°N · 7.45°E",
       "tags": [
         "cityscape"
       ],
-      "home": "tall",
       "title": {
         "en": "Bern",
         "de": "Bern"
@@ -536,11 +593,12 @@
     },
     {
       "file": "bern-2.jpg",
+      "journey": "switzerland",
+      "coords": "46.95°N · 7.45°E",
       "tags": [
         "cityscape",
         "lakes"
       ],
-      "home": "hero",
       "title": {
         "en": "Bern Skyline",
         "de": "Bern Panorama"
@@ -552,6 +610,8 @@
     },
     {
       "file": "bern-3.jpg",
+      "journey": "switzerland",
+      "coords": "46.95°N · 7.45°E",
       "tags": [
         "cityscape"
       ],
@@ -566,6 +626,8 @@
     },
     {
       "file": "bern-4.jpg",
+      "journey": "switzerland",
+      "coords": "46.95°N · 7.45°E",
       "tags": [
         "forests"
       ],
@@ -580,6 +642,8 @@
     },
     {
       "file": "bern-5.jpg",
+      "journey": "switzerland",
+      "coords": "46.95°N · 7.45°E",
       "tags": [
         "cityscape"
       ],
@@ -594,6 +658,8 @@
     },
     {
       "file": "bern-6.jpg",
+      "journey": "switzerland",
+      "coords": "46.95°N · 7.45°E",
       "tags": [
         "cityscape",
         "lakes"
@@ -611,6 +677,8 @@
   "wildlife": [
     {
       "file": "gelada-1.jpg",
+      "journey": "ethiopia",
+      "coords": "13.25°N · 38.07°E",
       "tags": [
         "mammals"
       ],
@@ -625,6 +693,8 @@
     },
     {
       "file": "gelada-2.jpg",
+      "journey": "ethiopia",
+      "coords": "13.25°N · 38.07°E",
       "tags": [
         "mammals"
       ],
@@ -639,6 +709,8 @@
     },
     {
       "file": "gelada-3.jpg",
+      "journey": "ethiopia",
+      "coords": "13.25°N · 38.07°E",
       "tags": [
         "mammals"
       ],
@@ -653,6 +725,8 @@
     },
     {
       "file": "gelada-4.jpg",
+      "journey": "ethiopia",
+      "coords": "13.25°N · 38.07°E",
       "tags": [
         "mammals"
       ],
@@ -667,6 +741,8 @@
     },
     {
       "file": "gelada-5.jpg",
+      "journey": "ethiopia",
+      "coords": "13.25°N · 38.07°E",
       "tags": [
         "mammals"
       ],
@@ -681,6 +757,7 @@
     },
     {
       "file": "insect-meskel-flower.jpg",
+      "journey": "ethiopia",
       "tags": [
         "macro"
       ],
@@ -697,6 +774,7 @@
   "culture": [
     {
       "file": "ethiopia-1.jpg",
+      "journey": "ethiopia",
       "tags": [
         "artisans",
         "daily-life",
@@ -713,6 +791,7 @@
     },
     {
       "file": "ethiopia-2.jpg",
+      "journey": "ethiopia",
       "tags": [
         "portraits",
         "daily-life"
@@ -728,6 +807,7 @@
     },
     {
       "file": "ethiopia-3.jpg",
+      "journey": "ethiopia",
       "tags": [
         "portraits",
         "daily-life"
@@ -743,6 +823,7 @@
     },
     {
       "file": "ethiopia-4.jpg",
+      "journey": "ethiopia",
       "tags": [
         "festivals",
         "street",
@@ -759,6 +840,7 @@
     },
     {
       "file": "ethiopia-5.jpg",
+      "journey": "ethiopia",
       "tags": [
         "portraits",
         "daily-life",
@@ -775,6 +857,7 @@
     },
     {
       "file": "ethiopia-6.jpg",
+      "journey": "ethiopia",
       "tags": [
         "portraits",
         "artisans",
@@ -791,6 +874,7 @@
     },
     {
       "file": "ethiopia-7.jpg",
+      "journey": "ethiopia",
       "tags": [
         "daily-life",
         "portraits",
@@ -807,6 +891,7 @@
     },
     {
       "file": "ethiopia-8.jpg",
+      "journey": "ethiopia",
       "tags": [
         "daily-life",
         "portraits",
@@ -823,6 +908,7 @@
     },
     {
       "file": "ethiopia-9.jpg",
+      "journey": "ethiopia",
       "tags": [
         "portraits",
         "daily-life"
@@ -838,6 +924,7 @@
     },
     {
       "file": "ethiopia-10.jpg",
+      "journey": "ethiopia",
       "tags": [
         "portraits",
         "daily-life"

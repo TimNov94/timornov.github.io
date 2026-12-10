@@ -20,11 +20,11 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=972a61a8">
-<script src="../../assets/site.js?v=d1172133" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=2efe2414">
+<script src="../../assets/site.js?v=c621e45b" defer></script>
 </head>
-<body>
+<body class="">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -34,6 +34,15 @@
       <span class="brand-tag">Photography</span>
     </a>
     <div class="header-controls">
+      <nav class="main-nav" aria-label="Menu">
+<a href="../../journeys/">Journeys</a>
+<a href="../../wildlife/">Wildlife</a>
+<a href="../../landscapes/">Landscapes</a>
+<a href="../../culture/">People &amp; Culture</a>
+<a href="../../stories/" aria-current="page">Stories</a>
+<a href="../../about/">About</a>
+<a href="../../contact/">Contact</a>
+      </nav>
       <nav class="lang" aria-label="Language"><a href="../../stories/rhododendron-festival-bhutan/" hreflang="en" lang="en" title="English" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="../../de/stories/rhododendron-festival-bhutan/" hreflang="de" lang="de" title="Deutsch">DE</a></nav>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
@@ -44,37 +53,47 @@
   <button class="menu-close" type="button" aria-label="Close">&times;</button>
   <nav aria-label="Menu">
 <a href="../../" class="gap">Home</a>
+<a href="../../journeys/">Journeys</a>
 <a href="../../wildlife/">Wildlife</a>
 <a href="../../landscapes/">Landscapes</a>
 <a href="../../culture/">People &amp; Culture</a>
-<a href="../../stories/" class="gap">Stories</a>
+<a href="../../stories/" class="gap" aria-current="page">Stories</a>
 <a href="../../about/">About</a>
 <a href="../../contact/">Contact</a>
   </nav>
 </div>
 
+<div class="edge" aria-hidden="true">Timor Novoselsky — Bern, Switzerland · 46.95°N · 7.45°E</div>
+
 <main id="main">
-<article class="story">
+<article>
+<header class="story story-head">
   <a class="story-back" href="../../stories/">← All stories</a>
+  <p class="coords">27.49°N · 89.75°E</p>
   <h1>Rhododendron Festival: Spring at Dochula Pass</h1>
   <p class="place">Dochula Pass &amp; Lamperi, Bhutan</p>
-  
-  <div class="story-body">
-<p>Spring in the Himalayas arrives not with a quiet whisper, but with a sudden burst of color across the high mountain passes. Up at Dochula Pass, surrounded by the quiet presence of 108 stone chortens, the air changes around April. This is when native rhododendrons bloom, transforming dense pine forests into vibrant shades of crimson, pink, and pure white.</p>
+</header>
+<div class="story story-body">
+<p class="first">Spring in the Himalayas arrives not with a quiet whisper, but with a sudden burst of color across the high mountain passes. Up at Dochula Pass, surrounded by the quiet presence of 108 stone chortens, the air changes around April. This is when native rhododendrons bloom, transforming dense pine forests into vibrant shades of crimson, pink, and pure white.</p>
 <p>The annual festival at nearby Lamperi Botanical Park celebrates this transformation. Bhutan is home to over forty species of rhododendrons, ranging from delicate bushes to massive forest trees. To local communities, these blossoms symbolise purity, endurance, and natural harmony. Traditional healers have used their petals for generations, and during the festival, families gather from surrounding valleys to celebrate the new season.</p>
+<blockquote class="pull">One moment you are surrounded by cool mountain fog, and the next, a soft ray of light cuts through the canopy.</blockquote>
 <p>Standing on the edge of the clearing with a camera in hand, the experience becomes sensory. The air smells of damp pine needles and faint incense. In the background, the low resonance of long horns and rhythmic wooden drums accompanies mask dancers in brightly colored silk robes. Watching the celebrations unfold through the lens offers a rare moment of stillness. One moment you are surrounded by cool mountain fog, and the next, a soft ray of light cuts through the canopy, illuminating thousands of petals against mossy bark. It is an invitation to slow down and observe a world moving at its own natural rhythm.</p>
-  </div>
+</div>
+<div class="story">
+  
   <div class="story-next"><span class="label">Next story</span><a href="../../stories/penguins-antarctica/">Silent Shores: Meeting Penguins in Antarctica →</a></div>
+</div>
 </article>
 </main>
 
 <footer class="site-footer">
   <p class="quote">“Silent moments shaped by light, nature, and time.”</p>
   <nav aria-label="Footer">
+<a href="../../journeys/">Journeys</a>
 <a href="../../wildlife/">Wildlife</a>
 <a href="../../landscapes/">Landscapes</a>
 <a href="../../culture/">People &amp; Culture</a>
-<a href="../../stories/">Stories</a>
+<a href="../../stories/" aria-current="page">Stories</a>
 <a href="../../about/">About</a>
 <a href="../../contact/">Contact</a>
   </nav>
@@ -83,6 +102,7 @@
     <a href="../../privacy/">Privacy Policy</a> ·
     <a href="https://www.instagram.com/timor_nov/" target="_blank" rel="noopener">Instagram</a>
   </p>
+  <p class="coords">Bern, Switzerland · 46.95°N · 7.45°E</p>
   <p class="copy">© 2026 Timor Novoselsky. All rights reserved.</p>
 </footer>
 

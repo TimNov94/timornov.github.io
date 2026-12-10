@@ -1,0 +1,58 @@
+{
+  "_help": "One entry per journey. A journey appears on the site once it has at least 3 photos (each photo names its journey in photos.json). Stories name their journey in stories.json.",
+  "switzerland": {
+    "name": { "en": "Switzerland", "de": "Schweiz" },
+    "region": { "en": "The Alps, lakes and Bern", "de": "Alpen, Seen und Bern" },
+    "coords": "46.95°N · 7.45°E",
+    "cover": "landscapes/oeschinensee-1.jpg",
+    "intro": {
+      "en": "Home. The Alps are on my doorstep, and between journeys they are where I keep coming back: lakes at the blue hour, forests in the fog, ridges at sunrise.",
+      "de": "Zuhause. Die Alpen liegen vor meiner Haustür, und zwischen den Reisen kehre ich immer wieder zu ihnen zurück: Seen zur blauen Stunde, Wälder im Nebel, Grate bei Sonnenaufgang."
+    }
+  },
+  "ethiopia": {
+    "name": { "en": "Ethiopia", "de": "Äthiopien" },
+    "region": { "en": "Simien Mountains and the highlands", "de": "Simien-Gebirge und Hochland" },
+    "coords": "13.25°N · 38.07°E",
+    "cover": "wildlife/gelada-3.jpg",
+    "intro": {
+      "en": "Gelada troops on the edge of the escarpment, coffee ceremonies in smoky mountain homes, and faces I will not forget.",
+      "de": "Dschelada-Herden am Rand der Steilwand, Kaffeezeremonien in rauchigen Berghäusern und Gesichter, die ich nicht vergessen werde."
+    }
+  },
+  "antarctica": {
+    "name": { "en": "Antarctica", "de": "Antarktis" },
+    "region": { "en": "The Antarctic Peninsula", "de": "Antarktische Halbinsel" },
+    "coords": "64.80°S · 63.50°W",
+    "cover": "",
+    "intro": { "en": "", "de": "" }
+  },
+  "bhutan": {
+    "name": { "en": "Bhutan", "de": "Bhutan" },
+    "region": { "en": "From Dochula Pass to the far east", "de": "Vom Dochula-Pass bis in den fernen Osten" },
+    "coords": "27.49°N · 89.75°E",
+    "cover": "",
+    "intro": { "en": "", "de": "" }
+  },
+  "ladakh": {
+    "name": { "en": "Ladakh", "de": "Ladakh" },
+    "region": { "en": "High desert of the Himalaya, India", "de": "Hochwüste im Himalaya, Indien" },
+    "coords": "34.15°N · 77.58°E",
+    "cover": "",
+    "intro": { "en": "", "de": "" }
+  },
+  "new-zealand": {
+    "name": { "en": "New Zealand", "de": "Neuseeland" },
+    "region": { "en": "The deep south", "de": "Der tiefe Süden" },
+    "coords": "46.41°S · 168.35°E",
+    "cover": "",
+    "intro": { "en": "", "de": "" }
+  },
+  "sweden": {
+    "name": { "en": "Sweden", "de": "Schweden" },
+    "region": { "en": "Northern wilderness", "de": "Nordische Wildnis" },
+    "coords": "",
+    "cover": "landscapes/sweden.jpg",
+    "intro": { "en": "", "de": "" }
+  }
+}

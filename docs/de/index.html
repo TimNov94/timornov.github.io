@@ -20,11 +20,11 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=972a61a8">
-<script src="../assets/site.js?v=d1172133" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=2efe2414">
+<script src="../assets/site.js?v=c621e45b" defer></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Zum Inhalt springen</a>
 
 <header class="site-header">
@@ -34,6 +34,15 @@
       <span class="brand-tag">Fotografie</span>
     </a>
     <div class="header-controls">
+      <nav class="main-nav" aria-label="Menü">
+<a href="../de/journeys/">Reisen</a>
+<a href="../de/wildlife/">Wildtiere</a>
+<a href="../de/landscapes/">Landschaften</a>
+<a href="../de/culture/">Mensch &amp; Kultur</a>
+<a href="../de/stories/">Geschichten</a>
+<a href="../de/about/">Über mich</a>
+<a href="../de/contact/">Kontakt</a>
+      </nav>
       <nav class="lang" aria-label="Language"><a href="../" hreflang="en" lang="en" title="English">EN</a><span aria-hidden="true">|</span><a href="../de/" hreflang="de" lang="de" title="Deutsch" aria-current="true">DE</a></nav>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
     </div>
@@ -44,6 +53,7 @@
   <button class="menu-close" type="button" aria-label="Schliessen">&times;</button>
   <nav aria-label="Menü">
 <a href="../de/" class="gap" aria-current="page">Startseite</a>
+<a href="../de/journeys/">Reisen</a>
 <a href="../de/wildlife/">Wildtiere</a>
 <a href="../de/landscapes/">Landschaften</a>
 <a href="../de/culture/">Mensch &amp; Kultur</a>
@@ -53,13 +63,41 @@
   </nav>
 </div>
 
+<div class="edge" aria-hidden="true">Timor Novoselsky — Bern, Schweiz · 46.95°N · 7.45°E</div>
+
 <main id="main">
-<div class="hero" data-slideshow="[{&quot;src&quot;: &quot;../images/landscapes/creux-du-van-1.jpg&quot;, &quot;alt&quot;: &quot;Creux du Van&quot;}, {&quot;src&quot;: &quot;../images/landscapes/lake-brienz.jpg&quot;, &quot;alt&quot;: &quot;Brienzersee&quot;}, {&quot;src&quot;: &quot;../images/landscapes/moleson.jpg&quot;, &quot;alt&quot;: &quot;Le Moléson, Freiburg&quot;}, {&quot;src&quot;: &quot;../images/landscapes/lucerne.jpg&quot;, &quot;alt&quot;: &quot;Luzern &amp; Vierwaldstättersee&quot;}, {&quot;src&quot;: &quot;../images/landscapes/aletsch-glacier.jpg&quot;, &quot;alt&quot;: &quot;Aletschgletscher&quot;}, {&quot;src&quot;: &quot;../images/landscapes/bern-2.jpg&quot;, &quot;alt&quot;: &quot;Bern Panorama&quot;}]">
-  <img class="fade is-active" src="../images/landscapes/creux-du-van-1.jpg" width="1920" height="1280" alt="Creux du Van" fetchpriority="high" decoding="async">
-  <img class="fade" src="../images/landscapes/lake-brienz.jpg" width="2000" height="1125" alt="Brienzersee" loading="lazy" decoding="async">
+<div class="hero bleed" data-slideshow="[{&quot;src&quot;: &quot;../images/landscapes/aletsch-glacier.jpg&quot;, &quot;alt&quot;: &quot;Aletschgletscher&quot;, &quot;place&quot;: &quot;Aletschgletscher&quot;, &quot;coords&quot;: &quot;46.45°N · 8.05°E&quot;}, {&quot;src&quot;: &quot;../images/landscapes/creux-du-van-1.jpg&quot;, &quot;alt&quot;: &quot;Creux du Van&quot;, &quot;place&quot;: &quot;Creux du Van&quot;, &quot;coords&quot;: &quot;46.93°N · 6.72°E&quot;}, {&quot;src&quot;: &quot;../images/landscapes/lake-brienz.jpg&quot;, &quot;alt&quot;: &quot;Brienzersee&quot;, &quot;place&quot;: &quot;Brienzersee&quot;, &quot;coords&quot;: &quot;46.73°N · 7.95°E&quot;}, {&quot;src&quot;: &quot;../images/landscapes/bern-2.jpg&quot;, &quot;alt&quot;: &quot;Bern Panorama&quot;, &quot;place&quot;: &quot;Bern Panorama&quot;, &quot;coords&quot;: &quot;46.95°N · 7.45°E&quot;}, {&quot;src&quot;: &quot;../images/landscapes/moleson.jpg&quot;, &quot;alt&quot;: &quot;Le Moléson, Freiburg&quot;, &quot;place&quot;: &quot;Le Moléson, Freiburg&quot;, &quot;coords&quot;: &quot;46.55°N · 7.02°E&quot;}, {&quot;src&quot;: &quot;../images/landscapes/lucerne.jpg&quot;, &quot;alt&quot;: &quot;Luzern &amp; Vierwaldstättersee&quot;, &quot;place&quot;: &quot;Luzern &amp; Vierwaldstättersee&quot;, &quot;coords&quot;: &quot;47.05°N · 8.31°E&quot;}]">
+  <img class="fade is-active" src="../images/landscapes/aletsch-glacier.jpg" width="1920" height="755" alt="Aletschgletscher" fetchpriority="high" decoding="async">
+  <img class="fade" src="../images/landscapes/creux-du-van-1.jpg" width="1920" height="1280" alt="Creux du Van" loading="lazy" decoding="async">
+  <div class="hero-text">
+    <h1>Timor Novoselsky</h1>
+    <p>Landschaft · Wildtiere · Reisen</p>
+  </div>
+  <div class="hero-place"><span class="hero-place-name"></span><span class="coords hero-place-coords"></span></div>
+  <a class="hero-scroll" href="#intro" aria-label="Nach unten scrollen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </div>
-<h1 class="visually-hidden">Timor Novoselsky · Fotografie</h1>
-<p class="bio reveal">Ich bin Timor, Fotograf in Bern. Von den aufragenden Gipfeln Patagoniens bis zu den stillen Landschaften rund um mein Zuhause suche ich nach jenen flüchtigen, echten Momenten, die einen Ort ausmachen, und erzähle ihre Geschichten durch Natur und Kultur.</p>
+<p class="bio reveal" id="intro">Ich bin Timor, Fotograf in Bern. Von den aufragenden Gipfeln Patagoniens bis zu den stillen Landschaften rund um mein Zuhause suche ich nach jenen flüchtigen, echten Momenten, die einen Ort ausmachen, und erzähle ihre Geschichten durch Natur und Kultur.</p>
+
+<section class="reveal" aria-labelledby="j-title">
+  <h2 class="section-title" id="j-title">Reisen</h2>
+  <div class="journeys">
+<a class="journey" href="../de/journeys/switzerland/">
+  <img class="fade" src="../images/landscapes/oeschinensee-1.jpg" width="2000" height="843" alt="Schweiz" loading="lazy" decoding="async">
+  <div class="journey-text">
+    <p class="coords">46.95°N · 7.45°E</p>
+    <h3>Schweiz</h3>
+    <p class="journey-meta">Alpen, Seen und Bern · 40 Fotos</p>
+  </div>
+</a><a class="journey" href="../de/journeys/ethiopia/">
+  <img class="fade" src="../images/wildlife/gelada-3.jpg" width="2000" height="1333" alt="Äthiopien" loading="lazy" decoding="async">
+  <div class="journey-text">
+    <p class="coords">13.25°N · 38.07°E</p>
+    <h3>Äthiopien</h3>
+    <p class="journey-meta">Simien-Gebirge und Hochland · 16 Fotos</p>
+  </div>
+</a>
+  </div>
+</section>
 
 <section class="reveal" aria-labelledby="g-title">
   <h2 class="section-title" id="g-title">Galerien</h2>
@@ -99,7 +137,7 @@
   </div>
 </section>
 
-<div class="tall reveal" data-slideshow="[{&quot;src&quot;: &quot;../images/landscapes/adelboden-2.jpg&quot;, &quot;alt&quot;: &quot;Adelboden Hochland&quot;}, {&quot;src&quot;: &quot;../images/landscapes/dossenhuette-2.jpg&quot;, &quot;alt&quot;: &quot;Dossen Horizont&quot;}, {&quot;src&quot;: &quot;../images/landscapes/lenk-simmental.jpg&quot;, &quot;alt&quot;: &quot;Lenk im Simmental&quot;}, {&quot;src&quot;: &quot;../images/landscapes/schwarzwasser-3.jpg&quot;, &quot;alt&quot;: &quot;Schwarzwassercanyon&quot;}, {&quot;src&quot;: &quot;../images/landscapes/bern-1.jpg&quot;, &quot;alt&quot;: &quot;Bern&quot;}]">
+<div class="tall reveal" data-slideshow="[{&quot;src&quot;: &quot;../images/landscapes/adelboden-2.jpg&quot;, &quot;alt&quot;: &quot;Adelboden Hochland&quot;, &quot;place&quot;: &quot;Adelboden Hochland&quot;, &quot;coords&quot;: &quot;46.49°N · 7.56°E&quot;}, {&quot;src&quot;: &quot;../images/landscapes/dossenhuette-2.jpg&quot;, &quot;alt&quot;: &quot;Dossen Horizont&quot;, &quot;place&quot;: &quot;Dossen Horizont&quot;, &quot;coords&quot;: &quot;46.64°N · 8.14°E&quot;}, {&quot;src&quot;: &quot;../images/landscapes/lenk-simmental.jpg&quot;, &quot;alt&quot;: &quot;Lenk im Simmental&quot;, &quot;place&quot;: &quot;Lenk im Simmental&quot;, &quot;coords&quot;: &quot;46.46°N · 7.44°E&quot;}, {&quot;src&quot;: &quot;../images/landscapes/schwarzwasser-3.jpg&quot;, &quot;alt&quot;: &quot;Schwarzwassercanyon&quot;, &quot;place&quot;: &quot;Schwarzwassercanyon&quot;, &quot;coords&quot;: &quot;46.84°N · 7.37°E&quot;}, {&quot;src&quot;: &quot;../images/landscapes/bern-1.jpg&quot;, &quot;alt&quot;: &quot;Bern&quot;, &quot;place&quot;: &quot;Bern&quot;, &quot;coords&quot;: &quot;46.95°N · 7.45°E&quot;}]">
   <img class="fade is-active" src="../images/landscapes/adelboden-2.jpg" width="1333" height="2000" alt="Adelboden Hochland" loading="lazy" decoding="async">
   <img class="fade" src="../images/landscapes/dossenhuette-2.jpg" width="1920" height="1280" alt="Dossen Horizont" loading="lazy" decoding="async">
 </div>
@@ -108,6 +146,7 @@
 <footer class="site-footer">
   <p class="quote">“Stille Momente, geformt von Licht, Natur und Zeit.”</p>
   <nav aria-label="Footer">
+<a href="../de/journeys/">Reisen</a>
 <a href="../de/wildlife/">Wildtiere</a>
 <a href="../de/landscapes/">Landschaften</a>
 <a href="../de/culture/">Mensch &amp; Kultur</a>
@@ -120,6 +159,7 @@
     <a href="../de/privacy/">Datenschutz</a> ·
     <a href="https://www.instagram.com/timor_nov/" target="_blank" rel="noopener">Instagram</a>
   </p>
+  <p class="coords">Bern, Schweiz · 46.95°N · 7.45°E</p>
   <p class="copy">© 2026 Timor Novoselsky. Alle Rechte vorbehalten.</p>
 </footer>
 

@@ -6,13 +6,14 @@ Builds the website.
 Reads everything in src/ (texts, photo lists, design, scripts) and writes the
 finished site into docs/, which is what GitHub Pages publishes.
 
-  src/content/site.json       site name, address, menu and button texts (EN + DE)
+  src/content/site.json       site name, address, home-page photos, menu and button texts (EN + DE)
   src/content/galleries.json  gallery covers, descriptions and filters
-  src/content/photos.json     every photo: file, tags, title and caption (EN + DE)
-  src/content/stories.json    the travel stories (EN + DE)
+  src/content/journeys.json   journeys (countries / regions): name, cover, coordinates, intro
+  src/content/photos.json     every photo: file, journey, coordinates, tags, title and caption
+  src/content/stories.json    the travel stories (EN + DE), with their photos
   src/pages/*.html            longer page texts (about, terms, privacy)
   src/assets/                 style.css, site.js, favicon.svg
-  docs/images/<gallery>/      the photos themselves (the only copy)
+  docs/images/<folder>/       the photos themselves (the only copy)
 
 Do not edit the .html files inside docs/ by hand: the next build replaces them.
 """
@@ -32,6 +33,8 @@ IMAGES = DOCS / 'images'
 LANGS = ['en', 'de']
 GALLERIES = ['wildlife', 'landscapes', 'culture']
 ABOUT_PHOTO = 'landscapes/adelboden-2.jpg'  # replace with a portrait when there is one
+JOURNEY_MIN_PHOTOS = 3                      # a journey appears once it has this many photos
+HOME_COORDS = '46.95°N · 7.45°E'            # Bern
 
 
 def load(name):
@@ -42,9 +45,25 @@ site = load('site.json')
 galleries = load('galleries.json')
 photos = load('photos.json')
 stories = load('stories.json')
+journeys = {k: v for k, v in load('journeys.json').items() if not k.startswith('_')}
 T = site['text']
 YEAR = datetime.date.today().year
 problems = []
+
+# Every photo once, with its folder: used by journeys and the home page
+ALL = [dict(p, gallery=g, rel=f'{g}/{p["file"]}') for g in GALLERIES for p in photos[g]]
+BY_REL = {p['rel']: p for p in ALL}
+
+
+def journey_photos(j):
+    return [p for p in ALL if p.get('journey') == j]
+
+
+def journey_stories(j):
+    return [s for s in stories if s.get('journey') == j]
+
+
+VISIBLE_JOURNEYS = [j for j in journeys if len(journey_photos(j)) >= JOURNEY_MIN_PHOTOS]
 
 
 def esc(value):
@@ -117,6 +136,8 @@ def path_of(key, lang):
         return prefix
     if key.startswith('story:'):
         return f'{prefix}stories/{key[6:]}/'
+    if key.startswith('journey:'):
+        return f'{prefix}journeys/{key[8:]}/'
     return f'{prefix}{key}/'
 
 
@@ -135,18 +156,23 @@ def fingerprint(name):
 ASSET_V = {n: fingerprint(n) for n in ('style.css', 'site.js')}
 
 
+def count_label(lang, n, one, many):
+    return f'{n} {T[lang][one] if n == 1 else T[lang][many]}'
+
+
 # ---------------------------------------------------------------- layout
-def layout(lang, key, title, description, body, root=None, share_image=None):
+def layout(lang, key, title, description, body, root=None, share_image=None, body_class=''):
     t = T[lang]
     if root is None:
         root = '../' * depth_of(key, lang)
-    other = 'de' if lang == 'en' else 'en'
     canonical = site['url'] + path_of(key, lang)
     share = site['url'] + 'images/' + (share_image or site['share_image'])
     full_title = title if key == 'home' else f'{title} · {site["name"]}'
+    section = key.split(':')[0]
+    section = {'story': 'stories', 'journey': 'journeys'}.get(section, section)
 
     def nav_link(k, label, cls=''):
-        current = ' aria-current="page"' if k == key else ''
+        current = ' aria-current="page"' if k == section else ''
         cls_attr = f' class="{cls}"' if cls else ''
         return f'<a href="{href(root, k, lang)}"{cls_attr}{current}>{esc(label)}</a>'
 
@@ -156,17 +182,10 @@ def layout(lang, key, title, description, body, root=None, share_image=None):
         lang_links.append(f'<a href="{href(root, key, code)}" hreflang="{code}" lang="{code}"'
                           f' title="{T[code]["lang_name"]}"{current}>{code.upper()}</a>')
 
-    menu = '\n'.join([
-        nav_link('home', t['home'], 'gap'),
-        nav_link('wildlife', t['wildlife']),
-        nav_link('landscapes', t['landscapes']),
-        nav_link('culture', t['culture']),
-        nav_link('stories', t['stories'], 'gap'),
-        nav_link('about', t['about']),
-        nav_link('contact', t['contact']),
-    ])
-    footer_nav = '\n'.join(nav_link(k, t[k]) for k in
-                           ['wildlife', 'landscapes', 'culture', 'stories', 'about', 'contact'])
+    sections = ['journeys', 'wildlife', 'landscapes', 'culture', 'stories', 'about', 'contact']
+    main_nav = '\n'.join(nav_link(k, t[k]) for k in sections)
+    menu = '\n'.join([nav_link('home', t['home'], 'gap'),
+                      *(nav_link(k, t[k], 'gap' if k == 'stories' else '') for k in sections)])
     ig = f'https://www.instagram.com/{site["instagram"]}/'
 
     return f'''<!DOCTYPE html>
@@ -191,11 +210,11 @@ def layout(lang, key, title, description, body, root=None, share_image=None):
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
 <link rel="stylesheet" href="{root}assets/style.css?v={ASSET_V['style.css']}">
 <script src="{root}assets/site.js?v={ASSET_V['site.js']}" defer></script>
 </head>
-<body>
+<body class="{body_class}">
 <a class="skip" href="#main">{esc(t['skip'])}</a>
 
 <header class="site-header">
@@ -205,6 +224,9 @@ def layout(lang, key, title, description, body, root=None, share_image=None):
       <span class="brand-tag">{esc(t['tagline'])}</span>
     </a>
     <div class="header-controls">
+      <nav class="main-nav" aria-label="{esc(t['menu'])}">
+{main_nav}
+      </nav>
       <nav class="lang" aria-label="Language">{lang_links[0]}<span aria-hidden="true">|</span>{lang_links[1]}</nav>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">{esc(t['menu'])}</button>
     </div>
@@ -218,6 +240,8 @@ def layout(lang, key, title, description, body, root=None, share_image=None):
   </nav>
 </div>
 
+<div class="edge" aria-hidden="true">{esc(site['name'])} — {esc(t['home_base'])} · {HOME_COORDS}</div>
+
 <main id="main">
 {body}
 </main>
@@ -225,13 +249,14 @@ def layout(lang, key, title, description, body, root=None, share_image=None):
 <footer class="site-footer">
   <p class="quote">“{esc(t['quote'])}”</p>
   <nav aria-label="Footer">
-{footer_nav}
+{main_nav}
   </nav>
   <p class="small">
     <a href="{href(root, 'terms', lang)}">{esc(t['terms'])}</a> ·
     <a href="{href(root, 'privacy', lang)}">{esc(t['privacy'])}</a> ·
     <a href="{ig}" target="_blank" rel="noopener">Instagram</a>
   </p>
+  <p class="coords">{esc(t['home_base'])} · {HOME_COORDS}</p>
   <p class="copy">© {YEAR} {esc(site['name'])}. {esc(t['rights'])}</p>
 </footer>
 
@@ -253,21 +278,53 @@ def fragment(name, lang, root):
     return (SRC / 'pages' / f'{name}.{lang}.html').read_text('utf-8').replace('{root}', root)
 
 
-# ---------------------------------------------------------------- pieces
+# ---------------------------------------------------------------- shared pieces
+def page_head(title, intro=''):
+    intro_html = f'\n<p class="page-intro">{esc(intro)}</p>' if intro else ''
+    return f'<h1 class="page-title">{esc(title)}</h1>{intro_html}'
+
+
+def cover(root, rel, title, lines, eager=True):
+    """Full-width opening photo with the title on it (journeys, stories)."""
+    extra = ''.join(f'\n    <p class="{cls}">{esc(text)}</p>' for cls, text in lines if text)
+    return f'''<header class="cover bleed">
+  {img(root, rel, title, 'fade', eager=eager)}
+  <div class="cover-text">
+    <h1>{esc(title)}</h1>{extra}
+  </div>
+</header>'''
+
+
 def gallery_card(root, lang, g):
     t = T[lang]
-    cover = galleries[g]['cover']
     return f'''<a class="card" href="{href(root, g, lang)}">
-  <div class="card-img">{img(root, f"{g}/{cover}", t[g])}</div>
+  <div class="card-img">{img(root, f"{g}/{galleries[g]['cover']}", t[g])}</div>
   <h3 class="card-title">{esc(t[g])}</h3>
   <p class="card-meta">{len(photos[g])} {esc(t['photos'])}</p>
 </a>'''
 
 
+def journey_card(root, lang, j):
+    t, info = T[lang], journeys[j]
+    n_photos, n_stories = len(journey_photos(j)), len(journey_stories(j))
+    meta = f'{n_photos} {t["photos"]}'
+    if n_stories:
+        meta += ' · ' + count_label(lang, n_stories, 'story_one', 'story_many')
+    rel = info.get('cover') or journey_photos(j)[0]['rel']
+    return f'''<a class="journey" href="{href(root, 'journey:' + j, lang)}">
+  {img(root, rel, info['name'][lang])}
+  <div class="journey-text">
+    <p class="coords">{esc(info.get('coords'))}</p>
+    <h3>{esc(info['name'][lang])}</h3>
+    <p class="journey-meta">{esc(info['region'][lang])} · {esc(meta)}</p>
+  </div>
+</a>'''
+
+
 def story_card(root, lang, s):
     t = T[lang]
-    if s.get('image'):
-        picture = f'<div class="card-img">{img(root, s["image"], s["title"][lang])}</div>'
+    if s.get('cover'):
+        picture = f'<div class="card-img">{img(root, s["cover"], s["title"][lang])}</div>'
     else:
         picture = f'<div class="card-img empty" aria-hidden="true"><span>{esc(s["place"][lang])}</span></div>'
     teaser = s['text'][lang][0].split('. ')[0] + '…'
@@ -280,26 +337,79 @@ def story_card(root, lang, s):
 </a>'''
 
 
-def slideshow(root, cls, items, lang):
-    data = [{'src': f'{root}images/{g}/{p["file"]}', 'alt': p['title'][lang]} for g, p in items]
+def slideshow(root, cls, rels, lang, extra=''):
+    """Two stacked images that cross-fade through a list of photos (site.js does the fading)."""
+    items = [BY_REL[r] for r in rels]
+    data = [{'src': f'{root}images/{p["rel"]}', 'alt': p['title'][lang],
+             'place': p['title'][lang], 'coords': p.get('coords', '')} for p in items]
     first, second = items[0], items[1 % len(items)]
+    eager = 'hero' in cls
     return (f'<div class="{cls}" data-slideshow="{esc(json.dumps(data, ensure_ascii=False))}">\n'
-            f'  {img(root, first[0] + "/" + first[1]["file"], first[1]["title"][lang], "fade is-active", eager=(cls == "hero"))}\n'
-            f'  {img(root, second[0] + "/" + second[1]["file"], second[1]["title"][lang], "fade")}\n'
-            f'</div>')
+            f'  {img(root, first["rel"], first["title"][lang], "fade is-active", eager=eager)}\n'
+            f'  {img(root, second["rel"], second["title"][lang], "fade")}\n'
+            f'{extra}</div>')
 
 
-def home_items(kind):
-    return [(g, p) for g in GALLERIES for p in photos[g] if p.get('home') == kind]
+def photo_grid(root, lang, items, tag_of, eager_count=3):
+    """Masonry of photos that open in the lightbox."""
+    figures = []
+    for n, p in enumerate(items):
+        title, caption = p['title'][lang], p['caption'][lang]
+        figures.append(
+            f'<figure data-tags="{" ".join(tag_of(p))}"><button type="button" '
+            f'data-title="{esc(title)}" data-caption="{esc(caption)}" data-coords="{esc(p.get("coords"))}">'
+            f'{img(root, p["rel"], title, eager=n < eager_count)}'
+            f'<span class="hover-title">{esc(title)}</span></button></figure>')
+    return f'<div class="grid">\n{chr(10).join(figures)}\n</div>'
+
+
+def filter_bar(lang, options):
+    t = T[lang]
+    if len(options) < 2:
+        return ''
+    buttons = [f'<button type="button" data-filter="all" aria-pressed="true">{esc(t["all"])}</button>']
+    buttons += [f'<button type="button" data-filter="{fid}" aria-pressed="false">{esc(label)}</button>'
+                for fid, label in options]
+    return f'<nav class="filters" aria-label="{esc(t["filter_label"])}">\n  {"".join(buttons)}\n</nav>'
+
+
+def lightbox(t):
+    icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{}"/></svg>'
+    return f'''<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="lb-btn lb-close" type="button" aria-label="{esc(t['close'])}">{icon.format('M6 6l12 12M18 6L6 18')}</button>
+  <button class="lb-btn lb-full" type="button" aria-label="{esc(t['fullscreen'])}">{icon.format('M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3')}</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="{esc(t['prev'])}">{icon.format('M15 18l-6-6 6-6')}</button>
+  <button class="lb-btn lb-next" type="button" aria-label="{esc(t['next'])}">{icon.format('M9 18l6-6-6-6')}</button>
+  <figure>
+    <img src="data:," alt="">
+    <figcaption><div class="lb-title"></div><div class="lb-caption"></div><div class="lb-coords coords"></div><div class="lb-count"></div></figcaption>
+  </figure>
+</div>'''
 
 
 # ---------------------------------------------------------------- pages
 def build_home(lang):
     t, root = T[lang], '../' * depth_of('home', lang)
-    body = f'''{slideshow(root, 'hero', home_items('hero'), lang)}
-<h1 class="visually-hidden">{esc(site['name'])} · {esc(t['tagline'])}</h1>
-<p class="bio reveal">{esc(t['home_bio'])}</p>
+    hero_text = f'''  <div class="hero-text">
+    <h1>{esc(site['name'])}</h1>
+    <p>{esc(t['hero_tagline'])}</p>
+  </div>
+  <div class="hero-place"><span class="hero-place-name"></span><span class="coords hero-place-coords"></span></div>
+  <a class="hero-scroll" href="#intro" aria-label="{esc(t['scroll'])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+'''
+    journeys_section = ''
+    if VISIBLE_JOURNEYS:
+        journeys_section = f'''<section class="reveal" aria-labelledby="j-title">
+  <h2 class="section-title" id="j-title">{esc(t['journeys'])}</h2>
+  <div class="journeys">
+{''.join(journey_card(root, lang, j) for j in VISIBLE_JOURNEYS)}
+  </div>
+</section>
+'''
+    body = f'''{slideshow(root, 'hero bleed', site['home_hero'], lang, hero_text)}
+<p class="bio reveal" id="intro">{esc(t['home_bio'])}</p>
 
+{journeys_section}
 <section class="reveal" aria-labelledby="g-title">
   <h2 class="section-title" id="g-title">{esc(t['galleries'])}</h2>
   <div class="cards">
@@ -314,58 +424,64 @@ def build_home(lang):
   </div>
 </section>
 
-{slideshow(root, 'tall reveal', home_items('tall'), lang)}'''
-    write('home', lang, layout(lang, 'home', t['home_title'], t['home_description'], body))
+{slideshow(root, 'tall reveal', site['home_tall'], lang)}'''
+    write('home', lang, layout(lang, 'home', t['home_title'], t['home_description'], body, body_class='home'))
 
 
 def build_gallery(lang, g):
     t, root = T[lang], '../' * depth_of(g, lang)
-    used = {tag for p in photos[g] for tag in p['tags']}
+    known = {f['id'] for f in galleries[g]['filters']}
     for p in photos[g]:
         for tag in p['tags']:
-            if tag not in {f['id'] for f in galleries[g]['filters']}:
+            if tag not in known:
                 problems.append(f'{g}/{p["file"]}: tag "{tag}" has no filter in galleries.json')
-    filters = [f for f in galleries[g]['filters'] if f['id'] in used]
-    buttons = [f'<button type="button" data-filter="all" aria-pressed="true">{esc(t["all"])}</button>']
-    buttons += [f'<button type="button" data-filter="{f["id"]}" aria-pressed="false">{esc(f[lang])}</button>'
-                for f in filters]
-    figures = []
-    for n, p in enumerate(photos[g]):
-        title, caption = p['title'][lang], p['caption'][lang]
-        figures.append(
-            f'<figure data-tags="{" ".join(p["tags"])}"><button type="button" '
-            f'data-title="{esc(title)}" data-caption="{esc(caption)}">'
-            f'{img(root, g + "/" + p["file"], title, eager=n < 3)}</button></figure>')
-    body = f'''<h1 class="page-title">{esc(t[g])}</h1>
-<nav class="filters" aria-label="{esc(t['filter_label'])}">
-  {''.join(buttons) if filters else ''}
-</nav>
-<div class="grid">
-{chr(10).join(figures)}
-</div>
+    used = {tag for p in photos[g] for tag in p['tags']}
+    options = [(f['id'], f[lang]) for f in galleries[g]['filters'] if f['id'] in used]
+    items = [p for p in ALL if p['gallery'] == g]
+    body = f'''{page_head(t[g])}
+{filter_bar(lang, options)}
+{photo_grid(root, lang, items, lambda p: p['tags'])}
 {lightbox(t)}'''
-    cover = f'{g}/{galleries[g]["cover"]}'
-    write(g, lang, layout(lang, g, t[g], galleries[g]['description'][lang], body, share_image=cover))
+    rel = f'{g}/{galleries[g]["cover"]}'
+    write(g, lang, layout(lang, g, t[g], galleries[g]['description'][lang], body, share_image=rel))
 
 
-def lightbox(t):
-    icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{}"/></svg>'
-    return f'''<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
-  <button class="lb-btn lb-close" type="button" aria-label="{esc(t['close'])}">{icon.format('M6 6l12 12M18 6L6 18')}</button>
-  <button class="lb-btn lb-full" type="button" aria-label="{esc(t['fullscreen'])}">{icon.format('M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3')}</button>
-  <button class="lb-btn lb-prev" type="button" aria-label="{esc(t['prev'])}">{icon.format('M15 18l-6-6 6-6')}</button>
-  <button class="lb-btn lb-next" type="button" aria-label="{esc(t['next'])}">{icon.format('M9 18l6-6-6-6')}</button>
-  <figure>
-    <img src="data:," alt="">
-    <figcaption><div class="lb-title"></div><div class="lb-caption"></div><div class="lb-count"></div></figcaption>
-  </figure>
+def build_journeys(lang):
+    t, root = T[lang], '../' * depth_of('journeys', lang)
+    body = f'''{page_head(t['journeys'], t['journeys_intro'])}
+<div class="journeys">
+{''.join(journey_card(root, lang, j) for j in VISIBLE_JOURNEYS)}
 </div>'''
+    write('journeys', lang, layout(lang, 'journeys', t['journeys'], t['journeys_description'], body))
+
+    for j in VISIBLE_JOURNEYS:
+        info, key = journeys[j], 'journey:' + j
+        root = '../' * depth_of(key, lang)
+        items = journey_photos(j)
+        rel = info.get('cover') or items[0]['rel']
+        intro = info['intro'][lang]
+        story_list = journey_stories(j)
+        stories_html = ''
+        if story_list:
+            stories_html = f'''<section class="journey-stories">
+  <h2 class="section-title">{esc(t['stories'])}</h2>
+  <div class="cards two">{''.join(story_card(root, lang, s) for s in story_list)}</div>
+</section>'''
+        galleries_here = [g for g in GALLERIES if any(p['gallery'] == g for p in items)]
+        body = f'''{cover(root, rel, info['name'][lang], [('coords', info.get('coords')), ('cover-sub', info['region'][lang])])}
+{f'<p class="lead">{esc(intro)}</p>' if intro else ''}
+{stories_html}
+{filter_bar(lang, [(g, t[g]) for g in galleries_here])}
+{photo_grid(root, lang, items, lambda p: [p['gallery']], eager_count=0)}
+{lightbox(t)}'''
+        description = intro or f'{info["name"][lang]} · {info["region"][lang]}'
+        write(key, lang, layout(lang, key, info['name'][lang], description, body, share_image=rel,
+                                body_class='has-cover'))
 
 
 def build_stories(lang):
     t, root = T[lang], '../' * depth_of('stories', lang)
-    body = f'''<h1 class="page-title">{esc(t['stories'])}</h1>
-<p class="page-intro">{esc(t['stories_intro'])}</p>
+    body = f'''{page_head(t['stories'], t['stories_intro'])}
 <div class="cards two">
 {''.join(story_card(root, lang, s) for s in stories)}
 </div>'''
@@ -374,25 +490,56 @@ def build_stories(lang):
     for n, s in enumerate(stories):
         key = 'story:' + s['slug']
         root = '../' * depth_of(key, lang)
-        photo = (f'<figure class="story-photo">{img(root, s["image"], s["title"][lang], eager=True)}</figure>'
-                 if s.get('image') else '')
-        paragraphs = '\n'.join(f'<p>{esc(p)}</p>' for p in s['text'][lang])
+        info = journeys.get(s.get('journey'), {})
+        coords = info.get('coords', '')
+        back = f'<a class="story-back" href="{href(root, "stories", lang)}">← {esc(t["all_stories"])}</a>'
+        if s.get('cover'):
+            head = cover(root, s['cover'], s['title'][lang], [('coords', coords), ('cover-sub', s['place'][lang])])
+            head = f'{head}\n<div class="story">{back}</div>'
+        else:
+            head = f'''<header class="story story-head">
+  {back}
+  <p class="coords">{esc(coords)}</p>
+  <h1>{esc(s['title'][lang])}</h1>
+  <p class="place">{esc(s['place'][lang])}</p>
+</header>'''
+        # Paragraphs, with photos placed after the paragraph they name, and the quote after the second
+        inserts = {}
+        for ph in s.get('photos', []):
+            rel = ph['file']
+            caption = ph.get('caption', {}).get(lang, '')
+            cap = f'<figcaption>{esc(caption)}</figcaption>' if caption else ''
+            inserts.setdefault(ph.get('after', 1), []).append(
+                f'<figure class="story-photo">{img(root, rel, caption or s["title"][lang])}{cap}</figure>')
+        quote = s.get('quote', {}).get(lang)
+        if quote:
+            inserts.setdefault(2, []).insert(0, f'<blockquote class="pull">{esc(quote)}</blockquote>')
+        parts = []
+        for i, p in enumerate(s['text'][lang], start=1):
+            first = ' class="first"' if i == 1 else ''
+            parts.append(f'<p{first}>{esc(p)}</p>')
+            parts.extend(inserts.get(i, []))
         nxt = stories[(n + 1) % len(stories)]
         next_link = '' if nxt is s else (
             f'<div class="story-next"><span class="label">{esc(t["next_story"])}</span>'
             f'<a href="{href(root, "story:" + nxt["slug"], lang)}">{esc(nxt["title"][lang])} →</a></div>')
-        body = f'''<article class="story">
-  <a class="story-back" href="{href(root, 'stories', lang)}">← {esc(t['all_stories'])}</a>
-  <h1>{esc(s['title'][lang])}</h1>
-  <p class="place">{esc(s['place'][lang])}</p>
-  {photo}
-  <div class="story-body">
-{paragraphs}
-  </div>
+        journey_link = ''
+        if s.get('journey') in VISIBLE_JOURNEYS:
+            journey_link = (f'<p class="story-journey"><a class="more" href="{href(root, "journey:" + s["journey"], lang)}">'
+                            f'{esc(t["view_journey"])}: {esc(info["name"][lang])} →</a></p>')
+        body = f'''<article>
+{head}
+<div class="story story-body">
+{chr(10).join(parts)}
+</div>
+<div class="story">
+  {journey_link}
   {next_link}
+</div>
 </article>'''
         description = s['text'][lang][0].split('. ')[0] + '.'
-        write(key, lang, layout(lang, key, s['title'][lang], description, body, share_image=s.get('image')))
+        write(key, lang, layout(lang, key, s['title'][lang], description, body, share_image=s.get('cover'),
+                                body_class='has-cover' if s.get('cover') else ''))
 
 
 def build_about(lang):
@@ -431,8 +578,7 @@ def build_contact(lang):
     else:
         form = f'<p class="notice">{esc(t["form_soon"])}</p>'
     body = f'''<div class="contact">
-  <h1 class="page-title">{esc(t['contact_title'])}</h1>
-  <p class="page-intro">{esc(t['contact_intro'])}</p>
+  {page_head(t['contact_title'], t['contact_intro'])}
   {form}
   <p class="social">{esc(t['follow'])} <a href="https://www.instagram.com/{ig}/" target="_blank" rel="noopener">@{ig}</a></p>
 </div>'''
@@ -442,7 +588,7 @@ def build_contact(lang):
 def build_text_page(lang, key):
     t, root = T[lang], '../' * depth_of(key, lang)
     body = f'''<div class="text-page">
-  <h1 class="page-title">{esc(t[key])}</h1>
+  {page_head(t[key])}
 {fragment(key, lang, root)}
 </div>'''
     write(key, lang, layout(lang, key, t[key], t[key + '_description'], body))
@@ -451,12 +597,12 @@ def build_text_page(lang, key):
 def build_404():
     t, base = T['en'], site['base_path']
     body = f'''<div class="text-page centered">
-  <h1 class="page-title">{esc(t['notfound_title'])}</h1>
+  {page_head(t['notfound_title'])}
   <p>{esc(t['notfound_text'])}</p>
   <p lang="de">{esc(T['de']['notfound_text'])}</p>
   <p style="margin-top:30px"><a href="{base}">{esc(t['back_home'])}</a> · <a href="{base}de/" lang="de">{esc(T['de']['back_home'])}</a></p>
 </div>'''
-    page = layout('en', 'home', t['notfound_title'], t['notfound_text'], body, root=base)
+    page = layout('en', '404', t['notfound_title'], t['notfound_text'], body, root=base)
     (DOCS / '404.html').write_text(page.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1), 'utf-8')
 
 
@@ -477,8 +623,8 @@ def build_redirects():
 
 
 def build_sitemap():
-    keys = ['home', *GALLERIES, 'stories', *('story:' + s['slug'] for s in stories),
-            'about', 'contact', 'terms', 'privacy']
+    keys = ['home', 'journeys', *('journey:' + j for j in VISIBLE_JOURNEYS), *GALLERIES,
+            'stories', *('story:' + s['slug'] for s in stories), 'about', 'contact', 'terms', 'privacy']
     urls = '\n'.join(f'  <url><loc>{site["url"]}{path_of(k, lang)}</loc></url>' for k in keys for lang in LANGS)
     (DOCS / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -486,29 +632,38 @@ def build_sitemap():
 
 
 # ---------------------------------------------------------------- checks
-def check_photos():
-    listed = set()
-    for g in GALLERIES:
-        for p in photos[g]:
-            rel = f'{g}/{p["file"]}'
-            listed.add(rel)
-            if not (IMAGES / rel).exists():
-                problems.append(f'photos.json lists images/{rel}, but the file is missing')
-            for lang in LANGS:
-                if not p['title'].get(lang):
-                    problems.append(f'images/{rel}: no {lang.upper()} title')
+def check_content():
+    listed = {p['rel'] for p in ALL}
+    for p in ALL:
+        if not (IMAGES / p['rel']).exists():
+            problems.append(f'photos.json lists images/{p["rel"]}, but the file is missing')
+        if p.get('journey') and p['journey'] not in journeys:
+            problems.append(f'images/{p["rel"]}: journey "{p["journey"]}" is not in journeys.json')
+        for lang in LANGS:
+            if not p['title'].get(lang):
+                problems.append(f'images/{p["rel"]}: no {lang.upper()} title')
+    used_elsewhere = {ABOUT_PHOTO}
     for s in stories:
-        if s.get('image') and not (IMAGES / s['image']).exists():
-            problems.append(f'story "{s["slug"]}" uses images/{s["image"]}, but the file is missing')
-    unused = sorted(str(f.relative_to(IMAGES)).replace('\\', '/') for f in IMAGES.rglob('*')
-                    if f.is_file() and str(f.relative_to(IMAGES)).replace('\\', '/') not in listed)
-    unused = [u for u in unused if u != ABOUT_PHOTO and u not in {s.get('image') for s in stories}]
-    return unused
+        for rel in [s.get('cover')] + [ph['file'] for ph in s.get('photos', [])]:
+            if rel:
+                used_elsewhere.add(rel)
+                if not (IMAGES / rel).exists():
+                    problems.append(f'story "{s["slug"]}" uses images/{rel}, but the file is missing')
+    for j, info in journeys.items():
+        if info.get('cover'):
+            used_elsewhere.add(info['cover'])
+            if not (IMAGES / info['cover']).exists():
+                problems.append(f'journey "{j}" cover images/{info["cover"]} is missing')
+    for rel in site['home_hero'] + site['home_tall']:
+        if rel not in BY_REL:
+            problems.append(f'site.json home photo {rel} is not in photos.json, so it is missing')
+    files = {str(f.relative_to(IMAGES)).replace('\\', '/') for f in IMAGES.rglob('*') if f.is_file()}
+    return sorted(files - listed - used_elsewhere)
 
 
 # ---------------------------------------------------------------- main
 def main():
-    unused = check_photos()
+    unused = check_content()
     if any('missing' in p for p in problems):
         print('\n'.join('  ! ' + p for p in problems))
         sys.exit('Build stopped: fix the problems above first.')
@@ -525,6 +680,7 @@ def main():
 
     for lang in LANGS:
         build_home(lang)
+        build_journeys(lang)
         for g in GALLERIES:
             build_gallery(lang, g)
         build_stories(lang)
@@ -537,7 +693,11 @@ def main():
     build_sitemap()
 
     pages = len(list(DOCS.rglob('index.html')))
-    print(f'Built {pages} pages into docs/  ({sum(len(v) for v in photos.values())} photos, {len(stories)} stories)')
+    print(f'Built {pages} pages into docs/  ({len(ALL)} photos, {len(stories)} stories, '
+          f'journeys shown: {", ".join(VISIBLE_JOURNEYS) or "none"})')
+    hidden = [j for j in journeys if j not in VISIBLE_JOURNEYS]
+    if hidden:
+        print(f'  journeys waiting for photos (need {JOURNEY_MIN_PHOTOS}+): {", ".join(hidden)}')
     for p in problems:
         print('  ! ' + p)
     if unused:

@@ -20,11 +20,11 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=972a61a8">
-<script src="../../assets/site.js?v=d1172133" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=2efe2414">
+<script src="../../assets/site.js?v=c621e45b" defer></script>
 </head>
-<body>
+<body class="">
 <a class="skip" href="#main">Zum Inhalt springen</a>
 
 <header class="site-header">
@@ -34,6 +34,15 @@
       <span class="brand-tag">Fotografie</span>
     </a>
     <div class="header-controls">
+      <nav class="main-nav" aria-label="Menü">
+<a href="../../de/journeys/">Reisen</a>
+<a href="../../de/wildlife/" aria-current="page">Wildtiere</a>
+<a href="../../de/landscapes/">Landschaften</a>
+<a href="../../de/culture/">Mensch &amp; Kultur</a>
+<a href="../../de/stories/">Geschichten</a>
+<a href="../../de/about/">Über mich</a>
+<a href="../../de/contact/">Kontakt</a>
+      </nav>
       <nav class="lang" aria-label="Language"><a href="../../wildlife/" hreflang="en" lang="en" title="English">EN</a><span aria-hidden="true">|</span><a href="../../de/wildlife/" hreflang="de" lang="de" title="Deutsch" aria-current="true">DE</a></nav>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
     </div>
@@ -44,6 +53,7 @@
   <button class="menu-close" type="button" aria-label="Schliessen">&times;</button>
   <nav aria-label="Menü">
 <a href="../../de/" class="gap">Startseite</a>
+<a href="../../de/journeys/">Reisen</a>
 <a href="../../de/wildlife/" aria-current="page">Wildtiere</a>
 <a href="../../de/landscapes/">Landschaften</a>
 <a href="../../de/culture/">Mensch &amp; Kultur</a>
@@ -53,18 +63,20 @@
   </nav>
 </div>
 
+<div class="edge" aria-hidden="true">Timor Novoselsky — Bern, Schweiz · 46.95°N · 7.45°E</div>
+
 <main id="main">
 <h1 class="page-title">Wildtiere</h1>
 <nav class="filters" aria-label="Fotos filtern">
   <button type="button" data-filter="all" aria-pressed="true">Alle</button><button type="button" data-filter="mammals" aria-pressed="false">Säugetiere</button><button type="button" data-filter="macro" aria-pressed="false">Makro &amp; Insekten</button>
 </nav>
 <div class="grid">
-<figure data-tags="mammals"><button type="button" data-title="Junger Dschelada, Simien-Gebirge" data-caption="Ein junger Blutbrustpavian klammert sich im äthiopischen Hochland an seine Mutter."><img class="fade" src="../../images/wildlife/gelada-1.jpg" width="1333" height="2000" alt="Junger Dschelada, Simien-Gebirge" fetchpriority="high" decoding="async"></button></figure>
-<figure data-tags="mammals"><button type="button" data-title="Grasender Dschelada, Äthiopien" data-caption="Nahaufnahme eines Blutbrustpavians beim Grasen auf den Hochlandwiesen."><img class="fade" src="../../images/wildlife/gelada-2.jpg" width="1333" height="2000" alt="Grasender Dschelada, Äthiopien" fetchpriority="high" decoding="async"></button></figure>
-<figure data-tags="mammals"><button type="button" data-title="Dschelada-Herde an der Klippe" data-caption="Eine Gruppe von Blutbrustpavianen am Rande einer steilen Klippe im Simien-Gebirge."><img class="fade" src="../../images/wildlife/gelada-3.jpg" width="2000" height="1333" alt="Dschelada-Herde an der Klippe" fetchpriority="high" decoding="async"></button></figure>
-<figure data-tags="mammals"><button type="button" data-title="Wächter im Hochlandbaum" data-caption="Blutbrustpaviane auf einem vom Wind geformten Baum über dem Hochplateau."><img class="fade" src="../../images/wildlife/gelada-4.jpg" width="1333" height="2000" alt="Wächter im Hochlandbaum" loading="lazy" decoding="async"></button></figure>
-<figure data-tags="mammals"><button type="button" data-title="Porträt im Bergnebel, Äthiopien" data-caption="Ausdrucksstarkes Porträt eines Dscheladas im dichten Hochlandnebel."><img class="fade" src="../../images/wildlife/gelada-5.jpg" width="2000" height="1333" alt="Porträt im Bergnebel, Äthiopien" loading="lazy" decoding="async"></button></figure>
-<figure data-tags="macro"><button type="button" data-title="Bestäuber im Hochland, Äthiopien" data-caption="Makroaufnahme eines Insekts auf einer leuchtend gelben Meskel-Blüte."><img class="fade" src="../../images/wildlife/insect-meskel-flower.jpg" width="2000" height="1333" alt="Bestäuber im Hochland, Äthiopien" loading="lazy" decoding="async"></button></figure>
+<figure data-tags="mammals"><button type="button" data-title="Junger Dschelada, Simien-Gebirge" data-caption="Ein junger Blutbrustpavian klammert sich im äthiopischen Hochland an seine Mutter." data-coords="13.25°N · 38.07°E"><img class="fade" src="../../images/wildlife/gelada-1.jpg" width="1333" height="2000" alt="Junger Dschelada, Simien-Gebirge" fetchpriority="high" decoding="async"><span class="hover-title">Junger Dschelada, Simien-Gebirge</span></button></figure>
+<figure data-tags="mammals"><button type="button" data-title="Grasender Dschelada, Äthiopien" data-caption="Nahaufnahme eines Blutbrustpavians beim Grasen auf den Hochlandwiesen." data-coords="13.25°N · 38.07°E"><img class="fade" src="../../images/wildlife/gelada-2.jpg" width="1333" height="2000" alt="Grasender Dschelada, Äthiopien" fetchpriority="high" decoding="async"><span class="hover-title">Grasender Dschelada, Äthiopien</span></button></figure>
+<figure data-tags="mammals"><button type="button" data-title="Dschelada-Herde an der Klippe" data-caption="Eine Gruppe von Blutbrustpavianen am Rande einer steilen Klippe im Simien-Gebirge." data-coords="13.25°N · 38.07°E"><img class="fade" src="../../images/wildlife/gelada-3.jpg" width="2000" height="1333" alt="Dschelada-Herde an der Klippe" fetchpriority="high" decoding="async"><span class="hover-title">Dschelada-Herde an der Klippe</span></button></figure>
+<figure data-tags="mammals"><button type="button" data-title="Wächter im Hochlandbaum" data-caption="Blutbrustpaviane auf einem vom Wind geformten Baum über dem Hochplateau." data-coords="13.25°N · 38.07°E"><img class="fade" src="../../images/wildlife/gelada-4.jpg" width="1333" height="2000" alt="Wächter im Hochlandbaum" loading="lazy" decoding="async"><span class="hover-title">Wächter im Hochlandbaum</span></button></figure>
+<figure data-tags="mammals"><button type="button" data-title="Porträt im Bergnebel, Äthiopien" data-caption="Ausdrucksstarkes Porträt eines Dscheladas im dichten Hochlandnebel." data-coords="13.25°N · 38.07°E"><img class="fade" src="../../images/wildlife/gelada-5.jpg" width="2000" height="1333" alt="Porträt im Bergnebel, Äthiopien" loading="lazy" decoding="async"><span class="hover-title">Porträt im Bergnebel, Äthiopien</span></button></figure>
+<figure data-tags="macro"><button type="button" data-title="Bestäuber im Hochland, Äthiopien" data-caption="Makroaufnahme eines Insekts auf einer leuchtend gelben Meskel-Blüte." data-coords=""><img class="fade" src="../../images/wildlife/insect-meskel-flower.jpg" width="2000" height="1333" alt="Bestäuber im Hochland, Äthiopien" loading="lazy" decoding="async"><span class="hover-title">Bestäuber im Hochland, Äthiopien</span></button></figure>
 </div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
   <button class="lb-btn lb-close" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -73,7 +85,7 @@
   <button class="lb-btn lb-next" type="button" aria-label="Nächstes Foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
   <figure>
     <img src="data:," alt="">
-    <figcaption><div class="lb-title"></div><div class="lb-caption"></div><div class="lb-count"></div></figcaption>
+    <figcaption><div class="lb-title"></div><div class="lb-caption"></div><div class="lb-coords coords"></div><div class="lb-count"></div></figcaption>
   </figure>
 </div>
 </main>
@@ -81,6 +93,7 @@
 <footer class="site-footer">
   <p class="quote">“Stille Momente, geformt von Licht, Natur und Zeit.”</p>
   <nav aria-label="Footer">
+<a href="../../de/journeys/">Reisen</a>
 <a href="../../de/wildlife/" aria-current="page">Wildtiere</a>
 <a href="../../de/landscapes/">Landschaften</a>
 <a href="../../de/culture/">Mensch &amp; Kultur</a>
@@ -93,6 +106,7 @@
     <a href="../../de/privacy/">Datenschutz</a> ·
     <a href="https://www.instagram.com/timor_nov/" target="_blank" rel="noopener">Instagram</a>
   </p>
+  <p class="coords">Bern, Schweiz · 46.95°N · 7.45°E</p>
   <p class="copy">© 2026 Timor Novoselsky. Alle Rechte vorbehalten.</p>
 </footer>
 
