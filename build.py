@@ -21,6 +21,8 @@ import datetime
 import hashlib
 import html
 import json
+import math
+import random
 import shutil
 import struct
 import sys
@@ -126,6 +128,108 @@ def img(root, rel, alt, cls='fade', eager=False, extra=''):
     loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<img class="{cls}" src="{root}images/{esc(rel)}" width="{w}" height="{h}" '
             f'alt="{esc(alt)}" {loading} decoding="async"{extra}>')
+
+
+# ---------------------------------------------------------------- contour lines
+def topo_svg(seed, w=480, h=320, step=6, levels=18):
+    """A topographic map of an imaginary terrain, the same every time for the same seed.
+    Used where a story has no photo yet, and as a quiet texture."""
+    rnd = random.Random(seed)
+    hills = [(rnd.uniform(-0.2, 1.2) * w, rnd.uniform(-0.2, 1.2) * h,
+              rnd.uniform(55, 180), rnd.uniform(-1, 1.4)) for _ in range(8)]
+    tilt = (rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3))
+
+    def height(x, y):
+        v = tilt[0] * x / w + tilt[1] * y / h
+        for cx, cy, r, a in hills:
+            v += a * math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * r * r))
+        return v
+
+    nx, ny = w // step + 1, h // step + 1
+    grid = [[height(i * step, j * step) for i in range(nx)] for j in range(ny)]
+    lo, hi = min(map(min, grid)), max(map(max, grid))
+
+    def lines_at(level):
+        """Marching squares: the pieces of line where the terrain crosses this height."""
+        segs = []
+        for j in range(ny - 1):
+            for i in range(nx - 1):
+                a, b, c, d = grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]
+                case = (a > level) * 8 + (b > level) * 4 + (c > level) * 2 + (d > level)
+                if case in (0, 15):
+                    continue
+                x, y = i * step, j * step
+                t = lambda p, q: (level - p) / (q - p)
+                top = lambda: (x + step * t(a, b), y)
+                right = lambda: (x + step, y + step * t(b, c))
+                bottom = lambda: (x + step * t(d, c), y + step)
+                left = lambda: (x, y + step * t(a, d))
+                pairs = {1: [(left, bottom)], 2: [(bottom, right)], 3: [(left, right)], 4: [(top, right)],
+                         5: [(left, top), (bottom, right)], 6: [(top, bottom)], 7: [(left, top)],
+                         8: [(left, top)], 9: [(top, bottom)], 10: [(top, right), (left, bottom)],
+                         11: [(top, right)], 12: [(left, right)], 13: [(bottom, right)], 14: [(left, bottom)]}
+                segs += [(p(), q()) for p, q in pairs[case]]
+        # Join the small pieces into long lines
+        key = lambda p: (round(p[0], 3), round(p[1], 3))
+        ends = {}
+        for n, (p, q) in enumerate(segs):
+            ends.setdefault(key(p), []).append(n)
+            ends.setdefault(key(q), []).append(n)
+        used, lines = [False] * len(segs), []
+        for n in range(len(segs)):
+            if used[n]:
+                continue
+            used[n] = True
+            line = list(segs[n])
+            for forward in (True, False):
+                while True:
+                    end = line[-1] if forward else line[0]
+                    m = next((m for m in ends[key(end)] if not used[m]), None)
+                    if m is None:
+                        break
+                    used[m] = True
+                    p, q = segs[m]
+                    other = q if key(p) == key(end) else p
+                    line.append(other) if forward else line.insert(0, other)
+            lines.append(line)
+        return lines
+
+    def path(line):
+        """A smooth curve through the points."""
+        f = lambda p: f'{p[0]:.1f} {p[1]:.1f}'
+        if len(line) < 3:
+            return f'M{f(line[0])}L{f(line[-1])}'
+        out = [f'M{f(line[0])}']
+        for p, q in zip(line[1:-1], line[2:]):
+            out.append(f'Q{f(p)} {f(((p[0] + q[0]) / 2, (p[1] + q[1]) / 2))}')
+        out.append(f'L{f(line[-1])}')
+        return ''.join(out)
+
+    paths = []
+    for k in range(1, levels + 1):
+        d = ''.join(path(l) for l in lines_at(lo + (hi - lo) * k / (levels + 1)) if len(l) > 3)
+        if d:  # every fifth line is stronger, as on a real map
+            strong = k % 5 == 0
+            paths.append(f'<path d="{d}" stroke-width="{1.1 if strong else 0.6}" opacity="{0.55 if strong else 0.3}"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">'
+            f'<defs><radialGradient id="g" cx="30%" cy="25%" r="90%"><stop offset="0" stop-color="#161411"/>'
+            f'<stop offset="1" stop-color="#050505"/></radialGradient></defs>'
+            f'<rect width="{w}" height="{h}" fill="url(#g)"/>'
+            f'<g fill="none" stroke="#c19a6b" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">'
+            f'{"".join(paths)}</g></svg>')
+
+
+_topos = set()
+
+
+def topo_img(root, name, cls='topo'):
+    """An <img> of the contour map for this name (the file is drawn once per build)."""
+    if name not in _topos:
+        target = DOCS / 'assets' / 'topo' / f'{name}.svg'
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(topo_svg(name), 'utf-8')
+        _topos.add(name)
+    return f'<img class="{cls}" src="{root}assets/topo/{name}.svg" alt="" aria-hidden="true">'
 
 
 # ---------------------------------------------------------------- addresses
@@ -284,15 +388,48 @@ def page_head(title, intro=''):
     return f'<h1 class="page-title">{esc(title)}</h1>{intro_html}'
 
 
-def cover(root, rel, title, lines, eager=True):
-    """Full-width opening photo with the title on it (journeys, stories)."""
-    extra = ''.join(f'\n    <p class="{cls}">{esc(text)}</p>' for cls, text in lines if text)
-    return f'''<header class="cover bleed">
-  {img(root, rel, title, 'fade', eager=eager)}
-  <div class="cover-text">
-    <h1>{esc(title)}</h1>{extra}
+def cover(root, title, rel=None, eyebrow='', sub='', short=False, topo=None):
+    """The opening of every page: a full-width photo (or a contour map when there is no photo yet),
+    with a small gold line, the title, and an optional line under it, all in one style."""
+    picture = img(root, rel, title, 'fade', eager=True) if rel else topo_img(root, topo or 'cover')
+    cls = 'cover bleed' + (' short' if short else '') + ('' if rel else ' is-topo')
+    top = f'\n    <p class="coords">{esc(eyebrow)}</p>' if eyebrow else ''
+    under = f'\n    <p class="cover-sub">{esc(sub)}</p>' if sub else ''
+    return f'''<header class="{cls}">
+  {picture}
+  <div class="cover-text">{top}
+    <h1>{esc(title)}</h1>{under}
   </div>
 </header>'''
+
+
+CHAPTERS = ['journeys', *GALLERIES, 'stories', 'about', 'contact']
+
+
+def chapter_picture(key):
+    if key in GALLERIES:
+        return f'{key}/{galleries[key]["cover"]}'
+    return ABOUT_PHOTO if key == 'about' else site['page_covers'][key]
+
+
+def next_band(root, lang, link_key, title, rel=None, topo=None, label=None):
+    """The end of a page: a wide band with the next chapter's photo, like turning a page."""
+    t = T[lang]
+    picture = img(root, rel, title) if rel else topo_img(root, topo or 'next')
+    return f'''<a class="next-chapter bleed" href="{href(root, link_key, lang)}">
+  {picture}
+  <span class="next-text">
+    <span class="coords">{esc(label or t['next_label'])}</span>
+    <span class="next-title">{esc(title)}&nbsp;<span aria-hidden="true">→</span></span>
+  </span>
+</a>'''
+
+
+def next_chapter(root, lang, key):
+    nxt = CHAPTERS[(CHAPTERS.index(key) + 1) % len(CHAPTERS)]
+    if nxt == 'journeys' and not VISIBLE_JOURNEYS:
+        nxt = CHAPTERS[1]
+    return next_band(root, lang, nxt, T[lang][nxt], chapter_picture(nxt))
 
 
 def gallery_card(root, lang, g):
@@ -325,8 +462,10 @@ def story_card(root, lang, s):
     t = T[lang]
     if s.get('cover'):
         picture = f'<div class="card-img">{img(root, s["cover"], s["title"][lang])}</div>'
-    else:
-        picture = f'<div class="card-img empty" aria-hidden="true"><span>{esc(s["place"][lang])}</span></div>'
+    else:  # no photo yet: a contour map of the place, with its coordinates
+        coords = journeys.get(s.get('journey'), {}).get('coords', '')
+        picture = (f'<div class="card-img empty">{topo_img(root, s["slug"])}'
+                   f'<span class="coords">{esc(coords)}</span></div>')
     teaser = s['text'][lang][0].split('. ')[0] + '…'
     return f'''<a class="card" href="{href(root, 'story:' + s['slug'], lang)}">
   {picture}
@@ -438,23 +577,29 @@ def build_gallery(lang, g):
     used = {tag for p in photos[g] for tag in p['tags']}
     options = [(f['id'], f[lang]) for f in galleries[g]['filters'] if f['id'] in used]
     items = [p for p in ALL if p['gallery'] == g]
-    body = f'''{page_head(t[g])}
+    rel = chapter_picture(g)
+    body = f'''{cover(root, t[g], rel, eyebrow=f"{len(items)} {t['photos']}", short=True)}
 {filter_bar(lang, options)}
-{photo_grid(root, lang, items, lambda p: p['tags'])}
-{lightbox(t)}'''
-    rel = f'{g}/{galleries[g]["cover"]}'
-    write(g, lang, layout(lang, g, t[g], galleries[g]['description'][lang], body, share_image=rel))
+{photo_grid(root, lang, items, lambda p: p['tags'], eager_count=0)}
+{lightbox(t)}
+{next_chapter(root, lang, g)}'''
+    write(g, lang, layout(lang, g, t[g], galleries[g]['description'][lang], body, share_image=rel,
+                          body_class='has-cover'))
 
 
 def build_journeys(lang):
     t, root = T[lang], '../' * depth_of('journeys', lang)
-    body = f'''{page_head(t['journeys'], t['journeys_intro'])}
+    rel = chapter_picture('journeys')
+    eyebrow = count_label(lang, len(VISIBLE_JOURNEYS), 'journey_one', 'journey_many')
+    body = f'''{cover(root, t['journeys'], rel, eyebrow=eyebrow, sub=t['journeys_intro'], short=True)}
 <div class="journeys">
 {''.join(journey_card(root, lang, j) for j in VISIBLE_JOURNEYS)}
-</div>'''
-    write('journeys', lang, layout(lang, 'journeys', t['journeys'], t['journeys_description'], body))
+</div>
+{next_chapter(root, lang, 'journeys')}'''
+    write('journeys', lang, layout(lang, 'journeys', t['journeys'], t['journeys_description'], body,
+                                   share_image=rel, body_class='has-cover'))
 
-    for j in VISIBLE_JOURNEYS:
+    for n, j in enumerate(VISIBLE_JOURNEYS):
         info, key = journeys[j], 'journey:' + j
         root = '../' * depth_of(key, lang)
         items = journey_photos(j)
@@ -468,12 +613,20 @@ def build_journeys(lang):
   <div class="cards two">{''.join(story_card(root, lang, s) for s in story_list)}</div>
 </section>'''
         galleries_here = [g for g in GALLERIES if any(p['gallery'] == g for p in items)]
-        body = f'''{cover(root, rel, info['name'][lang], [('coords', info.get('coords')), ('cover-sub', info['region'][lang])])}
+        if len(VISIBLE_JOURNEYS) > 1:  # the next journey, round and round
+            nj = VISIBLE_JOURNEYS[(n + 1) % len(VISIBLE_JOURNEYS)]
+            ninfo = journeys[nj]
+            ending = next_band(root, lang, 'journey:' + nj, ninfo['name'][lang],
+                               ninfo.get('cover') or journey_photos(nj)[0]['rel'])
+        else:
+            ending = next_chapter(root, lang, 'journeys')
+        body = f'''{cover(root, info['name'][lang], rel, eyebrow=info.get('coords'), sub=info['region'][lang])}
 {f'<p class="lead">{esc(intro)}</p>' if intro else ''}
 {stories_html}
 {filter_bar(lang, [(g, t[g]) for g in galleries_here])}
 {photo_grid(root, lang, items, lambda p: [p['gallery']], eager_count=0)}
-{lightbox(t)}'''
+{lightbox(t)}
+{ending}'''
         description = intro or f'{info["name"][lang]} · {info["region"][lang]}'
         write(key, lang, layout(lang, key, info['name'][lang], description, body, share_image=rel,
                                 body_class='has-cover'))
@@ -481,36 +634,31 @@ def build_journeys(lang):
 
 def build_stories(lang):
     t, root = T[lang], '../' * depth_of('stories', lang)
-    body = f'''{page_head(t['stories'], t['stories_intro'])}
+    rel = chapter_picture('stories')
+    eyebrow = count_label(lang, len(stories), 'story_one', 'story_many')
+    body = f'''{cover(root, t['stories'], rel, eyebrow=eyebrow, sub=t['stories_intro'], short=True)}
 <div class="cards two">
 {''.join(story_card(root, lang, s) for s in stories)}
-</div>'''
-    write('stories', lang, layout(lang, 'stories', t['stories'], t['stories_description'], body))
+</div>
+{next_chapter(root, lang, 'stories')}'''
+    write('stories', lang, layout(lang, 'stories', t['stories'], t['stories_description'], body,
+                                  share_image=rel, body_class='has-cover'))
 
     for n, s in enumerate(stories):
         key = 'story:' + s['slug']
         root = '../' * depth_of(key, lang)
         info = journeys.get(s.get('journey'), {})
-        coords = info.get('coords', '')
+        # Opening: the story's photo, or until there is one, a contour map of the place
+        head = cover(root, s['title'][lang], s.get('cover'), eyebrow=info.get('coords', ''),
+                     sub=s['place'][lang], topo=s['slug'])
         back = f'<a class="story-back" href="{href(root, "stories", lang)}">← {esc(t["all_stories"])}</a>'
-        if s.get('cover'):
-            head = cover(root, s['cover'], s['title'][lang], [('coords', coords), ('cover-sub', s['place'][lang])])
-            head = f'{head}\n<div class="story">{back}</div>'
-        else:
-            head = f'''<header class="story story-head">
-  {back}
-  <p class="coords">{esc(coords)}</p>
-  <h1>{esc(s['title'][lang])}</h1>
-  <p class="place">{esc(s['place'][lang])}</p>
-</header>'''
         # Paragraphs, with photos placed after the paragraph they name, and the quote after the second
         inserts = {}
         for ph in s.get('photos', []):
-            rel = ph['file']
             caption = ph.get('caption', {}).get(lang, '')
             cap = f'<figcaption>{esc(caption)}</figcaption>' if caption else ''
             inserts.setdefault(ph.get('after', 1), []).append(
-                f'<figure class="story-photo">{img(root, rel, caption or s["title"][lang])}{cap}</figure>')
+                f'<figure class="story-photo">{img(root, ph["file"], caption or s["title"][lang])}{cap}</figure>')
         quote = s.get('quote', {}).get(lang)
         if quote:
             inserts.setdefault(2, []).insert(0, f'<blockquote class="pull">{esc(quote)}</blockquote>')
@@ -519,27 +667,28 @@ def build_stories(lang):
             first = ' class="first"' if i == 1 else ''
             parts.append(f'<p{first}>{esc(p)}</p>')
             parts.extend(inserts.get(i, []))
-        nxt = stories[(n + 1) % len(stories)]
-        next_link = '' if nxt is s else (
-            f'<div class="story-next"><span class="label">{esc(t["next_story"])}</span>'
-            f'<a href="{href(root, "story:" + nxt["slug"], lang)}">{esc(nxt["title"][lang])} →</a></div>')
         journey_link = ''
         if s.get('journey') in VISIBLE_JOURNEYS:
             journey_link = (f'<p class="story-journey"><a class="more" href="{href(root, "journey:" + s["journey"], lang)}">'
                             f'{esc(t["view_journey"])}: {esc(info["name"][lang])} →</a></p>')
+        nxt = stories[(n + 1) % len(stories)]
+        if nxt is s:
+            ending = next_chapter(root, lang, 'stories')
+        else:
+            ending = next_band(root, lang, 'story:' + nxt['slug'], nxt['title'][lang], nxt.get('cover'),
+                               topo=nxt['slug'], label=t['next_story'])
         body = f'''<article>
 {head}
 <div class="story story-body">
+{back}
 {chr(10).join(parts)}
+{journey_link}
 </div>
-<div class="story">
-  {journey_link}
-  {next_link}
-</div>
-</article>'''
+</article>
+{ending}'''
         description = s['text'][lang][0].split('. ')[0] + '.'
         write(key, lang, layout(lang, key, s['title'][lang], description, body, share_image=s.get('cover'),
-                                body_class='has-cover' if s.get('cover') else ''))
+                                body_class='has-cover'))
 
 
 def build_about(lang):
@@ -548,11 +697,13 @@ def build_about(lang):
     body = f'''<div class="about">
   <div class="about-photo">{img(root, ABOUT_PHOTO, site['name'], eager=True)}</div>
   <div class="about-text">
+    <p class="coords">{esc(t['home_base'])} · {HOME_COORDS}</p>
     <h1>{esc(t['about_title'])}</h1>
 {fragment('about', lang, root)}
     <p class="social">{esc(t['follow'])} <a href="https://www.instagram.com/{ig}/" target="_blank" rel="noopener">@{ig}</a></p>
   </div>
-</div>'''
+</div>
+{next_chapter(root, lang, 'about')}'''
     write('about', lang, layout(lang, 'about', t['about'], t['about_description'], body, share_image=ABOUT_PHOTO))
 
 
@@ -577,12 +728,16 @@ def build_contact(lang):
 </form>'''
     else:
         form = f'<p class="notice">{esc(t["form_soon"])}</p>'
-    body = f'''<div class="contact">
-  {page_head(t['contact_title'], t['contact_intro'])}
+    rel = chapter_picture('contact')
+    body = f'''{cover(root, t['contact_title'], rel, eyebrow=f"{t['home_base']} · {HOME_COORDS}", short=True)}
+<div class="contact">
+  <p class="lead">{esc(t['contact_intro'])}</p>
   {form}
   <p class="social">{esc(t['follow'])} <a href="https://www.instagram.com/{ig}/" target="_blank" rel="noopener">@{ig}</a></p>
-</div>'''
-    write('contact', lang, layout(lang, 'contact', t['contact'], t['contact_description'], body))
+</div>
+{next_chapter(root, lang, 'contact')}'''
+    write('contact', lang, layout(lang, 'contact', t['contact'], t['contact_description'], body,
+                                  share_image=rel, body_class='has-cover'))
 
 
 def build_text_page(lang, key):

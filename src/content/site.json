@@ -20,6 +20,11 @@
     "landscapes/schwarzwasser-3.jpg",
     "landscapes/bern-1.jpg"
   ],
+  "page_covers": {
+    "journeys": "landscapes/bietschhorn-1.jpg",
+    "stories": "landscapes/loetschenpass.jpg",
+    "contact": "landscapes/schwarzwasser-6.jpg"
+  },
   "text": {
     "en": {
       "lang_name": "English",
@@ -40,6 +45,9 @@
       "photos": "photos",
       "galleries": "Galleries",
       "journeys": "Journeys",
+      "journey_one": "journey",
+      "journey_many": "journeys",
+      "next_label": "Next",
       "journeys_intro": "Places I have travelled to, each with its photographs and stories.",
       "journeys_description": "Photo journeys by Timor Novoselsky: Switzerland, Ethiopia and beyond.",
       "view_journey": "View journey",
@@ -104,6 +112,9 @@
       "photos": "Fotos",
       "galleries": "Galerien",
       "journeys": "Reisen",
+      "journey_one": "Reise",
+      "journey_many": "Reisen",
+      "next_label": "Weiter",
       "journeys_intro": "Orte, an die ich gereist bin, jeweils mit ihren Bildern und Geschichten.",
       "journeys_description": "Fotoreisen von Timor Novoselsky: Schweiz, Äthiopien und weiter.",
       "view_journey": "Reise ansehen",

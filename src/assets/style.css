@@ -168,27 +168,20 @@ main {
     padding: calc(var(--header-h) + 40px) var(--pad) 0;
 }
 
-.page-title {
+/* One heading style for the whole site: large light serif, normal capitals, left-aligned,
+   with a thin gold line under it (the same voice as the titles on the opening photos) */
+.page-title, .section-title {
     font-family: var(--serif-display);
     font-weight: 300;
-    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    text-align: center;
-    margin: 0 0 12px;
+    letter-spacing: 1.5px;
+    line-height: 1.1;
+    text-align: left;
 }
+.page-title { font-size: clamp(2.4rem, 5vw, 3.8rem); margin: 0 0 12px; }
+.section-title { font-size: clamp(1.9rem, 3vw, 2.6rem); margin: 0 0 34px; }
+.centered .page-title { text-align: center; }
 
-.page-intro { text-align: center; color: var(--text-muted); margin: 0 auto 40px; max-width: 640px; }
-
-.section-title {
-    font-family: var(--serif-display);
-    font-weight: 300;
-    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    text-align: center;
-    margin: 0 0 30px;
-}
+.page-intro { color: var(--text-muted); margin: 0 0 40px; max-width: 640px; }
 
 .reveal { opacity: 0; transform: translateY(25px); transition: opacity 0.8s ease, transform 0.8s ease; }
 .reveal.is-visible, .no-js .reveal { opacity: 1; transform: none; }
@@ -196,8 +189,9 @@ main {
 /* A thin gold line under every page and section title */
 .page-title::after, .section-title::after {
     content: ''; display: block; width: 44px; height: 1px;
-    background: var(--accent); margin: 18px auto 0; opacity: 0.8;
+    background: var(--accent); margin: 18px 0 0; opacity: 0.8;
 }
+.centered .page-title::after { margin-left: auto; margin-right: auto; }
 
 /* Coordinates: the small "travel journal" line under places */
 .coords {
@@ -311,7 +305,43 @@ main {
     font-family: var(--serif-display); font-weight: 300; font-size: clamp(2.6rem, 6vw, 5rem);
     letter-spacing: 2px; line-height: 1.05; margin: 10px 0 8px;
 }
-.cover-sub { margin: 0; font-style: italic; color: rgba(255, 255, 255, 0.8); letter-spacing: 1px; }
+.cover-sub { margin: 0; font-style: italic; color: rgba(255, 255, 255, 0.8); letter-spacing: 1px; max-width: 640px; }
+.cover.short { height: 60vh; height: 60svh; min-height: 380px; margin-bottom: 50px; }
+.cover-text h1::after {
+    content: ''; display: block; width: 44px; height: 1px; background: var(--accent); margin: 16px 0 14px; opacity: 0.8;
+}
+/* An opening with a contour map instead of a photo: a little quieter at the bottom */
+.cover.is-topo::after { background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.6) 100%); }
+
+/* The end of every page: the next chapter, as a wide photo you can step into */
+.next-chapter {
+    position: relative; display: block; height: 52vh; min-height: 320px;
+    overflow: hidden; margin-top: 90px; background: var(--surface);
+}
+.next-chapter img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transition: opacity 0.6s ease, transform 1.4s ease;
+}
+.next-chapter:hover img, .next-chapter:focus-visible img { transform: scale(1.04); }
+/* Darkened, and fading into the footer, as at the end of the home page */
+.next-chapter::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.85) 82%, #000 100%);
+}
+.next-text {
+    position: absolute; z-index: 1; top: 50%; transform: translateY(-60%);
+    left: max(var(--pad), calc(50% - var(--page-w) / 2 + var(--pad)));
+    right: var(--pad); max-width: 1000px;
+    display: flex; flex-direction: column; gap: 10px;
+}
+.next-title {
+    font-family: var(--serif-display); font-weight: 300; font-size: clamp(2.2rem, 5vw, 4.2rem);
+    letter-spacing: 1.5px; line-height: 1.1; transition: color 0.3s;
+}
+.next-title span { display: inline-block; transition: transform 0.4s ease; }
+.next-chapter:hover .next-title span { transform: translateX(10px); }
+.next-chapter:hover .next-title { color: var(--accent-light); }
+main:has(> .next-chapter:last-child) + .site-footer { margin-top: -110px; position: relative; z-index: 2; }
 .lead {
     max-width: 760px; margin: 0 auto 70px; text-align: center;
     font-family: var(--serif-display); font-style: italic; font-weight: 300;
@@ -354,16 +384,11 @@ main {
 .card-meta { color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; }
 .card-text { color: var(--text-muted); font-size: 0.95rem; margin: 8px 0 12px; }
 
-/* A story without a photo yet: a quiet text panel instead of an image */
-.card-img.empty {
-    display: flex; align-items: center; justify-content: center;
-    border: 1px solid var(--line);
-    background: radial-gradient(circle at 30% 20%, #161616, #050505);
-}
-.card-img.empty span {
-    font-family: var(--serif-display); font-size: 1.1rem; letter-spacing: 4px;
-    text-transform: uppercase; color: rgba(255, 255, 255, 0.35); padding: 20px; text-align: center;
-}
+/* A story without a photo yet: a contour map of the place, with its coordinates */
+.card-img.empty { border: 1px solid var(--line); }
+.card-img .topo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: none; }
+.card:hover .card-img .topo { transform: scale(1.04); }
+.card-img.empty .coords { position: absolute; left: 20px; bottom: 16px; }
 
 .more {
     color: var(--accent); font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;
@@ -474,15 +499,8 @@ main:has(> .tall:last-child) + .site-footer { margin-top: -90px; position: relat
 
 /* ---------- 7. Stories ---------- */
 .story { max-width: 780px; margin: 0 auto; }
-.story-back { display: inline-block; color: var(--text-muted); font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 30px; }
+.story-back { display: inline-block; color: var(--text-muted); font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 40px; }
 .story-back:hover { color: var(--text); }
-.story h1 {
-    font-family: var(--serif-display); font-weight: 300;
-    font-size: clamp(2rem, 4vw, 3rem); letter-spacing: 1px; line-height: 1.2; margin: 0 0 10px;
-}
-.story .place { color: var(--text-muted); font-style: italic; letter-spacing: 1.5px; text-transform: uppercase; font-size: 0.85rem; margin: 0 0 50px; }
-.story-head .coords { margin-bottom: 14px; }
-.story-head { padding-top: 20px; }
 .story-body p { color: #d0d0d0; font-size: 1.1rem; line-height: 2; margin: 0 0 1.5em; }
 /* A large decorative first letter, as in a magazine */
 .story-body p.first::first-letter {
@@ -501,9 +519,6 @@ main:has(> .tall:last-child) + .site-footer { margin-top: -90px; position: relat
     font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.45; color: var(--text);
 }
 .story-journey { margin: 40px 0 0; }
-.story-next { border-top: 1px solid var(--line); margin-top: 50px; padding-top: 30px; }
-.story-next a { font-family: var(--serif-display); font-size: 1.4rem; display: block; margin-top: 6px; }
-.story-next a:hover { color: var(--accent-light); }
 
 /* ---------- 8. About ---------- */
 .about { display: grid; grid-template-columns: 5fr 6fr; gap: 70px; align-items: start; }
@@ -515,9 +530,10 @@ main:has(> .tall:last-child) + .site-footer { margin-top: -90px; position: relat
     background: linear-gradient(to right, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.7) 80%, #000 100%);
 }
 .about h1 {
-    font-family: var(--serif-display); font-weight: 300; font-size: clamp(2.5rem, 4vw, 3.5rem);
-    letter-spacing: 3px; margin: 0 0 30px;
+    font-family: var(--serif-display); font-weight: 300; font-size: clamp(2.5rem, 4vw, 3.6rem);
+    letter-spacing: 1.5px; line-height: 1.1; margin: 10px 0 30px;
 }
+.about h1::after { content: ''; display: block; width: 44px; height: 1px; background: var(--accent); margin-top: 18px; opacity: 0.8; }
 .about-text > p { color: var(--text-soft); font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 2; margin: 0 0 24px; }
 .philosophy {
     margin: 30px 0; padding: 22px 28px;
@@ -531,7 +547,8 @@ main:has(> .tall:last-child) + .site-footer { margin-top: -90px; position: relat
 .gear li::before { content: "·"; margin-right: 10px; color: rgba(255, 255, 255, 0.4); }
 
 /* ---------- 9. Contact ---------- */
-.contact { max-width: 600px; margin: 0 auto; text-align: center; }
+.contact { max-width: 640px; margin: 0 auto; text-align: center; }
+.contact .lead { margin-bottom: 40px; }
 .contact form { display: flex; flex-direction: column; gap: 30px; text-align: left; margin-top: 20px; }
 .field label { display: block; margin-bottom: 4px; }
 .field input, .field textarea {
@@ -609,6 +626,9 @@ main:has(> .tall:last-child) + .site-footer { margin-top: -90px; position: relat
     .hero-text { bottom: 90px; }
     .hero-place { left: var(--pad); right: auto; bottom: auto; top: calc(var(--header-h) + 14px); text-align: left; }
     .cover { height: 62vh; }
+    .cover.short { height: 48vh; min-height: 320px; margin-bottom: 36px; }
+    .next-chapter { height: 42vh; min-height: 280px; margin-top: 60px; }
+    main:has(> .next-chapter:last-child) + .site-footer { margin-top: -70px; }
     .about { grid-template-columns: 1fr; }
     .about-photo { position: relative; top: auto; }
     .about-photo img { max-height: 55vh; }
