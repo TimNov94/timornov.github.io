@@ -206,9 +206,22 @@ main {
 .home main, .has-cover main { padding-top: 0; }
 .home .site-header, .has-cover .site-header { transition: background 0.5s ease, border-color 0.5s ease; }
 .home .site-header:not(.is-scrolled), .has-cover .site-header:not(.is-scrolled) {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
-    backdrop-filter: none; border-bottom-color: transparent;
+    background: transparent; backdrop-filter: none; border-bottom-color: transparent;
 }
+/* While over the photo: a soft shade that reaches below the header, so the menu stays readable
+   on bright skies and snow (it sits in its own layer, so no hard edge or line) */
+.site-header::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 170px;
+    z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.5s ease;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 45%, rgba(0, 0, 0, 0) 100%);
+}
+.home .site-header:not(.is-scrolled)::before, .has-cover .site-header:not(.is-scrolled)::before { opacity: 1; }
+.home .site-header:not(.is-scrolled) :is(.brand, .main-nav a, .lang a, .menu-btn),
+.has-cover .site-header:not(.is-scrolled) :is(.brand, .main-nav a, .lang a, .menu-btn) {
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7), 0 0 2px rgba(0, 0, 0, 0.5);
+}
+.home .site-header:not(.is-scrolled) .main-nav a:not([aria-current]),
+.has-cover .site-header:not(.is-scrolled) .main-nav a:not([aria-current]) { color: rgba(255, 255, 255, 0.88); }
 
 /* Text standing along the left edge of the page, like the spine of a photo book */
 .edge {
@@ -543,6 +556,9 @@ main:has(> .tall:last-child) + .site-footer { margin-top: -90px; position: relat
 .philosophy p { margin: 0; color: #aaa; font-style: italic; }
 .philosophy .label { font-style: normal; margin-bottom: 8px; color: var(--text); }
 .about-text h2.label { color: var(--text); margin: 30px 0 12px; }
+.about-cta { margin: 40px 0 0; padding-top: 28px; border-top: 1px solid var(--line); color: var(--text-soft); }
+.about-cta .more { margin-left: 6px; }
+.about .social { text-align: left; margin-top: 18px; }
 .gear { list-style: none; padding: 0; margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.9; }
 .gear li::before { content: "·"; margin-right: 10px; color: rgba(255, 255, 255, 0.4); }
 

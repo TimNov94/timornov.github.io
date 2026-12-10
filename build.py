@@ -403,7 +403,8 @@ def cover(root, title, rel=None, eyebrow='', sub='', short=False, topo=None):
 </header>'''
 
 
-CHAPTERS = ['journeys', *GALLERIES, 'stories', 'about', 'contact']
+# The order of the "next chapter" bands. About and Contact end the visit, so they have none.
+CHAPTERS = ['journeys', *GALLERIES, 'stories', 'about']
 
 
 def chapter_picture(key):
@@ -700,10 +701,10 @@ def build_about(lang):
     <p class="coords">{esc(t['home_base'])} · {HOME_COORDS}</p>
     <h1>{esc(t['about_title'])}</h1>
 {fragment('about', lang, root)}
+    <p class="about-cta">{esc(t['about_cta'])} <a class="more" href="{href(root, 'contact', lang)}">{esc(t['contact_title'])} →</a></p>
     <p class="social">{esc(t['follow'])} <a href="https://www.instagram.com/{ig}/" target="_blank" rel="noopener">@{ig}</a></p>
   </div>
-</div>
-{next_chapter(root, lang, 'about')}'''
+</div>'''
     write('about', lang, layout(lang, 'about', t['about'], t['about_description'], body, share_image=ABOUT_PHOTO))
 
 
@@ -734,8 +735,7 @@ def build_contact(lang):
   <p class="lead">{esc(t['contact_intro'])}</p>
   {form}
   <p class="social">{esc(t['follow'])} <a href="https://www.instagram.com/{ig}/" target="_blank" rel="noopener">@{ig}</a></p>
-</div>
-{next_chapter(root, lang, 'contact')}'''
+</div>'''
     write('contact', lang, layout(lang, 'contact', t['contact'], t['contact_description'], body,
                                   share_image=rel, body_class='has-cover'))
 
