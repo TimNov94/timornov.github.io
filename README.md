@@ -49,3 +49,8 @@ py -m http.server 8765 --directory docs
 ```
 
 Then open http://127.0.0.1:8765/
+
+## Apps (not linked from the menu)
+
+- `src/budget/` – the budget app, at `/budget/`
+- `src/lesen/` – the German reader, at `/lesen/`. How to add books: `tools/lesen/README.md`

@@ -1,0 +1,207 @@
+{
+ "_help": "Books for the reader app (src/lesen). Each book is a public-domain text from Project Gutenberg. level: 1 = easier, 2 = medium, 3 = harder. mode 'pre': a chapter title is a short line after 3+ empty lines. mode 'illus': a chapter title is the line after an [Illustration] mark. start: the first chapter title; stop: text that starts the block where the story ends. titles: nicer names for chapter titles (as they appear in the text). drop: chapter titles whose text is left out.",
+ "books": [
+  {
+   "id": "grimm",
+   "gutenberg": 77905,
+   "title": "Grimms Märchen",
+   "author": "Brüder Grimm",
+   "level": 1,
+   "about": "Die bekanntesten Märchen: Rotkäppchen, Hänsel und Gretel, Aschenputtel …",
+   "mode": "illus",
+   "start": "Marienkind",
+   "stop": "Inhalt",
+   "drop": [
+    "Der Hase und der Igel",
+    "Von dem Fischer un syner Fru",
+    "Von dem Machandelboom",
+    "Das Bürle im Himmel",
+    "Die drei Vügelkens"
+   ],
+   "titles": {
+    "Tischchen Goldesel, Knüppel aus deck dich, und dem Sack": "Tischchen deck dich, Goldesel und Knüppel aus dem Sack",
+    "Der treue Johannes": "Der treue Johannes",
+    "Der Wolf und die sieben jungen Geisslein": "Der Wolf und die sieben jungen Geißlein",
+    "Die Drei Männlein im Walde": "Die drei Männlein im Walde",
+    "Die Drei Brüder": "Die drei Brüder"
+   }
+  },
+  {
+   "id": "bechstein",
+   "gutenberg": 63465,
+   "title": "Bechsteins Märchenbuch",
+   "author": "Ludwig Bechstein",
+   "level": 1,
+   "about": "Lustige und spannende Volksmärchen, kurz und einfach erzählt.",
+   "mode": "pre",
+   "min_pre": 3,
+   "start": "Vom tapfern Schneiderlein.",
+   "stop": "Alphabetisches Verzeichnis"
+  },
+  {
+   "id": "andersen",
+   "gutenberg": 19163,
+   "title": "Andersens Märchen",
+   "author": "Hans Christian Andersen",
+   "level": 1,
+   "about": "Das hässliche Entlein, Der Schneemann, Das Feuerzeug und mehr.",
+   "mode": "pre",
+   "min_pre": 3,
+   "start": "Däumelieschen.",
+   "stop": "Errata"
+  },
+  {
+   "id": "heidi1",
+   "gutenberg": 7500,
+   "title": "Heidi (Teil 1)",
+   "author": "Johanna Spyri",
+   "level": 1,
+   "about": "Heidi zieht zum Großvater auf die Alm – und muss dann nach Frankfurt.",
+   "mode": "pre",
+   "min_pre": 3,
+   "start": "Zum Alm-Öhi hinauf"
+  },
+  {
+   "id": "heidi2",
+   "gutenberg": 7512,
+   "title": "Heidi (Teil 2)",
+   "author": "Johanna Spyri",
+   "level": 1,
+   "about": "Heidi ist wieder auf der Alm, und Klara kommt zu Besuch.",
+   "mode": "pre",
+   "min_pre": 3,
+   "start": "Reisezurüstungen"
+  },
+  {
+   "id": "hauff1",
+   "gutenberg": 6638,
+   "title": "Kalif Storch und Der kleine Muck",
+   "author": "Wilhelm Hauff",
+   "level": 2,
+   "about": "Orientalische Märchen einer Karawane in der Wüste.",
+   "mode": "pre",
+   "min_pre": 3,
+   "start": "Die Karawane"
+  },
+  {
+   "id": "hauff2",
+   "gutenberg": 6639,
+   "title": "Zwerg Nase",
+   "author": "Wilhelm Hauff",
+   "level": 2,
+   "about": "Märchen-Almanach 1827: Zwerg Nase, Der Affe als Mensch und mehr.",
+   "mode": "pre",
+   "min_pre": 3,
+   "start": "Der Scheik von Alessandria und seine Sklaven"
+  },
+  {
+   "id": "regentrude",
+   "gutenberg": 8923,
+   "title": "Die Regentrude",
+   "author": "Theodor Storm",
+   "level": 2,
+   "about": "Ein Kunstmärchen: Ein heißer Sommer, und nur die Regentrude kann helfen.",
+   "mode": "single"
+  },
+  {
+   "id": "immensee",
+   "gutenberg": 6651,
+   "title": "Immensee",
+   "author": "Theodor Storm",
+   "level": 2,
+   "about": "Eine kurze, stille Liebesgeschichte – ein Klassiker für Deutschlernende.",
+   "mode": "pre",
+   "min_pre": 3,
+   "start": "DER ALTE",
+   "titles": {
+    "DER ALTE": "Der Alte",
+    "DIE KINDER": "Die Kinder",
+    "IM WALDE": "Im Walde",
+    "DA STAND DAS KIND AM WEGE": "Da stand das Kind am Wege",
+    "DAHEIM": "Daheim",
+    "EIN BRIEF": "Ein Brief",
+    "IMMENSEE": "Immensee",
+    "MEINE MUTTER HAT’S GEWOLLT": "Meine Mutter hat’s gewollt",
+    "ELISABETH": "Elisabeth"
+   }
+  },
+  {
+   "id": "arrabbiata",
+   "gutenberg": 7858,
+   "title": "L’Arrabbiata",
+   "author": "Paul Heyse",
+   "level": 2,
+   "about": "Eine Novelle aus Italien: Ein junger Fährmann und ein stolzes Mädchen.",
+   "mode": "single",
+   "stop": "Ende dieses Projekt Gutenberg"
+  },
+  {
+   "id": "verwandlung",
+   "gutenberg": 22367,
+   "title": "Die Verwandlung",
+   "author": "Franz Kafka",
+   "level": 2,
+   "about": "Gregor Samsa wacht eines Morgens als Käfer auf.",
+   "mode": "pre",
+   "min_pre": 3,
+   "start": "I."
+  },
+  {
+   "id": "landarzt",
+   "gutenberg": 21989,
+   "title": "Ein Landarzt",
+   "author": "Franz Kafka",
+   "level": 3,
+   "about": "Kleine Erzählungen, darunter »Vor dem Gesetz« und »Ein Bericht für eine Akademie«.",
+   "mode": "pre",
+   "min_pre": 3,
+   "start": "Der neue Advokat."
+  },
+  {
+   "id": "schlemihl",
+   "gutenberg": 31538,
+   "title": "Peter Schlemihl",
+   "author": "Adelbert von Chamisso",
+   "level": 3,
+   "about": "Ein Mann verkauft seinen Schatten – und bekommt dafür unendlich viel Gold.",
+   "mode": "numbered",
+   "start": "Peter Schlemihls wundersame Geschichte.",
+   "stop": "An Adelbert von Chamisso."
+  },
+  {
+   "id": "taugenichts",
+   "gutenberg": 35312,
+   "title": "Aus dem Leben eines Taugenichts",
+   "author": "Joseph von Eichendorff",
+   "level": 3,
+   "about": "Ein fröhlicher junger Mann zieht mit seiner Geige in die Welt – bis nach Italien.",
+   "mode": "pre",
+   "min_pre": 3,
+   "start": "Erstes Kapitel"
+  },
+  {
+   "id": "birnbaum",
+   "gutenberg": 26686,
+   "title": "Unterm Birnbaum",
+   "author": "Theodor Fontane",
+   "level": 3,
+   "about": "Ein Kriminalroman aus einem Dorf an der Oder.",
+   "mode": "pre",
+   "min_pre": 3,
+   "start": "I.",
+   "stop": "Neue Prachtwerke"
+  },
+  {
+   "id": "geheimnis",
+   "gutenberg": 24173,
+   "title": "Brennendes Geheimnis",
+   "author": "Stefan Zweig",
+   "level": 3,
+   "about": "Ein Junge in einem Hotel in den Bergen merkt, dass die Erwachsenen ein Geheimnis haben.",
+   "mode": "pre",
+   "min_pre": 3,
+   "start": "Der Partner",
+   "stop": "[Anmerkungen zur Transkription"
+  }
+ ]
+}
