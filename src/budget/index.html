@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Budget">
+<title>Unser Budget</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  :root {
+    --bg: #f4f6f5; --card: #fff; --ink: #17211f; --muted: #66736f; --line: #e2e8e6;
+    --accent: #0f766e; --accent-soft: #ccfbf1; --danger: #b42318; --warn: #b54708;
+    --radius: 16px;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0e1513; --card: #18221f; --ink: #e9efed; --muted: #94a3a0; --line: #26332f;
+            --accent: #2dd4bf; --accent-soft: #134e4a; --danger: #f97066; --warn: #fdb022; }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  body { padding-bottom: calc(76px + var(--safe-b)); }
+  main { max-width: 560px; margin: 0 auto; padding: 14px 14px 24px; }
+  h1 { font-size: 1.15rem; margin: 6px 2px 14px; display: flex; justify-content: space-between; align-items: baseline; }
+  h1 small { font-weight: 500; color: var(--muted); font-size: .85rem; }
+  h2 { font-size: .95rem; color: var(--muted); font-weight: 600; margin: 22px 4px 8px; }
+  .card { background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .hidden { display: none !important; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  /* Amount */
+  .amount-wrap { display: flex; align-items: center; gap: 10px; direction: ltr;
+    border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+  .amount-wrap:focus-within { border-color: var(--accent); }
+  .amount-wrap span { color: var(--muted); font-weight: 600; }
+  #amount { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink);
+    font-size: 2.6rem; font-weight: 700; padding: 2px 0; text-align: right; }
+  #amount::placeholder { color: var(--line); }
+
+  /* Chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1.5px solid var(--line); background: var(--card); border-radius: 999px;
+    padding: 9px 14px; font-size: .95rem; white-space: nowrap; }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .chip[aria-pressed="true"] { color: #042f2e; } }
+  .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .cat { border: 1.5px solid var(--line); background: var(--card); border-radius: 14px;
+    padding: 12px 4px 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .88rem; }
+  .cat b { font-size: 1.5rem; line-height: 1; font-weight: 400; }
+  .cat[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .label { font-size: .85rem; color: var(--muted); margin: 16px 2px 8px; display: block; }
+
+  input.field, select.field { width: 100%; font: inherit; color: var(--ink); background: var(--bg);
+    border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 12px; outline: 0; }
+  input.field:focus { border-color: var(--accent); }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .row > * { flex: 1; }
+  .linkish { background: none; border: 0; color: var(--accent); padding: 6px 2px; font-size: .9rem; }
+
+  .btn { display: block; width: 100%; border: 0; border-radius: 14px; padding: 15px; font-size: 1.05rem;
+    font-weight: 700; background: var(--accent); color: #fff; margin-top: 18px; }
+  @media (prefers-color-scheme: dark) { .btn { color: #042f2e; } }
+  .btn:disabled { opacity: .35; }
+  .btn.ghost { background: none; color: var(--ink); border: 1.5px solid var(--line); font-weight: 600; margin-top: 10px; }
+  .btn.danger { background: none; color: var(--danger); border: 1.5px solid var(--line); font-weight: 600; margin-top: 10px; }
+  .error { color: var(--danger); font-size: .85rem; margin: 6px 2px 0; }
+
+  /* Lists */
+  .list { list-style: none; margin: 0; padding: 0; }
+  .item { display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-bottom: 1px solid var(--line); }
+  .item:last-child { border-bottom: 0; }
+  .item .ico { font-size: 1.3rem; width: 36px; height: 36px; display: grid; place-items: center;
+    background: var(--bg); border-radius: 10px; flex: none; }
+  .item .what { flex: 1; min-width: 0; }
+  .item .what div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .what small { color: var(--muted); font-size: .8rem; }
+  .item .amt { font-weight: 700; }
+  .item.tap { cursor: pointer; }
+  .day { font-size: .8rem; color: var(--muted); margin: 14px 4px 2px; font-weight: 600; }
+  .empty { color: var(--muted); text-align: center; padding: 18px 8px; font-size: .92rem; }
+
+  /* Month */
+  .monthnav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .monthnav button { border: 0; background: var(--card); width: 42px; height: 42px; border-radius: 12px; font-size: 1.3rem; }
+  .monthnav button:disabled { opacity: .3; }
+  .monthnav strong { font-size: 1.1rem; }
+  .total { text-align: center; padding: 18px 0 8px; }
+  .total .big { font-size: 2.3rem; font-weight: 800; }
+  .total small { color: var(--muted); display: block; }
+  .bar-row { padding: 9px 0; }
+  .bar-row .top { display: flex; justify-content: space-between; gap: 8px; font-size: .94rem; }
+  .bar-row .top span:last-child { font-weight: 600; }
+  .bar { height: 8px; background: var(--bg); border-radius: 99px; margin-top: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+  .bar i.over { background: var(--danger); }
+  .bar-row .sub { font-size: .78rem; color: var(--muted); margin-top: 3px; }
+  .sub.over { color: var(--danger); font-weight: 600; }
+  .nested { margin: 2px 0 4px; padding-inline-start: 14px; border-inline-start: 2px solid var(--accent-soft); }
+  .nested .bar-row { padding: 6px 0; }
+  .nested .bar { height: 6px; }
+
+  /* Compare */
+  .cmp { display: grid; grid-template-columns: 74px 1fr auto; gap: 8px 10px; align-items: center; }
+  .cmp .m { font-size: .85rem; color: var(--muted); }
+  .cmp .bar { margin: 0; height: 18px; border-radius: 6px; }
+  .cmp .bar i { border-radius: 6px; }
+  .cmp .v { font-weight: 600; font-size: .92rem; min-width: 70px; text-align: right; }
+  .cmp .cur .m { color: var(--ink); font-weight: 700; }
+  .stat { display: flex; justify-content: space-around; text-align: center; margin-bottom: 14px; }
+  .stat div small { display: block; color: var(--muted); font-size: .78rem; }
+  .stat div b { font-size: 1.15rem; }
+  .scroll-chips { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; scrollbar-width: none; }
+  .scroll-chips::-webkit-scrollbar { display: none; }
+
+  /* Settings */
+  .set-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; }
+  .set-row input { width: 120px; flex: none; text-align: right; }
+  .store-tag { display: inline-flex; align-items: center; gap: 6px; }
+  .store-tag button { border: 0; background: none; color: var(--muted); font-size: 1.1rem; padding: 0 2px; line-height: 1; }
+  .note { font-size: .85rem; color: var(--muted); line-height: 1.55; }
+
+  /* Nav */
+  nav { position: fixed; inset: auto 0 0 0; background: var(--card); border-top: 1px solid var(--line);
+    display: flex; padding: 6px 6px calc(6px + var(--safe-b)); z-index: 5; }
+  nav button { flex: 1; border: 0; background: none; padding: 6px 0; display: flex; flex-direction: column;
+    align-items: center; gap: 2px; font-size: .74rem; color: var(--muted); border-radius: 12px; }
+  nav button b { font-size: 1.3rem; font-weight: 400; line-height: 1.1; filter: grayscale(1); opacity: .7; }
+  nav button[aria-current="page"] { color: var(--accent); font-weight: 700; }
+  nav button[aria-current="page"] b { filter: none; opacity: 1; }
+
+  .pill { font-size: .78rem; color: var(--muted); background: var(--card); border: 1px solid var(--line);
+    border-radius: 99px; padding: 3px 9px; margin-inline-start: 8px; cursor: pointer; white-space: nowrap; }
+  .pill.err { color: var(--danger); border-color: var(--danger); }
+  ol.steps { padding-inline-start: 20px; margin: 0; }
+  ol.steps li { margin: 0 0 14px; }
+  textarea.code { width: 100%; height: 140px; font: 11px/1.4 ui-monospace, Menlo, monospace; background: var(--bg);
+    color: var(--ink); border: 1.5px solid var(--line); border-radius: 10px; padding: 8px; margin-top: 8px; }
+  .btn.small { display: inline-block; width: auto; padding: 9px 14px; font-size: .9rem; margin-top: 8px; }
+  a.btn { text-align: center; text-decoration: none; }
+  .toast { position: fixed; left: 50%; bottom: calc(88px + var(--safe-b)); transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: var(--bg); padding: 10px 14px 10px 18px; border-radius: 12px; display: flex; gap: 14px;
+    align-items: center; opacity: 0; pointer-events: none; transition: .2s; z-index: 10; font-size: .95rem; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translateX(-50%); pointer-events: auto; }
+  .toast button { border: 0; background: none; color: var(--accent-soft); font-weight: 700; padding: 4px; }
+  @media (prefers-color-scheme: dark) { .toast button { color: var(--accent-soft); filter: brightness(.6); } }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ============ ADD ============ -->
+  <section id="view-add">
+    <h1><span id="add-title">Neue Ausgabe</span> <span><small id="head-month"></small><span class="pill hidden" id="sync-pill"></span></span></h1>
+    <div class="card">
+      <div class="amount-wrap">
+        <span>CHF</span>
+        <input id="amount" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Betrag">
+      </div>
+
+      <span class="label">Kategorie</span>
+      <div class="cats" id="cats"></div>
+
+      <div id="store-box">
+        <span class="label">Wo?</span>
+        <div class="chips" id="stores"></div>
+        <input class="field hidden" id="store-new" placeholder="Name des Geschäfts" autocomplete="off" style="margin-top:10px">
+      </div>
+
+      <div id="note-box">
+        <span class="label" id="note-label">Wofür?</span>
+        <input class="field" id="note" placeholder="z. B. Velo-Reparatur" autocomplete="off">
+      </div>
+      <button class="linkish" id="note-toggle" type="button">+ Notiz / anderes Datum</button>
+
+      <div id="date-box" class="hidden">
+        <span class="label">Datum</span>
+        <input class="field" type="date" id="date">
+      </div>
+
+      <p class="error hidden" id="add-error"></p>
+      <button class="btn" id="save" disabled>Speichern</button>
+      <div id="edit-actions" class="hidden">
+        <button class="btn ghost" id="cancel-edit">Abbrechen</button>
+        <button class="btn danger" id="delete-entry">Ausgabe löschen</button>
+      </div>
+    </div>
+
+    <h2>Zuletzt</h2>
+    <div class="card" style="padding:6px 12px"><ul class="list" id="recent"></ul></div>
+  </section>
+
+  <!-- ============ MONTH ============ -->
+  <section id="view-month" class="hidden">
+    <div class="monthnav">
+      <button id="m-prev" aria-label="Vormonat">‹</button>
+      <strong id="m-name"></strong>
+      <button id="m-next" aria-label="Nächster Monat">›</button>
+    </div>
+    <div class="total"><div class="big num" id="m-total"></div><small id="m-sub"></small></div>
+    <div class="card" id="m-cats"></div>
+    <h2>Alle Ausgaben im Monat</h2>
+    <div class="card" style="padding:2px 12px 6px" id="m-list"></div>
+  </section>
+
+  <!-- ============ COMPARE ============ -->
+  <section id="view-compare" class="hidden">
+    <h1>Monatsvergleich</h1>
+    <div class="chips scroll-chips" id="c-filter"></div>
+    <div class="chips" id="c-range" style="margin-top:10px"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="stat" id="c-stat"></div>
+      <div class="cmp" id="c-bars"></div>
+    </div>
+    <h2 id="c-table-title">Details pro Monat</h2>
+    <div class="card" style="overflow-x:auto;padding:10px" id="c-table"></div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="view-settings" class="hidden">
+    <h1>Einstellungen</h1>
+
+    <h2>Google Sheets (Synchronisation)</h2>
+    <div class="card" id="sync-on">
+      <p style="margin:0 0 4px"><b id="sync-state"></b></p>
+      <p class="note" style="margin:0" id="sync-detail"></p>
+      <a class="btn" id="sync-open" target="_blank" rel="noopener">Tabelle öffnen</a>
+      <button class="btn ghost" id="sync-now">Jetzt synchronisieren</button>
+      <button class="btn ghost" id="sync-share">Link fürs zweite Handy</button>
+      <p class="note">Der Link verbindet ein anderes Handy mit derselben Tabelle. Nur an euch selbst schicken: wer ihn hat, kann die Ausgaben sehen und ändern.</p>
+      <button class="btn danger" id="sync-off">Verbindung trennen</button>
+    </div>
+    <div class="card" id="sync-setup">
+      <p class="note" style="margin-top:0">Einmal einrichten, am einfachsten am Computer (diese Seite dort im Browser öffnen). Danach den Link an beide Handys schicken.</p>
+      <ol class="steps note">
+        <li>Eine neue Google-Tabelle erstellen: <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> und ihr einen Namen geben, z. B. «Budget».</li>
+        <li>In der Tabelle: <b>Erweiterungen → Apps Script</b>. Den vorhandenen Code löschen, diesen Code einfügen und speichern (💾):<br>
+          <button class="btn small" id="code-copy">Code kopieren</button>
+          <textarea class="code" id="code" readonly></textarea></li>
+        <li><b>Bereitstellen → Neue Bereitstellung</b> → Zahnrad → <b>Web-App</b>.<br>
+          Ausführen als: <b>Ich</b> · Zugriff: <b>Jeder</b> → Bereitstellen → Zugriff autorisieren.<br>
+          Falls Google warnt «App nicht überprüft»: <b>Erweitert → Zu … wechseln</b> (das ist euer eigenes Skript).</li>
+        <li>Die <b>Web-App-URL</b> kopieren und hier einfügen:
+          <input class="field" id="sync-url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" style="margin-top:8px">
+          <button class="btn" id="sync-connect">Verbinden</button>
+          <p class="error hidden" id="sync-error"></p></li>
+      </ol>
+    </div>
+
+    <h2>Monatsbudget (optional)</h2>
+    <div class="card" id="s-budgets"></div>
+
+    <h2>Geschäfte</h2>
+    <div class="card">
+      <div class="chips" id="s-stores"></div>
+      <div class="row" style="margin-top:12px">
+        <input class="field" id="s-store-new" placeholder="Neues Geschäft">
+        <button class="btn" id="s-store-add" style="margin:0;flex:0 0 auto;width:auto;padding:11px 18px">Hinzufügen</button>
+      </div>
+    </div>
+
+    <h2>Backup &amp; Export</h2>
+    <div class="card">
+      <p class="note" style="margin-top:0" id="backup-note"></p>
+      <button class="btn" id="backup">Backup (Datei)</button>
+      <button class="btn ghost" id="restore-btn">Backup laden / von anderem Handy zusammenführen</button>
+      <input type="file" id="restore" accept=".json,application/json" class="hidden">
+      <button class="btn ghost" id="csv">Export für Excel (CSV)</button>
+      <p class="note" id="s-count"></p>
+    </div>
+
+    <h2>Auf den Home-Bildschirm legen</h2>
+    <div class="card note">
+      In Chrome: Menü ⋮ → «App installieren» (oder «Zum Startbildschirm hinzufügen»).<br>
+      Danach öffnet sich die App über das Symbol wie eine normale App, auch ohne Internet.
+    </div>
+
+    <button class="btn danger" id="wipe" style="margin-top:26px">Alle Daten löschen</button>
+  </section>
+</main>
+
+<nav>
+  <button data-view="add" aria-current="page"><b>➕</b>Erfassen</button>
+  <button data-view="month"><b>📅</b>Monat</button>
+  <button data-view="compare"><b>📊</b>Vergleich</button>
+  <button data-view="settings"><b>⚙️</b>Einstellungen</button>
+</nav>
+
+<div class="toast" id="toast"><span id="toast-msg"></span><button id="toast-undo">Rückgängig</button></div>
+
+<script>
+'use strict';
+
+/* ---------- Data ---------- */
+const CATS = [
+  { id: 'groceries', name: 'Lebensmittel', icon: '🛒' },
+  { id: 'eatout',    name: 'Auswärts essen', icon: '🍽️' },
+  { id: 'health',    name: 'Krankenkasse', icon: '🩺' },
+  { id: 'gifts',     name: 'Geschenke', icon: '🎁' },
+  { id: 'other',     name: 'Anderes', icon: '✏️' },
+];
+const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
+const DEFAULT_STORES = ['Migros', 'Coop', 'Aldi', 'Lidl', 'Denner'];
+const KEY = 'budget.v1';
+
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (d && Array.isArray(d.entries)) return Object.assign({ stores: DEFAULT_STORES.slice(), budgets: {} }, d);
+  } catch (e) {}
+  return { entries: [], stores: DEFAULT_STORES.slice(), budgets: {} };
+}
+let db = load();
+function persist() { localStorage.setItem(KEY, JSON.stringify(db)); }
+
+/* ---------- Google Sheets sync ----------
+   Every change goes into an outbox; the outbox is sent to the sheet's script, which answers with
+   everything in the sheet. The sheet is the shared truth; changes not yet sent are laid on top. */
+const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+let sync = readJSON('budget.sync', null);          // { url, token, lastSync, sheetUrl }
+let outbox = readJSON('budget.outbox', []);
+let syncState = sync ? 'idle' : 'off', syncErr = '', syncing = false, syncTimer;
+const saveSync = () => sync ? localStorage.setItem('budget.sync', JSON.stringify(sync)) : localStorage.removeItem('budget.sync');
+const saveOutbox = () => localStorage.setItem('budget.outbox', JSON.stringify(outbox));
+
+const opPut = e => ({ op: 'put', entry: Object.assign({}, e, { cat: CAT[e.cat].name }) });
+const opDel = id => ({ op: 'del', id });
+const opSettings = () => ({ op: 'settings', stores: db.stores, budgets: db.budgets });
+function queue(...ops) {
+  if (!sync) return;
+  outbox.push(...ops); saveOutbox(); updateSyncUI();
+  clearTimeout(syncTimer); syncTimer = setTimeout(doSync, 300);
+}
+function fromSheet(e) {
+  if (!e || !e.id || !(e.amount > 0) || !/^\d{4}-\d\d-\d\d$/.test(e.date)) return null;
+  const c = CATS.find(c => c.name.toLowerCase() === String(e.cat).toLowerCase() || c.id === e.cat);
+  const out = { id: e.id, date: e.date, amount: +e.amount, cat: c ? c.id : 'other', created: e.created || 0 };
+  if (e.store) out.store = e.store;
+  const note = c ? e.note : [e.cat, e.note].filter(Boolean).join(': ');   // unknown category typed in the sheet
+  if (note) out.note = note;
+  return out;
+}
+function applyLocal(op) {
+  if (op.op === 'put') { const e = fromSheet(op.entry); if (!e) return; const i = db.entries.findIndex(x => x.id === e.id); i >= 0 ? db.entries[i] = e : db.entries.push(e); }
+  if (op.op === 'del') db.entries = db.entries.filter(x => x.id !== op.id);
+}
+async function doSync() {
+  if (!sync || syncing) return;
+  if (!navigator.onLine) { syncState = 'offline'; updateSyncUI(); return; }
+  syncing = true; syncState = 'busy'; updateSyncUI();
+  const ops = outbox.slice();
+  try {
+    const res = await fetch(sync.url, { method: 'POST', body: JSON.stringify({ token: sync.token, ops }) });
+    const d = await res.json();
+    if (!d.ok) throw new Error(d.error === 'token' ? 'Der Schlüssel passt nicht zum Skript in der Tabelle.' : d.error);
+    if (!sync) return;                                 // disconnected meanwhile
+    outbox = outbox.slice(ops.length); saveOutbox();
+    db.entries = d.entries.map(fromSheet).filter(Boolean);
+    outbox.forEach(applyLocal);
+    if (d.settings && !outbox.some(o => o.op === 'settings')) {
+      if (Array.isArray(d.settings.stores)) db.stores = d.settings.stores;
+      if (d.settings.budgets) db.budgets = d.settings.budgets;
+    }
+    persist();
+    Object.assign(sync, { lastSync: Date.now(), sheetUrl: d.sheetUrl || sync.sheetUrl }); saveSync();
+    syncState = 'ok'; syncErr = '';
+  } catch (e) {
+    syncState = 'error';
+    syncErr = e instanceof TypeError ? 'Keine Verbindung zur Tabelle.' : e.message;
+  } finally { syncing = false; }
+  updateSyncUI();
+  const a = document.activeElement;
+  if (!(view === 'settings' && a && a.tagName === 'INPUT')) render();
+  if (syncState === 'ok' && outbox.length) doSync();
+}
+async function connect(url, token) {
+  sync = { url, token }; saveSync();
+  outbox = [...db.entries.map(opPut), opSettings(), ...outbox.filter(o => o.op !== 'put')]; saveOutbox();
+  await doSync();
+  if (syncState !== 'ok') { const err = syncErr; sync = null; saveSync(); outbox = []; saveOutbox(); syncState = 'off'; syncErr = err; updateSyncUI(); return false; }
+  return true;
+}
+function updateSyncUI() {
+  const pill = $('sync-pill'); if (!pill) return;
+  pill.classList.toggle('hidden', !sync);
+  const n = outbox.length;
+  pill.classList.toggle('err', syncState === 'error');
+  pill.textContent = syncState === 'busy' ? '☁︎ …' : syncState === 'error' ? '☁︎ Fehler' :
+    (syncState === 'offline' || n) ? `☁︎ offline${n ? ' · ' + n : ''}` : '☁︎ ✓';
+}
+
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const pad = n => String(n).padStart(2, '0');
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const monthOf = iso => iso.slice(0, 7);
+const curMonth = () => todayISO().slice(0, 7);
+const addMonths = (ym, n) => { let [y, m] = ym.split('-').map(Number); m += n; y += Math.floor((m - 1) / 12); m = ((m - 1) % 12 + 12) % 12 + 1; return `${y}-${pad(m)}`; };
+const monthName = (ym, short) => new Date(ym + '-15T12:00').toLocaleDateString('de-CH', short ? { month: 'short', year: '2-digit' } : { month: 'long', year: 'numeric' });
+const dayName = iso => new Date(iso + 'T12:00').toLocaleDateString('de-CH', { weekday: 'long', day: 'numeric', month: 'long' });
+const chf = n => (Math.round(n * 100) / 100).toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = n => `<span class="num">CHF ${chf(n)}</span>`;
+const sum = list => list.reduce((s, e) => s + e.amount, 0);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const parseAmount = s => { const v = parseFloat(String(s).replace(/[’'\s]/g, '').replace(',', '.')); return isFinite(v) ? Math.round(v * 100) / 100 : NaN; };
+const inMonth = ym => db.entries.filter(e => monthOf(e.date) === ym);
+const sortEntries = list => list.slice().sort((a, b) => b.date.localeCompare(a.date) || b.created - a.created);
+const label = e => e.cat === 'groceries' && e.store ? e.store : (e.cat === 'other' && e.note ? e.note : CAT[e.cat].name);
+
+function itemHTML(e, showDate) {
+  const sub = [];
+  if (e.cat === 'groceries' && e.store) sub.push(CAT[e.cat].name);
+  if (e.note && !(e.cat === 'other')) sub.push(esc(e.note));
+  if (e.cat === 'other' && e.note) sub.push('Anderes');
+  if (showDate) sub.push(new Date(e.date + 'T12:00').toLocaleDateString('de-CH', { day: 'numeric', month: 'short' }));
+  return `<li class="item tap" data-id="${e.id}"><span class="ico">${CAT[e.cat].icon}</span>
+    <span class="what"><div>${esc(label(e))}</div><small>${sub.join(' · ')}</small></span>
+    <span class="amt">${money(e.amount)}</span></li>`;
+}
+
+/* ---------- Toast ---------- */
+let toastTimer, undoFn;
+function toast(msg, undo) {
+  $('toast-msg').textContent = msg;
+  undoFn = undo;
+  $('toast-undo').classList.toggle('hidden', !undo);
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'), undo ? 5000 : 2200);
+}
+$('toast-undo').onclick = () => { if (undoFn) undoFn(); $('toast').classList.remove('show'); };
+
+/* ---------- Navigation ---------- */
+let view = 'add';
+function show(v) {
+  view = v;
+  for (const s of ['add', 'month', 'compare', 'settings']) $('view-' + s).classList.toggle('hidden', s !== v);
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', b.dataset.view === v ? 'page' : 'false'));
+  render();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.view));
+
+function render() {
+  if (view === 'add') renderAdd();
+  if (view === 'month') renderMonth();
+  if (view === 'compare') renderCompare();
+  if (view === 'settings') renderSettings();
+}
+
+/* ---------- Add / edit ---------- */
+const form = { cat: 'groceries', store: null, editing: null };
+
+function renderCats() {
+  $('cats').innerHTML = CATS.map(c =>
+    `<button type="button" class="cat" data-cat="${c.id}" aria-pressed="${form.cat === c.id}"><b>${c.icon}</b>${c.name}</button>`).join('');
+}
+function renderStores() {
+  const chips = db.stores.map(s => `<button type="button" class="chip" data-store="${esc(s)}" aria-pressed="${form.store === s}">${esc(s)}</button>`);
+  chips.push(`<button type="button" class="chip" data-store="__new" aria-pressed="${form.store === '__new'}">+ Anderes</button>`);
+  $('stores').innerHTML = chips.join('');
+  $('store-new').classList.toggle('hidden', form.store !== '__new');
+}
+function syncForm() {
+  const g = form.cat === 'groceries', o = form.cat === 'other';
+  $('store-box').classList.toggle('hidden', !g);
+  const noteOpen = o || $('note').value || !$('date-box').classList.contains('hidden');
+  $('note-box').classList.toggle('hidden', !noteOpen);
+  $('note-label').textContent = o ? 'Wofür?' : 'Notiz';
+  $('note').placeholder = o ? 'z. B. Velo-Reparatur' : 'optional';
+  $('note-toggle').classList.toggle('hidden', !!noteOpen && !$('date-box').classList.contains('hidden'));
+  $('note-toggle').textContent = noteOpen ? '+ anderes Datum' : '+ Notiz / anderes Datum';
+  $('save').disabled = !(parseAmount($('amount').value) > 0);
+  $('add-error').classList.add('hidden');
+}
+$('cats').onclick = e => {
+  const b = e.target.closest('[data-cat]'); if (!b) return;
+  form.cat = b.dataset.cat; renderCats(); syncForm();
+  if (form.cat === 'other') $('note').focus();
+};
+$('stores').onclick = e => {
+  const b = e.target.closest('[data-store]'); if (!b) return;
+  form.store = form.store === b.dataset.store ? null : b.dataset.store;
+  renderStores();
+  if (form.store === '__new') $('store-new').focus();
+};
+$('amount').oninput = syncForm;
+$('note').oninput = () => $('add-error').classList.add('hidden');
+$('note-toggle').onclick = () => {
+  $('note-box').classList.remove('hidden');
+  $('date-box').classList.remove('hidden');
+  $('note-toggle').classList.add('hidden');
+};
+$('amount').addEventListener('keydown', e => { if (e.key === 'Enter') $('save').click(); });
+
+function resetForm(keepCat) {
+  form.editing = null;
+  form.store = null;
+  if (!keepCat) form.cat = 'groceries';
+  $('amount').value = '';
+  $('note').value = '';
+  $('store-new').value = '';
+  $('date').value = todayISO();
+  $('date-box').classList.add('hidden');
+  $('add-title').textContent = 'Neue Ausgabe';
+  $('save').textContent = 'Speichern';
+  $('edit-actions').classList.add('hidden');
+}
+
+function startEdit(id) {
+  const e = db.entries.find(x => x.id === id); if (!e) return;
+  show('add');
+  resetForm();
+  form.editing = id;
+  form.cat = e.cat;
+  if (e.store && !db.stores.includes(e.store)) db.stores.push(e.store);
+  form.store = e.store || null;
+  $('amount').value = String(e.amount);
+  $('note').value = e.note || '';
+  $('date').value = e.date;
+  $('date-box').classList.remove('hidden');
+  $('add-title').textContent = 'Ausgabe bearbeiten';
+  $('save').textContent = 'Aktualisieren';
+  $('edit-actions').classList.remove('hidden');
+  renderAdd();
+}
+
+$('save').onclick = () => {
+  const amount = parseAmount($('amount').value);
+  const err = m => { $('add-error').textContent = m; $('add-error').classList.remove('hidden'); };
+  if (!(amount > 0)) return err('Bitte einen Betrag eingeben');
+  let store = null;
+  if (form.cat === 'groceries') {
+    store = form.store;
+    if (store === '__new') {
+      store = $('store-new').value.trim();
+      if (!store) return err('Wie heisst das Geschäft?');
+      const known = db.stores.find(s => s.toLowerCase() === store.toLowerCase());
+      if (known) store = known; else { db.stores.push(store); queue(opSettings()); }
+    }
+  }
+  const note = $('note').value.trim();
+  if (form.cat === 'other' && !note) { $('note').focus(); return err('Kurz notieren, wofür es war'); }
+  const date = $('date').value || todayISO();
+  const entry = { id: form.editing || uid(), date, amount, cat: form.cat, created: Date.now() };
+  if (store) entry.store = store;
+  if (note) entry.note = note;
+
+  if (form.editing) {
+    const i = db.entries.findIndex(x => x.id === form.editing);
+    const before = db.entries[i];
+    entry.created = before.created;
+    db.entries[i] = entry;
+    persist();
+    queue(opPut(entry));
+    toast('Aktualisiert ✓', () => { db.entries[db.entries.findIndex(x => x.id === entry.id)] = before; persist(); queue(opPut(before)); render(); });
+    resetForm();
+  } else {
+    db.entries.push(entry);
+    persist();
+    queue(opPut(entry));
+    toast(`Gespeichert ✓ ${chf(amount)}`, () => { db.entries = db.entries.filter(x => x.id !== entry.id); persist(); queue(opDel(entry.id)); render(); });
+    resetForm();
+  }
+  renderAdd();
+};
+$('cancel-edit').onclick = () => { resetForm(); renderAdd(); };
+$('delete-entry').onclick = () => {
+  const i = db.entries.findIndex(x => x.id === form.editing); if (i < 0) return;
+  const [removed] = db.entries.splice(i, 1);
+  persist();
+  queue(opDel(removed.id));
+  toast('Gelöscht', () => { db.entries.push(removed); persist(); queue(opPut(removed)); render(); });
+  resetForm(); renderAdd();
+};
+
+function renderAdd() {
+  renderCats(); renderStores(); syncForm();
+  const m = curMonth();
+  $('head-month').innerHTML = `${monthName(m).split(' ')[0]}: ${money(sum(inMonth(m)))}`;
+  const recent = sortEntries(db.entries).slice(0, 8);
+  $('recent').innerHTML = recent.length ? recent.map(e => itemHTML(e, true)).join('')
+    : '<li class="empty">Noch keine Ausgaben. Betrag eingeben, Kategorie wählen, speichern.</li>';
+}
+document.addEventListener('click', e => {
+  const it = e.target.closest('.item.tap');
+  if (it) startEdit(it.dataset.id);
+});
+
+/* ---------- Month ---------- */
+let shownMonth = curMonth();
+$('m-prev').onclick = () => { shownMonth = addMonths(shownMonth, -1); renderMonth(); };
+$('m-next').onclick = () => { shownMonth = addMonths(shownMonth, 1); renderMonth(); };
+
+function barRow(name, value, max, budget, extra) {
+  const over = budget && value > budget;
+  const pct = budget ? Math.min(100, value / budget * 100) : (max ? value / max * 100 : 0);
+  let sub = extra || '';
+  if (budget) sub = `<div class="sub ${over ? 'over' : ''}">${over ? money(value - budget) + ' über Budget' : money(budget - value) + ' übrig'} von ${money(budget)}</div>`;
+  return `<div class="bar-row"><div class="top"><span>${name}</span><span>${money(value)}</span></div>
+    <div class="bar"><i class="${over ? 'over' : ''}" style="width:${pct.toFixed(1)}%"></i></div>${sub}</div>`;
+}
+
+function renderMonth() {
+  const list = inMonth(shownMonth);
+  const total = sum(list);
+  $('m-name').textContent = monthName(shownMonth);
+  $('m-next').disabled = shownMonth >= curMonth();
+  $('m-total').textContent = 'CHF ' + chf(total);
+  const prev = sum(inMonth(addMonths(shownMonth, -1)));
+  const tb = db.budgets.total;
+  let sub = `${list.length} ${list.length === 1 ? 'Ausgabe' : 'Ausgaben'}`;
+  if (tb) sub += ` · CHF ${chf(Math.abs(tb - total))} ${total > tb ? 'über Budget' : 'übrig'}`;
+  else if (prev) sub += ` · Vormonat: CHF ${chf(prev)}`;
+  $('m-sub').textContent = sub;
+
+  if (!list.length) {
+    $('m-cats').innerHTML = '<div class="empty">Keine Ausgaben in diesem Monat</div>';
+    $('m-list').innerHTML = '';
+    return;
+  }
+  const max = Math.max(...CATS.map(c => sum(list.filter(e => e.cat === c.id))));
+  let html = '';
+  for (const c of CATS) {
+    const items = list.filter(e => e.cat === c.id);
+    const v = sum(items);
+    if (!v && !db.budgets[c.id]) continue;
+    html += barRow(`${c.icon} ${c.name}`, v, max, db.budgets[c.id]);
+    if (c.id === 'groceries' && items.length) {
+      const by = {};
+      items.forEach(e => { const k = e.store || 'ohne Angabe'; by[k] = (by[k] || 0) + e.amount; });
+      const rows = Object.entries(by).sort((a, b) => b[1] - a[1]);
+      const smax = rows[0][1];
+      html += '<div class="nested">' + rows.map(([s, v]) => {
+        const n = items.filter(e => (e.store || 'ohne Angabe') === s).length;
+        return barRow(esc(s), v, smax, 0, `<div class="sub">${n} ${n === 1 ? 'Einkauf' : 'Einkäufe'}</div>`);
+      }).join('') + '</div>';
+    }
+  }
+  $('m-cats').innerHTML = html;
+
+  let out = '', lastDay = '';
+  for (const e of sortEntries(list)) {
+    if (e.date !== lastDay) {
+      if (lastDay) out += '</ul>';
+      out += `<div class="day">${dayName(e.date)}</div><ul class="list">`;
+      lastDay = e.date;
+    }
+    out += itemHTML(e, false);
+  }
+  $('m-list').innerHTML = out + '</ul>';
+}
+
+/* ---------- Compare ---------- */
+let cFilter = 'all', cRange = 6;
+function filters() {
+  const f = [{ id: 'all', name: 'Alle' }];
+  CATS.forEach(c => f.push({ id: 'cat:' + c.id, name: c.icon + ' ' + c.name }));
+  const used = new Set(db.entries.filter(e => e.store).map(e => e.store));
+  db.stores.forEach(s => used.add(s));
+  [...used].forEach(s => f.push({ id: 'store:' + s, name: '🛒 ' + s }));
+  return f;
+}
+const matches = (e, f) => f === 'all' || (f.startsWith('cat:') ? e.cat === f.slice(4) : e.store === f.slice(6));
+
+function renderCompare() {
+  const fs = filters();
+  if (!fs.some(f => f.id === cFilter)) cFilter = 'all';
+  $('c-filter').innerHTML = fs.map(f => `<button class="chip" data-f="${esc(f.id)}" aria-pressed="${f.id === cFilter}">${esc(f.name)}</button>`).join('');
+  $('c-range').innerHTML = [3, 6, 12].map(n => `<button class="chip" data-r="${n}" aria-pressed="${n === cRange}">${n} Monate</button>`).join('');
+
+  const months = [];
+  for (let i = 0; i < cRange; i++) months.push(addMonths(curMonth(), -i));
+  const vals = months.map(m => ({ m, v: sum(inMonth(m).filter(e => matches(e, cFilter))) }));
+  const max = Math.max(1, ...vals.map(x => x.v));
+  const first = db.entries.length ? db.entries.reduce((a, e) => e.date < a ? e.date : a, '9999').slice(0, 7) : curMonth();
+  const full = vals.filter(x => x.m !== curMonth() && x.m >= first);
+  const avg = full.length ? sum(full.map(x => ({ amount: x.v }))) / full.length : 0;
+  const cur = vals[0].v;
+
+  $('c-stat').innerHTML = `<div><small>Dieser Monat</small><b>${money(cur)}</b></div>
+    <div><small>Ø pro Monat</small><b>${full.length ? money(avg) : '–'}</b></div>`;
+  $('c-bars').innerHTML = vals.map(x => `<div class="m ${x.m === curMonth() ? 'cur' : ''}" style="${x.m === curMonth() ? 'color:var(--ink);font-weight:700' : ''}">${monthName(x.m, true)}</div>
+    <div class="bar"><i class="${avg && x.v > avg * 1.15 && x.m !== curMonth() ? 'over' : ''}" style="width:${(x.v / max * 100).toFixed(1)}%"></i></div>
+    <div class="v">${x.v ? money(x.v) : '<span style="color:var(--muted)">–</span>'}</div>`).join('');
+
+  // Table: months × (categories or stores)
+  let cols, colOf;
+  if (cFilter === 'cat:groceries' || cFilter.startsWith('store:')) {
+    $('c-table-title').textContent = 'Lebensmittel nach Geschäft';
+    const set = new Set();
+    months.forEach(m => inMonth(m).forEach(e => e.cat === 'groceries' && set.add(e.store || 'ohne Angabe')));
+    cols = [...set].map(s => ({ name: s, fn: e => e.cat === 'groceries' && (e.store || 'ohne Angabe') === s }));
+  } else {
+    $('c-table-title').textContent = 'Nach Kategorie';
+    cols = CATS.map(c => ({ name: c.icon + ' ' + c.name, fn: e => e.cat === c.id }));
+  }
+  cols = cols.filter(c => months.some(m => inMonth(m).some(c.fn)));
+  if (!cols.length) { $('c-table').innerHTML = '<div class="empty">Noch keine Daten</div>'; return; }
+  const th = 'style="padding:6px 8px;font-size:.78rem;color:var(--muted);text-align:left;white-space:nowrap;font-weight:600"';
+  const td = 'style="padding:6px 8px;font-size:.85rem;white-space:nowrap;border-top:1px solid var(--line)"';
+  $('c-table').innerHTML = `<table style="border-collapse:collapse;width:100%"><tr><th ${th}></th>${cols.map(c => `<th ${th}>${esc(c.name)}</th>`).join('')}</tr>` +
+    months.map(m => `<tr><td ${td}><b>${monthName(m, true)}</b></td>${cols.map(c => { const v = sum(inMonth(m).filter(c.fn)); return `<td ${td}>${v ? `<span class="num">${chf(v)}</span>` : '<span style="color:var(--muted)">–</span>'}</td>`; }).join('')}</tr>`).join('') +
+    '</table>';
+}
+$('c-filter').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { cFilter = b.dataset.f; renderCompare(); } };
+$('c-range').onclick = e => { const b = e.target.closest('[data-r]'); if (b) { cRange = +b.dataset.r; renderCompare(); } };
+
+/* ---------- Settings ---------- */
+function renderSettings() {
+  const rows = [{ id: 'total', name: '💰 Total pro Monat' }, ...CATS.map(c => ({ id: c.id, name: c.icon + ' ' + c.name }))];
+  $('s-budgets').innerHTML = rows.map(r => `<label class="set-row"><span>${r.name}</span>
+    <input class="field" inputmode="decimal" data-budget="${r.id}" placeholder="—" value="${db.budgets[r.id] || ''}"></label>`).join('');
+  $('s-stores').innerHTML = db.stores.map(s => `<span class="chip store-tag">${esc(s)}<button data-del="${esc(s)}" aria-label="Entfernen">×</button></span>`).join('');
+  renderSyncSettings();
+  const n = db.entries.length;
+  $('s-count').textContent = n ? `${n} Ausgaben gespeichert, seit ${new Date(db.entries.reduce((a, e) => e.date < a ? e.date : a, '9999') + 'T12:00').toLocaleDateString('de-CH')}` : '';
+}
+$('s-budgets').onchange = e => {
+  const i = e.target.closest('[data-budget]'); if (!i) return;
+  const v = parseAmount(i.value);
+  if (v > 0) db.budgets[i.dataset.budget] = v; else delete db.budgets[i.dataset.budget];
+  persist(); queue(opSettings()); toast('Gespeichert ✓');
+};
+$('s-stores').onclick = e => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  db.stores = db.stores.filter(s => s !== b.dataset.del); persist(); queue(opSettings()); renderSettings();
+};
+$('s-store-add').onclick = () => {
+  const v = $('s-store-new').value.trim(); if (!v) return;
+  if (!db.stores.some(s => s.toLowerCase() === v.toLowerCase())) db.stores.push(v);
+  $('s-store-new').value = ''; persist(); queue(opSettings()); renderSettings();
+};
+
+async function shareOrDownload(name, text, type) {
+  const file = new File([text], name, { type });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: name }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$('backup').onclick = () => shareOrDownload(`budget-backup-${todayISO()}.json`, JSON.stringify(db), 'application/json');
+$('csv').onclick = () => {
+  const q = s => `"${String(s ?? '').replace(/"/g, '""')}"`;
+  const lines = [['Datum', 'Kategorie', 'Geschäft', 'Notiz', 'Betrag CHF'].map(q).join(',')];
+  sortEntries(db.entries).reverse().forEach(e => lines.push([e.date, CAT[e.cat].name, e.store, e.note, e.amount.toFixed(2)].map(q).join(',')));
+  shareOrDownload(`budget-${todayISO()}.csv`, '﻿' + lines.join('\r\n'), 'text/csv');
+};
+$('restore-btn').onclick = () => $('restore').click();
+$('restore').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (!d || !Array.isArray(d.entries)) throw 0;
+    const have = new Set(db.entries.map(x => x.id));
+    const add = d.entries.filter(x => x && x.id && !have.has(x.id) && CAT[x.cat] && x.amount > 0 && /^\d{4}-\d\d-\d\d$/.test(x.date));
+    db.entries.push(...add);
+    (d.stores || []).forEach(s => { if (typeof s === 'string' && !db.stores.includes(s)) db.stores.push(s); });
+    if (d.budgets && !Object.keys(db.budgets).length) db.budgets = d.budgets;
+    persist(); queue(...add.map(opPut), opSettings()); renderSettings();
+    toast(add.length ? `${add.length} Ausgaben hinzugefügt ✓` : 'Keine neuen Ausgaben in der Datei');
+  } catch (err) { toast('Diese Datei ist kein Backup dieser App'); }
+};
+$('wipe').onclick = () => {
+  if (!confirm('Alle Ausgaben auf diesem Handy löschen? (Vorher am besten ein Backup machen)')) return;
+  const before = JSON.stringify(db);
+  db = { entries: [], stores: DEFAULT_STORES.slice(), budgets: {} }; persist(); renderSettings();
+  toast('Alles gelöscht', () => { db = JSON.parse(before); persist(); render(); });
+};
+
+/* ---------- Sync settings ---------- */
+function setupToken() {
+  let t = localStorage.getItem('budget.setupToken');
+  if (!t) {
+    t = Array.from(crypto.getRandomValues(new Uint8Array(18)), b => b.toString(16).padStart(2, '0')).join('');
+    localStorage.setItem('budget.setupToken', t);
+  }
+  return t;
+}
+let scriptSource = null;
+async function scriptCode() {
+  if (!scriptSource) scriptSource = await (await fetch('sheets-script.js', { cache: 'no-cache' })).text();
+  return scriptSource.replace('__TOKEN__', setupToken());
+}
+function renderSyncSettings() {
+  $('sync-on').classList.toggle('hidden', !sync);
+  $('sync-setup').classList.toggle('hidden', !!sync);
+  $('wipe').classList.toggle('hidden', !!sync);
+  $('backup-note').textContent = sync
+    ? 'Alles ist in der Google-Tabelle gespeichert. Ein Backup als Datei ist trotzdem möglich.'
+    : 'Ohne Google Sheets sind die Daten nur auf diesem Handy gespeichert. Ab und zu ein Backup machen (z. B. per WhatsApp oder Mail an euch selbst schicken).';
+  if (sync) {
+    const t = sync.lastSync ? new Date(sync.lastSync).toLocaleString('de-CH', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : '–';
+    $('sync-state').textContent = syncState === 'error' ? '⚠︎ Synchronisation fehlgeschlagen' : syncState === 'busy' ? 'Synchronisiere …' : 'Verbunden ✓';
+    $('sync-state').style.color = syncState === 'error' ? 'var(--danger)' : '';
+    $('sync-detail').textContent = (syncState === 'error' ? syncErr + ' ' : '') + `Zuletzt synchronisiert: ${t}` +
+      (outbox.length ? ` · ${outbox.length} Änderung(en) warten auf Internet` : '');
+    $('sync-open').classList.toggle('hidden', !sync.sheetUrl);
+    if (sync.sheetUrl) $('sync-open').href = sync.sheetUrl;
+  } else if (!$('code').value) {
+    scriptCode().then(c => $('code').value = c).catch(() => {});
+  }
+}
+$('code-copy').onclick = async () => {
+  const c = await scriptCode();
+  $('code').value = c;
+  try { await navigator.clipboard.writeText(c); toast('Code kopiert ✓'); }
+  catch (e) { $('code').select(); toast('Bitte den Code markieren und kopieren'); }
+};
+$('sync-connect').onclick = async () => {
+  const url = $('sync-url').value.trim();
+  const err = m => { $('sync-error').textContent = m; $('sync-error').classList.remove('hidden'); };
+  $('sync-error').classList.add('hidden');
+  if (!/^https?:\/\/\S+$/.test(url)) return err('Bitte die Web-App-URL einfügen (beginnt mit https://script.google.com/…).');
+  $('sync-connect').disabled = true; $('sync-connect').textContent = 'Verbinde …';
+  const ok = await connect(url, setupToken());
+  $('sync-connect').disabled = false; $('sync-connect').textContent = 'Verbinden';
+  if (ok) { toast('Verbunden ✓'); renderSettings(); }
+  else err(syncErr + ' Prüfen: richtige URL? Zugriff «Jeder»? Code mit Speichern übernommen und neu bereitgestellt?');
+};
+$('sync-now').onclick = async () => { await doSync(); renderSettings(); };
+$('sync-off').onclick = () => {
+  if (outbox.length && !confirm(`${outbox.length} Änderung(en) wurden noch nicht übertragen und gehen in der Tabelle verloren. Trotzdem trennen?`)) return;
+  if (!outbox.length && !confirm('Verbindung zur Google-Tabelle trennen? Die Tabelle bleibt unverändert, die Daten bleiben auf diesem Handy.')) return;
+  sync = null; saveSync(); outbox = []; saveOutbox(); syncState = 'off'; updateSyncUI(); renderSettings();
+};
+$('sync-share').onclick = async () => {
+  const link = location.origin + location.pathname + '#connect=' + btoa(JSON.stringify({ u: sync.url, t: sync.token }));
+  if (navigator.share) { try { await navigator.share({ title: 'Unser Budget', url: link }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(link); toast('Link kopiert ✓'); } catch (e) { prompt('Link kopieren:', link); }
+};
+$('sync-pill').onclick = () => show('settings');
+
+async function connectFromLink() {
+  const m = location.hash.match(/^#connect=(.+)$/);
+  if (!m) return;
+  history.replaceState(null, '', location.pathname);
+  let d; try { d = JSON.parse(atob(decodeURIComponent(m[1]))); } catch (e) { return toast('Der Link ist ungültig'); }
+  if (!d.u || !d.t) return toast('Der Link ist ungültig');
+  if (sync && sync.url === d.u && sync.token === d.t) return toast('Schon verbunden ✓');
+  if (!confirm('Dieses Handy mit eurer Google-Tabelle verbinden?' + (db.entries.length ? ` Die ${db.entries.length} Ausgaben auf diesem Handy werden dabei in die Tabelle übernommen.` : ''))) return;
+  localStorage.setItem('budget.setupToken', d.t);
+  if (await connect(d.u, d.t)) { toast('Verbunden ✓'); render(); }
+  else toast('Verbindung fehlgeschlagen: ' + syncErr);
+}
+
+/* ---------- Start ---------- */
+resetForm();
+render();
+window.addEventListener('storage', () => { db = load(); render(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); doSync(); } });
+window.addEventListener('online', doSync);
+window.addEventListener('offline', () => { if (sync) { syncState = 'offline'; updateSyncUI(); } });
+setInterval(() => { if (!document.hidden) doSync(); }, 30000);
+updateSyncUI();
+doSync();
+connectFromLink();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

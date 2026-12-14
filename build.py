@@ -13,6 +13,7 @@ finished site into docs/, which is what GitHub Pages publishes.
   src/content/stories.json    the travel stories (EN + DE), with their photos
   src/pages/*.html            longer page texts (about, terms, privacy)
   src/assets/                 style.css, site.js, favicon.svg
+  src/budget/                 the budget app (copied to docs/budget/ unchanged)
   docs/images/<folder>/       the photos themselves (the only copy)
 
 Do not edit the .html files inside docs/ by hand: the next build replaces them.
@@ -832,6 +833,7 @@ def main():
     for name in ('style.css', 'site.js', 'favicon.svg'):
         shutil.copy2(SRC / 'assets' / name, DOCS / 'assets' / name)
     (DOCS / '.nojekyll').write_text('', 'utf-8')  # tell GitHub to publish the files as they are
+    shutil.copytree(SRC / 'budget', DOCS / 'budget')  # the budget app, copied as it is (not in the sitemap)
 
     for lang in LANGS:
         build_home(lang)
