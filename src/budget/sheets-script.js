@@ -5,7 +5,7 @@
 
 const TOKEN = '__TOKEN__';
 const HEAD_SHEET = 'Ausgaben';
-const HEAD = ['Datum', 'Kategorie', 'Geschäft', 'Notiz', 'Betrag CHF', 'ID', 'Erfasst'];
+const HEAD = ['Datum', 'Kategorie', 'Geschäft', 'Notiz', 'Betrag CHF', 'ID', 'Erfasst', 'Von'];
 
 function doGet() {
   return ContentService.createTextOutput('Budget-Sync läuft ✓');
@@ -65,8 +65,8 @@ function getSheet(ss, name, head) {
     if (name === HEAD_SHEET && all.length === 1 && all[0].getLastRow() === 0) { sh = all[0]; sh.setName(name); }
     else sh = ss.insertSheet(name);
   }
-  if (sh.getLastRow() === 0) {
-    sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold');
+  if (sh.getLastRow() === 0 || sh.getRange(1, head.length).getValue() !== head[head.length - 1]) {
+    sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold');   // also adds new columns to old sheets
     sh.setFrozenRows(1);
   }
   return sh;
@@ -91,6 +91,7 @@ function readRows(sh, tz) {
       date: date, cat: String(r[1] || '').trim(), store: String(r[2] || '').trim(), note: String(r[3] || '').trim(),
       amount: Math.round(amount * 100) / 100, id: String(r[5] || '').trim(),
       created: r[6] instanceof Date ? r[6].getTime() : (Number(r[6]) || 0),
+      by: String(r[7] || '').trim(),
     };
     if (!row.id) { row.id = 'sheet-' + Utilities.getUuid(); row.fresh = true; }  // added by hand
     out.push(row);
@@ -105,7 +106,7 @@ function writeRows(sh, rows, tz) {
   if (!rows.length) return;
   const values = rows.map(r => [
     Utilities.parseDate(r.date, tz, 'yyyy-MM-dd'), r.cat, r.store, r.note, r.amount, r.id,
-    r.created ? new Date(r.created) : '',
+    r.created ? new Date(r.created) : '', r.by || '',
   ]);
   sh.getRange(2, 1, rows.length, HEAD.length).setValues(values);
   sh.getRange(2, 1, rows.length, 1).setNumberFormat('dd.MM.yyyy');
@@ -117,6 +118,7 @@ function fromEntry(e) {
   return {
     date: String(e.date), cat: String(e.cat || ''), store: String(e.store || ''), note: String(e.note || ''),
     amount: Math.round(Number(e.amount) * 100) / 100, id: String(e.id), created: Number(e.created) || Date.now(),
+    by: String(e.by || ''),
   };
 }
 
@@ -124,6 +126,7 @@ function toEntry(r) {
   const e = { id: r.id, date: r.date, cat: r.cat, amount: r.amount, created: r.created };
   if (r.store) e.store = r.store;
   if (r.note) e.note = r.note;
+  if (r.by) e.by = r.by;
   return e;
 }
 
