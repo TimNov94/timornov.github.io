@@ -142,3 +142,153 @@ function writeSettings(st, s) {
   if (old > 0) st.getRange(2, 1, old, 2).clearContent();
   if (keys.length) st.getRange(2, 1, keys.length, 2).setValues(keys.map(k => [k, JSON.stringify(s[k])]));
 }
+
+
+// ---------------------------------------------------------------------------------------------
+// Jahresübersicht: Menü «Budget → Jahresübersicht erstellen» baut eine Lasche im Stil des
+// Jahresbudgets. Grüne Zeilen füllen sich automatisch aus der App, blaue Zeilen von Hand ausfüllen.
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Budget').addItem('Jahresübersicht erstellen', 'buildOverview').addToUi();
+}
+
+const OVERVIEW = [
+  ['section', 'INCOME', 'in'],
+  ['row', 'Salary Magalie'], ['row', 'Salary Timor'], ['row', 'State Benefits'], ['row', 'Investment Income'], ['row', 'Other (gifts?)'],
+  ['total', 'Total Income'],
+  ['section', 'Household Expenses', 'out'],
+  ['row', 'Rent'], ['row', 'Home / Contents Insurance'], ['row', 'Electricity'], ['row', 'Heating'], ['row', 'Mobile Phone'],
+  ['row', 'TV Licence / Cable / Satellite'], ['row', 'Management Fees'], ['row', 'Waste Disposal'], ['row', 'Furniture'],
+  ['row', 'Repairs'], ['row', 'Other'],
+  ['app', 'Other (from app)', 'Anderes'],
+  ['app', 'Food (Migros, Coop, Lidl, Aldi)', 'Lebensmittel'],
+  ['stores'],
+  ['total', 'Total Household Expenses'],
+  ['section', 'Financial', 'out'],
+  ['row', 'Savings Products'], ['row', 'Investment Products'], ['row', 'Health Insurance Timor'], ['row', 'Health Insurance Magalie'],
+  ['row', 'Credit Card'], ['row', 'Other'],
+  ['total', 'Total Financial'],
+  ['section', 'Transport', 'out'],
+  ['row', 'Car Loan'], ['row', 'Motor Tax'], ['row', 'Petrol / Diesel'], ['row', 'Car Maintenance'],
+  ['row', 'Public Transport - Magalie'], ['row', 'Public Transport - Timor'], ['row', 'Other'],
+  ['total', 'Total Transport'],
+  ['section', 'Leisure', 'out'],
+  ['app', 'Going Out', 'Auswärts essen'], ['app', 'Gifts', 'Geschenke'], ['row', 'Holidays'], ['row', 'Other'],
+  ['total', 'Total Leisure'],
+];
+
+function buildOverview() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let ui = null;
+  try { ui = SpreadsheetApp.getUi(); } catch (e) {}
+  let year = new Date().getFullYear();
+  if (ui) {
+    const r = ui.prompt('Jahresübersicht', 'Für welches Jahr?', ui.ButtonSet.OK_CANCEL);
+    if (r.getSelectedButton() !== ui.Button.OK) return;
+    if (r.getResponseText().trim()) year = parseInt(r.getResponseText(), 10);
+    if (!(year > 2000 && year < 2100)) return ui.alert('Bitte ein Jahr wie ' + new Date().getFullYear() + ' eingeben.');
+  }
+  const name = String(year);
+  if (ss.getSheetByName(name)) {
+    const msg = 'Die Lasche «' + name + '» gibt es schon. Damit nichts überschrieben wird: zuerst umbenennen oder löschen.';
+    if (ui) ui.alert(msg); else throw new Error(msg);
+    return;
+  }
+  getSheet(ss, HEAD_SHEET, HEAD);
+  const st = getSheet(ss, 'Einstellungen', ['Schlüssel', 'Wert']);
+  const stores = readSettings(st).stores || ['Migros', 'Coop', 'Aldi', 'Lidl', 'Denner'];
+  const sh = ss.insertSheet(name, 0);
+
+  const COLS = 15;                                     // A label, B–M months, N total, O average
+  const L = c => String.fromCharCode(64 + c);          // 1 → A
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const BLUE = '#1f4fd6', MANUAL = '#cfe2f3', AUTO = '#d9ead3', GREY = '#bdbdbd';
+  const A = 'Ausgaben!';
+  const sumApp = (m, cat, store) => '=SUMIFS(' + A + '$E:$E,' + A + '$B:$B,"' + cat + '"' + (store ? ',' + A + '$C:$C,"' + store + '"' : '') +
+    ',' + A + '$A:$A,">="&DATE(' + year + ',' + m + ',1),' + A + '$A:$A,"<"&DATE(' + year + ',' + (m + 1) + ',1))';
+
+  const values = [], formats = [];                     // formats: [row, kind]
+  const put = (label, cells, kind) => { values.push([label].concat(cells)); formats.push(kind); return values.length; };
+  const blank = () => put('', new Array(COLS - 1).fill(''), 'blank');
+  const rowTotals = r => ['=SUM(B' + r + ':M' + r + ')', '=N' + r + '/12'];
+
+  put('Timor + Magalie ' + year, new Array(COLS - 1).fill(''), 'title');
+  put('', MONTHS.concat(['Total', 'Monthly Average']), 'head');
+  blank();
+
+  let counted = [], sectionKind = null;
+  const incomeTotals = [], expenseTotals = [];
+  OVERVIEW.forEach(item => {
+    const t = item[0];
+    if (t === 'section') { sectionKind = item[2]; counted = []; put(item[1], new Array(COLS - 1).fill(''), 'section'); return; }
+    if (t === 'row' || t === 'app') {
+      const r = values.length + 1;
+      const months = MONTHS.map((_, i) => t === 'app' ? sumApp(i + 1, item[2]) : '');
+      put(item[1], months.concat(rowTotals(r)), t === 'app' ? 'auto' : 'manual');
+      counted.push(r);
+      return;
+    }
+    if (t === 'stores') {                              // breakdown of the food row above, not counted again
+      const food = values.length;
+      const first = values.length + 1;
+      stores.forEach(s => {
+        const r = values.length + 1;
+        put('      ' + s, MONTHS.map((_, i) => sumApp(i + 1, 'Lebensmittel', s)).concat(rowTotals(r)), 'store');
+      });
+      const r = values.length + 1, last = r - 1;
+      put('      other shops', MONTHS.map((_, i) => '=' + L(i + 2) + food + (stores.length ? '-SUM(' + L(i + 2) + first + ':' + L(i + 2) + last + ')' : ''))
+        .concat(rowTotals(r)), 'store');
+      return;
+    }
+    if (t === 'total') {
+      const r = values.length + 1;
+      const cells = [];
+      for (let c = 2; c <= 14; c++) cells.push('=SUM(' + counted.map(x => L(c) + x).join(',') + ')');
+      cells.push('=N' + r + '/12');
+      put(item[1], cells, 'total');
+      (sectionKind === 'in' ? incomeTotals : expenseTotals).push(r);
+      blank();
+    }
+  });
+
+  blank();
+  const rIn = values.length + 1;
+  const cols = c => L(c);
+  const line = (label, f, kind) => { const r = values.length + 1; const cells = []; for (let c = 2; c <= 14; c++) cells.push(f(cols(c), r)); cells.push('=N' + r + '/12'); return put(label, cells, kind); };
+  line('Total Income', c => '=' + incomeTotals.map(x => c + x).join('+'), 'sum');
+  const rOut = line('Total Expenditure', c => '=' + expenseTotals.map(x => c + x).join('+'), 'sum');
+  const rNet = line('Income after expenses', c => '=' + c + rIn + '-' + c + rOut, 'sum');
+  const rBal = values.length + 1;
+  const bal = [];
+  for (let c = 2; c <= 13; c++) bal.push(c === 2 ? '=B' + rNet : '=' + L(c - 1) + rBal + '+' + L(c) + rNet);
+  put('Balance', bal.concat(['=M' + rBal, '']), 'sum');
+  blank();
+  put('Grün = automatisch aus der App (Lasche «Ausgaben»).  Blau = von Hand ausfüllen.  Monate vor der App dürfen auch in grünen Feldern von Hand überschrieben werden.',
+    new Array(COLS - 1).fill(''), 'legend');
+
+  // write
+  sh.getRange(1, 1, values.length, COLS).setValues(values);   // strings starting with = become formulas
+
+  // format
+  sh.getRange(1, 1, values.length, COLS).setFontFamily('Arial').setFontSize(9).setVerticalAlignment('middle');
+  sh.getRange(1, 2, values.length, COLS - 1).setNumberFormat('#,##0.00 "CHF"').setHorizontalAlignment('right');
+  sh.setColumnWidth(1, 230);
+  for (let c = 2; c <= COLS; c++) sh.setColumnWidth(c, 100);
+  formats.forEach((kind, i) => {
+    const r = i + 1, row = sh.getRange(r, 1, 1, COLS), data = sh.getRange(r, 2, 1, 12);
+    if (kind === 'title') { sh.getRange(r, 2, 1, COLS - 1).merge().setHorizontalAlignment('center'); row.setFontSize(16); sh.setRowHeight(r, 40); }
+    if (kind === 'head') row.setFontWeight('bold').setHorizontalAlignment('center').setBorder(true, true, true, true, true, true);
+    if (kind === 'section') row.setBackground(BLUE).setFontColor('#ffffff').setFontWeight('bold').setFontSize(10);
+    if (kind === 'manual') data.setBackground(MANUAL);
+    if (kind === 'auto') { data.setBackground(AUTO); row.setFontColor('#1b5e20'); }
+    if (kind === 'store') row.setFontColor('#6b6b6b').setFontStyle('italic');
+    if (kind === 'total' || kind === 'sum') row.setBackground(GREY).setFontWeight('bold');
+    if (kind === 'sum') row.setFontSize(10);
+    if (kind === 'legend') row.setFontColor('#6b6b6b').setFontStyle('italic');
+  });
+  sh.getRange(1, 1, values.length, 1).setHorizontalAlignment('left');
+  sh.setFrozenRows(2);
+  sh.setFrozenColumns(1);
+  ss.setActiveSheet(sh);
+  if (ui) ui.alert('Fertig ✓ Die Lasche «' + name + '» ist erstellt.');
+}
