@@ -52,9 +52,9 @@
     padding: 9px 14px; font-size: .95rem; white-space: nowrap; }
   .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
   @media (prefers-color-scheme: dark) { .chip[aria-pressed="true"] { color: #042f2e; } }
-  .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .cat { border: 1.5px solid var(--line); background: var(--card); border-radius: 14px;
-    padding: 12px 4px 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .88rem; }
+    padding: 12px 12px; display: flex; align-items: center; gap: 10px; font-size: .95rem; text-align: start; }
   .cat b { font-size: 1.5rem; line-height: 1; font-weight: 400; }
   .cat[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
   .label { font-size: .85rem; color: var(--muted); margin: 16px 2px 8px; display: block; }
@@ -236,6 +236,14 @@
       <button class="btn ghost" id="sync-now">Jetzt synchronisieren</button>
       <button class="btn ghost" id="sync-share">Link fürs zweite Handy</button>
       <p class="note">Der Link verbindet ein anderes Handy mit derselben Tabelle. Nur an euch selbst schicken: wer ihn hat, kann die Ausgaben sehen und ändern.</p>
+      <details style="margin-top:14px">
+        <summary class="note" style="cursor:pointer">Skript in der Tabelle aktualisieren (Jahresübersicht)</summary>
+        <ol class="steps note" style="margin-top:10px">
+          <li>Code kopieren: <button class="btn small" id="code-copy2">Code kopieren</button></li>
+          <li>In der Tabelle: <b>Erweiterungen → Apps Script</b>, alles löschen, einfügen, speichern 💾. (Neu bereitstellen ist nicht nötig.)</li>
+          <li>Die Tabelle neu laden. Oben erscheint das Menü <b>Budget → Jahresübersicht erstellen</b>.</li>
+        </ol>
+      </details>
       <button class="btn danger" id="sync-off">Verbindung trennen</button>
     </div>
     <div class="card" id="sync-setup">
@@ -279,7 +287,7 @@
 
     <h2>Auf den Home-Bildschirm legen</h2>
     <div class="card note">
-      In Chrome: Menü ⋮ → «App installieren» (oder «Zum Startbildschirm hinzufügen»).<br>
+      In Brave oder Chrome: Menü ⋮ → «App installieren» (oder «Zum Startbildschirm hinzufügen»).<br>
       Danach öffnet sich die App über das Symbol wie eine normale App, auch ohne Internet.
     </div>
 
@@ -303,7 +311,6 @@
 const CATS = [
   { id: 'groceries', name: 'Lebensmittel', icon: '🛒' },
   { id: 'eatout',    name: 'Auswärts essen', icon: '🍽️' },
-  { id: 'health',    name: 'Krankenkasse', icon: '🩺' },
   { id: 'gifts',     name: 'Geschenke', icon: '🎁' },
   { id: 'other',     name: 'Anderes', icon: '✏️' },
 ];
@@ -358,7 +365,9 @@ async function doSync() {
   syncing = true; syncState = 'busy'; updateSyncUI();
   const ops = outbox.slice();
   try {
-    const res = await fetch(sync.url, { method: 'POST', body: JSON.stringify({ token: sync.token, ops }) });
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
+    const res = await fetch(sync.url, { method: 'POST', body: JSON.stringify({ token: sync.token, ops }), signal: ctl.signal })
+      .finally(() => clearTimeout(timer));
     const d = await res.json();
     if (!d.ok) throw new Error(d.error === 'token' ? 'Der Schlüssel passt nicht zum Skript in der Tabelle.' : d.error);
     if (!sync) return;                                 // disconnected meanwhile
@@ -374,7 +383,7 @@ async function doSync() {
     syncState = 'ok'; syncErr = '';
   } catch (e) {
     syncState = 'error';
-    syncErr = e instanceof TypeError ? 'Keine Verbindung zur Tabelle.' : e.message;
+    syncErr = e instanceof TypeError || e.name === 'AbortError' ? 'Keine Verbindung zur Tabelle.' : e.message;
   } finally { syncing = false; }
   updateSyncUI();
   const a = document.activeElement;
@@ -382,8 +391,8 @@ async function doSync() {
   if (syncState === 'ok' && outbox.length) doSync();
 }
 async function connect(url, token) {
-  sync = { url, token }; saveSync();
-  outbox = [...db.entries.map(opPut), opSettings(), ...outbox.filter(o => o.op !== 'put')]; saveOutbox();
+  sync = { url, token };                               // saved only once the first sync worked
+  outbox = [...db.entries.map(opPut), opSettings()];
   await doSync();
   if (syncState !== 'ok') { const err = syncErr; sync = null; saveSync(); outbox = []; saveOutbox(); syncState = 'off'; syncErr = err; updateSyncUI(); return false; }
   return true;
@@ -795,7 +804,7 @@ function setupToken() {
 let scriptSource = null;
 async function scriptCode() {
   if (!scriptSource) scriptSource = await (await fetch('sheets-script.js', { cache: 'no-cache' })).text();
-  return scriptSource.replace('__TOKEN__', setupToken());
+  return scriptSource.replace('__TOKEN__', sync ? sync.token : setupToken());
 }
 function renderSyncSettings() {
   $('sync-on').classList.toggle('hidden', !sync);
@@ -816,11 +825,11 @@ function renderSyncSettings() {
     scriptCode().then(c => $('code').value = c).catch(() => {});
   }
 }
-$('code-copy').onclick = async () => {
+$('code-copy').onclick = $('code-copy2').onclick = async () => {
   const c = await scriptCode();
   $('code').value = c;
   try { await navigator.clipboard.writeText(c); toast('Code kopiert ✓'); }
-  catch (e) { $('code').select(); toast('Bitte den Code markieren und kopieren'); }
+  catch (e) { prompt('Code kopieren:', c); }
 };
 $('sync-connect').onclick = async () => {
   const url = $('sync-url').value.trim();
