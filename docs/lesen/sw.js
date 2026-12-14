@@ -1,6 +1,6 @@
 // Keeps the reader working offline. Bump VERSION after changing the app files so phones get the update.
 // Chapters are saved the first time they are opened, so read once online and they work offline later.
-const VERSION = 'lesen-v1';
+const VERSION = 'lesen-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png', './books/index.json'];
 
 self.addEventListener('install', e => {
