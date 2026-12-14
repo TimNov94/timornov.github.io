@@ -441,10 +441,18 @@ function renderSheet() {
     <div class="s-badges">${badges.join('')}</div>
     <div class="s-trans">${trans}</div>
     <div class="s-actions">
-      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.deepl.com/translator#de/en/${encodeURIComponent(sentence.replace(/\//g, ' '))}">Satz übersetzen ↗</a>
+      <a class="btn ghost" id="transBtn" target="_blank" rel="noopener" href="https://www.deepl.com/translator#de/en/${encodeURIComponent(sentence.replace(/\//g, ' '))}">Satz übersetzen ↗</a>
       <a class="btn ghost" target="_blank" rel="noopener" href="https://dict.leo.org/englisch-deutsch/${encodeURIComponent(d.l.split(',')[0].split(' (')[0])}">Wörterbuch ↗</a>
     </div>`;
   const sb = $('#starBtn'); if (sb) sb.onclick = toggleSave;
+  // On Android: send the sentence straight to the DeepL app (no share menu); without the app, DeepL on the web opens.
+  const tb = $('#transBtn');
+  if (tb && /Android/i.test(navigator.userAgent)) {
+    tb.href = 'intent:#Intent;action=android.intent.action.SEND;type=text/plain;package=com.deepl.mobiletranslator;'
+      + 'S.android.intent.extra.TEXT=' + encodeURIComponent(sentence) + ';'
+      + 'S.browser_fallback_url=' + encodeURIComponent(tb.href) + ';end';
+    tb.removeAttribute('target');
+  }
 }
 function toggleSave() {
   const { d, sentence, surface } = tapped;
