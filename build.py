@@ -14,6 +14,7 @@ finished site into docs/, which is what GitHub Pages publishes.
   src/pages/*.html            longer page texts (about, terms, privacy)
   src/assets/                 style.css, site.js, favicon.svg
   src/budget/                 the budget app (copied to docs/budget/ unchanged)
+  src/lesen/                  the German reader app (copied to docs/lesen/ unchanged)
   docs/images/<folder>/       the photos themselves (the only copy)
 
 Do not edit the .html files inside docs/ by hand: the next build replaces them.
@@ -834,6 +835,7 @@ def main():
         shutil.copy2(SRC / 'assets' / name, DOCS / 'assets' / name)
     (DOCS / '.nojekyll').write_text('', 'utf-8')  # tell GitHub to publish the files as they are
     shutil.copytree(SRC / 'budget', DOCS / 'budget')  # the budget app, copied as it is (not in the sitemap)
+    shutil.copytree(SRC / 'lesen', DOCS / 'lesen')    # the German reader app (books made by tools/lesen/build_books.py)
 
     for lang in LANGS:
         build_home(lang)

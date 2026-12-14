@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f1e7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lesen">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Lesen</title>
+<style>
+:root {
+  --bg: #f6f1e7; --card: #fffdf8; --text: #2b2620; --muted: #7a7064; --line: #e4dccd;
+  --accent: #8a5a2b; --accent-soft: #efe3d2;
+  --m: #2563eb; --f: #d92d4b; --n: #14915a;
+  --saved: #c08a2e;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --size: 20px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+body.dark {
+  --bg: #17150f; --card: #211e17; --text: #e9e2d4; --muted: #9b917f; --line: #37322a;
+  --accent: #d9a466; --accent-soft: #3a2f22;
+  --m: #6fa0ff; --f: #ff6f86; --n: #4cc98d; --saved: #e0b45c;
+}
+body.white { --bg: #ffffff; --card: #f7f7f5; --line: #e6e6e1; --accent-soft: #f0ebe3; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+body { min-height: 100vh; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--accent); }
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 18px; }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px); }
+.bar .wrap { display: flex; align-items: center; gap: 8px; height: 52px; }
+.bar h1 { font-size: 17px; margin: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.icon-btn { border: 0; background: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 20px; flex: none; }
+.icon-btn:active { background: var(--accent-soft); }
+.icon-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.progress-line { height: 3px; background: var(--accent); width: 0; transition: width .2s; }
+
+/* library */
+.hello { padding: 22px 0 6px; }
+.hello h2 { font-family: var(--serif); font-size: 30px; margin: 0 0 4px; }
+.hello p { margin: 0; color: var(--muted); }
+.stats { display: flex; gap: 10px; margin: 16px 0 6px; }
+.stat { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.stat b { display: block; font-size: 22px; font-family: var(--serif); }
+.stat span { font-size: 12px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin: 12px 0; display: block; text-decoration: none; color: inherit; }
+.continue { border-color: var(--accent); }
+.continue small { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }
+.continue h3 { font-family: var(--serif); margin: 4px 0 2px; font-size: 21px; }
+.continue p { margin: 0; color: var(--muted); font-size: 14px; }
+.section-title { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 26px 0 4px; font-weight: 600; }
+.book { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+.book:last-child { border-bottom: 0; }
+.cover { width: 46px; height: 62px; border-radius: 6px; flex: none; display: grid; place-items: center; color: #fff;
+  font-family: var(--serif); font-size: 22px; font-weight: 700; box-shadow: inset -4px 0 0 rgba(0,0,0,.12); }
+.book h3 { margin: 0; font-family: var(--serif); font-size: 18px; }
+.book p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.bar-mini { height: 4px; background: var(--line); border-radius: 2px; margin-top: 7px; overflow: hidden; }
+.bar-mini i { display: block; height: 100%; background: var(--accent); }
+.list { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 0 16px; }
+
+/* book page */
+.book-head { padding: 22px 0 8px; }
+.book-head h2 { font-family: var(--serif); font-size: 28px; margin: 0; }
+.book-head .by { color: var(--muted); margin: 2px 0 10px; }
+.book-head .about { margin: 0; line-height: 1.5; }
+.chapter { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+.chapter:last-child { border-bottom: 0; }
+.chapter .no { width: 26px; color: var(--muted); font-size: 13px; text-align: right; flex: none; }
+.chapter .t { flex: 1; font-family: var(--serif); font-size: 17px; }
+.chapter .min { font-size: 12px; color: var(--muted); flex: none; }
+.chapter.done .t { color: var(--muted); }
+.chapter .check { color: var(--n); width: 18px; flex: none; }
+
+/* reader */
+.reader { font-family: var(--serif); font-size: var(--size); line-height: 1.65; padding: 26px 0 40px; hyphens: auto; -webkit-hyphens: auto; }
+.reader h2 { font-size: 1.35em; line-height: 1.25; margin: 0 0 1.1em; text-align: center; font-weight: 600; }
+.reader p { margin: 0 0 .85em; text-align: left; }
+.reader p.verse { white-space: pre-line; padding-left: 1.2em; font-style: italic; }
+.reader p.sep { text-align: center; color: var(--muted); letter-spacing: .5em; }
+.w { cursor: pointer; border-radius: 4px; transition: background .15s; }
+.colors .g-m { color: var(--m); } .colors .g-f { color: var(--f); } .colors .g-n { color: var(--n); }
+.w.saved { text-decoration: underline dotted var(--saved); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.w.on { background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+.chapter-end { text-align: center; font-family: var(--sans); padding: 20px 0 30px; }
+.chapter-end .done-mark { font-size: 15px; color: var(--muted); margin-bottom: 14px; }
+.btn { border: 0; border-radius: 12px; padding: 12px 18px; font-weight: 600; font-size: 15px; background: var(--accent); color: #fff; text-decoration: none; display: inline-block; }
+.btn.ghost { background: var(--accent-soft); color: var(--text); }
+.btn.wide { width: 100%; }
+.btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* word sheet */
+.sheet-bg { position: fixed; inset: 0; z-index: 30; display: none; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; transform: translateY(105%); transition: transform .22s ease;
+  background: var(--card); border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.12);
+  padding: 8px 0 calc(14px + var(--safe-b)); }
+.sheet.open { transform: none; }
+.sheet .grip { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: 0 auto 10px; }
+.sheet .wrap { max-width: 680px; }
+.s-top { display: flex; align-items: flex-start; gap: 10px; }
+.s-word { flex: 1; font-family: var(--serif); font-size: 26px; font-weight: 600; line-height: 1.2; }
+.s-word .art { font-weight: 600; }
+.s-form { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.s-badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 0; }
+.badge { font-size: 12px; padding: 3px 9px; border-radius: 20px; background: var(--accent-soft); color: var(--text); }
+.badge.m { background: var(--m); color: #fff; } .badge.f { background: var(--f); color: #fff; } .badge.n { background: var(--n); color: #fff; }
+.s-trans { font-size: 18px; margin: 12px 0 4px; line-height: 1.4; }
+.s-trans .none { color: var(--muted); font-size: 15px; }
+.s-actions { display: flex; gap: 8px; margin-top: 14px; }
+.s-actions .btn { flex: 1; text-align: center; padding: 11px 10px; font-size: 14px; }
+.star { border: 1px solid var(--line); background: var(--bg); width: 46px; height: 46px; border-radius: 12px; font-size: 22px; flex: none; color: var(--muted); }
+.star.on { color: var(--saved); border-color: var(--saved); }
+.art.m, .g-m-text { color: var(--m); } .art.f { color: var(--f); } .art.n { color: var(--n); }
+
+/* settings popover */
+.panel { position: fixed; top: calc(56px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 40; width: 280px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.15); padding: 14px; display: none; }
+.panel.open { display: block; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; }
+.row + .row { border-top: 1px solid var(--line); }
+.seg { display: flex; background: var(--bg); border-radius: 10px; padding: 3px; }
+.seg button { border: 0; background: none; padding: 6px 11px; border-radius: 8px; font-size: 14px; }
+.seg button.on { background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 600; }
+.legend { font-size: 13px; color: var(--muted); }
+.legend b.m { color: var(--m); } .legend b.f { color: var(--f); } .legend b.n { color: var(--n); }
+
+/* words + practice */
+.tabs { display: flex; gap: 8px; margin: 18px 0 8px; }
+.word-row { display: flex; gap: 10px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.word-row:last-child { border-bottom: 0; }
+.word-row .wl { font-family: var(--serif); font-size: 18px; flex: none; max-width: 48%; }
+.word-row .wt { flex: 1; color: var(--muted); font-size: 14px; }
+.word-row .x { border: 0; background: none; color: var(--muted); font-size: 18px; padding: 0 4px; }
+.level { display: inline-flex; gap: 2px; margin-left: 6px; vertical-align: middle; }
+.level i { width: 5px; height: 5px; border-radius: 50%; background: var(--line); }
+.level i.on { background: var(--n); }
+.empty { text-align: center; color: var(--muted); padding: 40px 10px; line-height: 1.6; }
+.practice { padding: 20px 0; }
+.p-count { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+.p-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px 20px; text-align: center; min-height: 300px; display: flex; flex-direction: column; justify-content: center; }
+.p-word { font-family: var(--serif); font-size: 34px; font-weight: 600; }
+.p-hint { color: var(--muted); font-size: 14px; margin-top: 6px; }
+.p-ex { font-family: var(--serif); font-size: 17px; line-height: 1.5; margin-top: 18px; color: var(--muted); }
+.p-ex b { color: var(--text); }
+.p-trans { font-size: 20px; margin-top: 16px; }
+.p-src { font-size: 12px; color: var(--muted); margin-top: 10px; }
+.gender-btns { display: flex; gap: 10px; justify-content: center; margin-top: 22px; }
+.gender-btns button { border: 0; border-radius: 14px; padding: 14px 0; width: 30%; font-size: 19px; font-weight: 700; color: #fff; font-family: var(--serif); }
+.gender-btns .m { background: var(--m); } .gender-btns .f { background: var(--f); } .gender-btns .n { background: var(--n); }
+.gender-btns button.dim { opacity: .25; }
+.p-answer { display: flex; gap: 10px; margin-top: 16px; }
+.p-answer .btn { flex: 1; padding: 15px; }
+.feedback { font-weight: 600; margin-top: 12px; }
+.feedback.ok { color: var(--n); } .feedback.no { color: var(--f); }
+.foot { color: var(--muted); font-size: 12px; text-align: center; padding: 30px 0 calc(30px + var(--safe-b)); line-height: 1.6; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + var(--safe-b)); transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 14px; z-index: 50; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.show { opacity: .95; }
+.loading { text-align: center; color: var(--muted); padding: 60px 0; }
+</style>
+</head>
+<body class="colors">
+<div id="app"></div>
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet"><div class="grip"></div><div class="wrap" id="sheetBody"></div></div>
+<div class="panel" id="panel"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+// ------------------------------------------------------------ storage
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('lesen.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { localStorage.setItem('lesen.' + k, JSON.stringify(v)); }
+};
+let settings = Object.assign({ size: 20, colors: true, theme: 'sepia' }, store.get('settings', {}));
+let progress = store.get('progress', {});   // bookId -> {ch: last chapter, pos: {ch: paragraph}, done: [chapters]}
+let words = store.get('words', {});         // key -> saved word
+let days = store.get('days', []);           // days with reading or practice (yyyy-mm-dd)
+let last = store.get('last', null);         // {book, ch}
+
+const LEVELS = { 1: 'Leicht · B1', 2: 'Mittel · B1+/B2', 3: 'Anspruchsvoll · B2' };
+const COVER_COLORS = ['#8a5a2b', '#2f6b5b', '#7b3f61', '#3f5a8a', '#a0522d', '#556b2f', '#6b4f8a', '#8a3b3b'];
+const ART = { m: 'der', f: 'die', n: 'das' };
+const CLASS_NAME = { noun: 'Nomen', verb: 'Verb', adj: 'Adjektiv', adv: 'Adverb', prep: 'Präposition', conj: 'Konjunktion',
+  pron: 'Pronomen', art: 'Artikel', part: 'Partikel', num: 'Zahl', name: 'Name', interj: 'Ausruf', other: '' };
+const INTERVALS = [0, 1, 3, 7, 14, 30, 60]; // days until the next practice, by box
+const DAILY = 12;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const today = () => new Date().toISOString().slice(0, 10);
+function dayNumber() { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
+function markDay() { const t = today(); if (!days.includes(t)) { days.push(t); days = days.slice(-60); store.set('days', days); } }
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1600); }
+
+function applySettings() {
+  document.documentElement.style.setProperty('--size', settings.size + 'px');
+  document.body.classList.toggle('colors', settings.colors);
+  document.body.classList.toggle('dark', settings.theme === 'dark');
+  document.body.classList.toggle('white', settings.theme === 'white');
+  const meta = document.querySelector('meta[name=theme-color]');
+  meta.content = settings.theme === 'dark' ? '#17150f' : settings.theme === 'white' ? '#ffffff' : '#f6f1e7';
+  store.set('settings', settings);
+}
+
+// ------------------------------------------------------------ data
+const cache = {};
+async function getJSON(url) {
+  if (!cache[url]) cache[url] = fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(e => { delete cache[url]; throw e; });
+  return cache[url];
+}
+const getBooks = () => getJSON('books/index.json');
+const getDict = id => getJSON(`books/${id}/dict.json`);
+const getChapter = (id, n) => getJSON(`books/${id}/ch${n}.json`);
+
+// ------------------------------------------------------------ icons
+const I = {
+  back: '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',
+  aa: '<svg viewBox="0 0 24 24"><path d="M4 19l5-14 5 14M6 14h6M15 19l3.5-9 3.5 9M16.2 16h4.6"/></svg>',
+  star: '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+};
+
+// ------------------------------------------------------------ router
+window.addEventListener('hashchange', route);
+function route() {
+  closeSheet(); closePanel();
+  const h = location.hash.replace(/^#\/?/, '').split('/');
+  if (h[0] === 'b' && h[1]) return showBook(h[1]);
+  if (h[0] === 'r' && h[1]) return showReader(h[1], +h[2] || 0);
+  if (h[0] === 'w') return showWords();
+  if (h[0] === 'p') return showPractice();
+  return showLibrary();
+}
+function topBar(title, back, extra = '') {
+  return `<div class="bar"><div class="wrap">${back ? `<a class="icon-btn" href="${back}" aria-label="Zurück">${I.back}</a>` : ''}
+    <h1>${title}</h1>${extra}</div><div class="progress-line" id="pline"></div></div>`;
+}
+
+// ------------------------------------------------------------ library
+function dueWords() {
+  const d = dayNumber();
+  return Object.values(words).filter(w => (w.due ?? 0) <= d).sort((a, b) => (a.due - b.due) || (a.added - b.added));
+}
+function streakText() {
+  const week = days.filter(x => (Date.now() - new Date(x)) / 864e5 < 7).length;
+  return week;
+}
+async function showLibrary() {
+  const app = $('#app');
+  app.innerHTML = topBar('Lesen', '', `<button class="icon-btn" id="setBtn" aria-label="Einstellungen">${I.aa}</button>`) + '<div class="loading">…</div>';
+  $('#setBtn').onclick = openPanel;
+  let books;
+  try { books = await getBooks(); } catch { app.querySelector('.loading').textContent = 'Keine Verbindung. Bitte später nochmal.'; return; }
+  const n = Object.keys(words).length, due = Math.min(dueWords().length, DAILY);
+  let html = `<div class="wrap"><div class="hello"><h2>Hallo!</h2><p>Lies ein bisschen – tippe auf jedes Wort, das du nicht kennst.</p></div>
+    <div class="stats">
+      <div class="stat"><b>${streakText()}/7</b><span>Tage diese Woche</span></div>
+      <a class="stat" href="#/w" style="text-decoration:none;color:inherit"><b>${n}</b><span>Meine Wörter</span></a>
+      <a class="stat" href="#/p" style="text-decoration:none;color:inherit"><b>${due}</b><span>Heute üben</span></a>
+    </div>`;
+  if (last) {
+    const b = books.find(x => x.id === last.book);
+    if (b) {
+      const ch = b.chapters[last.ch];
+      html += `<a class="card continue" href="#/r/${b.id}/${last.ch}"><small>Weiterlesen</small><h3>${esc(b.title)}</h3>
+        <p>${esc(ch ? ch.t : '')} · ${b.author}</p></a>`;
+    }
+  }
+  for (const lv of [1, 2, 3]) {
+    html += `<div class="section-title">${LEVELS[lv]}</div><div class="list">`;
+    books.filter(b => b.level === lv).forEach(b => {
+      const i = books.indexOf(b);
+      const done = (progress[b.id]?.done || []).length;
+      const pct = Math.round(100 * done / b.chapters.length);
+      html += `<a class="book" href="#/b/${b.id}"><div class="cover" style="background:${COVER_COLORS[i % COVER_COLORS.length]}">${esc(b.title[0])}</div>
+        <div style="flex:1;min-width:0"><h3>${esc(b.title)}</h3><p>${esc(b.author)} · ${Math.round(b.words / 200)} Min.</p>
+        ${done ? `<div class="bar-mini"><i style="width:${pct}%"></i></div>` : ''}</div></a>`;
+    });
+    html += '</div>';
+  }
+  html += `<div class="foot">Texte: Project Gutenberg (gemeinfrei). Wörterbuch: Ding (TU Chemnitz, GPL) und Wiktionary.<br>
+    Alles bleibt auf diesem Gerät gespeichert.</div></div>`;
+  app.innerHTML = topBar('Lesen', '', `<button class="icon-btn" id="setBtn" aria-label="Einstellungen">${I.aa}</button>`) + html;
+  $('#setBtn').onclick = openPanel;
+  window.scrollTo(0, 0);
+}
+
+// ------------------------------------------------------------ book
+async function showBook(id) {
+  const books = await getBooks();
+  const b = books.find(x => x.id === id);
+  if (!b) return (location.hash = '');
+  const p = progress[id] || {};
+  const done = new Set(p.done || []);
+  let html = `<div class="wrap"><div class="book-head"><h2>${esc(b.title)}</h2><div class="by">${esc(b.author)} · ${LEVELS[b.level]}</div>
+    <p class="about">${esc(b.about)}</p></div>
+    ${p.ch !== undefined ? `<a class="btn wide" style="text-align:center;margin:10px 0 4px" href="#/r/${id}/${p.ch}">Weiterlesen: ${esc(b.chapters[p.ch]?.t || '')}</a>` : ''}
+    <div class="list" style="margin-top:14px">`;
+  b.chapters.forEach((c, n) => {
+    html += `<a class="chapter ${done.has(n) ? 'done' : ''}" href="#/r/${id}/${n}"><span class="no">${n + 1}</span>
+      <span class="t">${esc(c.t)}</span><span class="min">${Math.max(1, Math.round(c.w / 200))} Min.</span>
+      <span class="check">${done.has(n) ? '✓' : ''}</span></a>`;
+  });
+  html += '</div><div class="foot"></div></div>';
+  $('#app').innerHTML = topBar(esc(b.title), '#/') + html;
+  window.scrollTo(0, 0);
+}
+
+// ------------------------------------------------------------ reader
+let cur = null; // {book, n, dict, chapter, paras}
+async function showReader(id, n) {
+  const app = $('#app');
+  app.innerHTML = topBar('…', `#/b/${id}`) + '<div class="loading">Lädt …</div>';
+  let books, dict, ch;
+  try { [books, dict, ch] = await Promise.all([getBooks(), getDict(id), getChapter(id, n)]); }
+  catch { app.querySelector('.loading').textContent = 'Keine Verbindung – dieses Kapitel ist noch nicht offline gespeichert.'; return; }
+  const b = books.find(x => x.id === id);
+  cur = { book: b, n, dict, ch };
+  last = { book: id, ch: n }; store.set('last', last);
+  const p = progress[id] = progress[id] || {};
+  p.ch = n; store.set('progress', progress);
+  markDay();
+
+  const savedLemmas = new Set(Object.keys(words));
+  let html = `<div class="wrap"><article class="reader" id="text"><h2>${esc(ch.t)}</h2>`;
+  ch.p.forEach(([text, flat], pi) => {
+    if (text === '⁂') { html += '<p class="sep">⁂</p>'; return; }
+    let out = '', pos = 0;
+    for (let i = 0; i < flat.length; i += 3) {
+      const s = flat[i], l = flat[i + 1], e = flat[i + 2], d = dict[e];
+      out += esc(text.slice(pos, s));
+      const g = d.c === 'noun' && d.g ? ` g-${d.g}` : '';
+      const saved = savedLemmas.has(keyOf(d)) ? ' saved' : '';
+      out += `<span class="w${g}${saved}" data-e="${e}" data-s="${s}">${esc(text.slice(s, s + l))}</span>`;
+      pos = s + l;
+    }
+    out += esc(text.slice(pos));
+    html += `<p data-p="${pi}"${text.includes('\n') ? ' class="verse"' : ''}>${out}</p>`;
+  });
+  const next = n + 1 < b.chapters.length ? n + 1 : null;
+  html += `</article><div class="chapter-end" id="end"><div class="done-mark">Ende des Kapitels</div><div class="btns">
+    ${next !== null ? `<a class="btn" href="#/r/${id}/${next}">Weiter: ${esc(b.chapters[next].t)}</a>` : `<a class="btn" href="#/b/${id}">Buch beendet 🎉</a>`}
+    </div><div class="btns" style="margin-top:10px" id="endWords"></div></div></div>`;
+  app.innerHTML = topBar(esc(b.title), `#/b/${id}`, `<button class="icon-btn" id="setBtn" aria-label="Einstellungen">${I.aa}</button>`) + html;
+  $('#setBtn').onclick = openPanel;
+  $('#text').addEventListener('click', onWordTap);
+  updateEndWords();
+
+  // back to where you stopped
+  const at = p.pos?.[n];
+  if (at) { const el = document.querySelector(`[data-p="${at}"]`); if (el) el.scrollIntoView(); else window.scrollTo(0, 0); }
+  else window.scrollTo(0, 0);
+  onScroll();
+}
+function keyOf(d) { return d.l + '|' + d.c; }
+function updateEndWords() {
+  const box = $('#endWords'); if (!box || !cur) return;
+  const k = `${cur.book.id}/${cur.n}`;
+  const here = Object.values(words).filter(w => w.ch === k).length;
+  box.innerHTML = here ? `<a class="btn ghost" href="#/p">${here} ${here === 1 ? 'Wort' : 'Wörter'} aus diesem Kapitel üben</a>` : '';
+}
+
+let scrollT;
+window.addEventListener('scroll', onScroll, { passive: true });
+function onScroll() {
+  if (!cur || !location.hash.startsWith('#/r/')) return;
+  const doc = document.documentElement;
+  const pct = Math.min(100, 100 * doc.scrollTop / Math.max(1, doc.scrollHeight - doc.clientHeight));
+  const pl = $('#pline'); if (pl) pl.style.width = pct + '%';
+  clearTimeout(scrollT);
+  scrollT = setTimeout(() => {
+    if (!cur) return;
+    const p = progress[cur.book.id];
+    // the first paragraph still on screen
+    const paras = document.querySelectorAll('#text p[data-p]');
+    let at = 0;
+    for (const el of paras) { if (el.getBoundingClientRect().bottom > 70) { at = +el.dataset.p; break; } }
+    p.pos = p.pos || {}; p.pos[cur.n] = at;
+    const end = $('#end');
+    if (end && end.getBoundingClientRect().top < innerHeight) {
+      p.done = p.done || [];
+      if (!p.done.includes(cur.n)) p.done.push(cur.n);
+    }
+    store.set('progress', progress);
+  }, 300);
+}
+
+// ------------------------------------------------------------ word sheet
+let tapped = null;
+function sentenceAt(text, s) {
+  let a = s, b = s;
+  while (a > 0 && !/[.!?;:]/.test(text[a - 1])) a--;
+  while (b < text.length && !/[.!?;]/.test(text[b])) b++;
+  while (b < text.length && /[.!?»«"“”'’)]/.test(text[b])) b++;
+  return text.slice(a, b).replace(/^[\s»«"„“”']+/, '').trim();
+}
+function onWordTap(ev) {
+  const el = ev.target.closest('.w'); if (!el) return;
+  document.querySelectorAll('.w.on').forEach(x => x.classList.remove('on'));
+  const e = +el.dataset.e, d = cur.dict[e];
+  const para = el.closest('p'), pi = +para.dataset.p, text = cur.ch.p[pi][0];
+  const s = +el.dataset.s;
+  el.classList.add('on');
+  // the other half of a separable verb (fängt … an)
+  if (d.c === 'verb') para.querySelectorAll(`.w[data-e="${e}"]`).forEach(x => { if (Math.abs(+x.dataset.s - s) < 160 && sentenceAt(text, +x.dataset.s) === sentenceAt(text, s)) x.classList.add('on'); });
+  tapped = { d, surface: el.textContent, sentence: sentenceAt(text, s), el };
+  renderSheet();
+  openSheet();
+}
+function wordTitle(d) {
+  if (d.c === 'noun' && d.g) return `<span class="art ${d.g}">${ART[d.g]}</span> ${esc(d.l)}`;
+  return esc(d.l);
+}
+function renderSheet() {
+  const { d, surface, sentence } = tapped;
+  const k = keyOf(d), saved = !!words[k];
+  const formNote = surface.toLowerCase() !== d.l.toLowerCase() && !d.l.includes(',') ? `<div class="s-form">im Text: <i>${esc(surface)}</i></div>` : '';
+  const badges = [];
+  if (CLASS_NAME[d.c]) badges.push(`<span class="badge">${CLASS_NAME[d.c]}</span>`);
+  if (d.c === 'noun' && d.g) badges.push(`<span class="badge ${d.g}">${{ m: 'maskulin', f: 'feminin', n: 'neutral' }[d.g]}</span>`);
+  if (d.p) badges.push(`<span class="badge">Plural: die ${esc(d.p)}</span>`);
+  if (d.v) badges.push(`<span class="badge">${esc(d.v)}</span>`);
+  if (d.x) badges.push(`<span class="badge">${esc(d.x)}</span>`);
+  const trans = d.t ? esc(d.t).split('; ').join('<span style="color:var(--muted)"> · </span>')
+    : `<span class="none">${d.c === 'name' ? 'Ein Name.' : 'Keine Übersetzung gefunden.'}</span>`;
+  $('#sheetBody').innerHTML = `<div class="s-top"><div style="flex:1"><div class="s-word">${wordTitle(d)}</div>${formNote}</div>
+      ${d.c !== 'name' ? `<button class="star ${saved ? 'on' : ''}" id="starBtn" aria-label="Speichern">${saved ? '★' : '☆'}</button>` : ''}</div>
+    <div class="s-badges">${badges.join('')}</div>
+    <div class="s-trans">${trans}</div>
+    <div class="s-actions">
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.deepl.com/translator#de/en/${encodeURIComponent(sentence.replace(/\//g, ' '))}">Satz übersetzen ↗</a>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://dict.leo.org/englisch-deutsch/${encodeURIComponent(d.l.split(',')[0].split(' (')[0])}">Wörterbuch ↗</a>
+    </div>`;
+  const sb = $('#starBtn'); if (sb) sb.onclick = toggleSave;
+}
+function toggleSave() {
+  const { d, sentence, surface } = tapped;
+  const k = keyOf(d);
+  if (words[k]) { delete words[k]; toast('Entfernt'); }
+  else {
+    words[k] = { l: d.l, c: d.c, g: d.g, t: d.t || '', p: d.p, v: d.v, ex: sentence, w: surface,
+      src: `${cur.book.title} · ${cur.ch.t}`, ch: `${cur.book.id}/${cur.n}`, added: Date.now(), box: 0, due: dayNumber() };
+    toast('Gespeichert ★ – kommt beim Üben dran');
+  }
+  store.set('words', words);
+  document.querySelectorAll('#text .w').forEach(el => { const dd = cur.dict[+el.dataset.e]; if (keyOf(dd) === k) el.classList.toggle('saved', !!words[k]); });
+  renderSheet(); updateEndWords();
+}
+function openSheet() { $('#sheet').classList.add('open'); $('#sheetBg').style.display = 'block'; }
+function closeSheet() { $('#sheet').classList.remove('open'); $('#sheetBg').style.display = 'none'; document.querySelectorAll('.w.on').forEach(x => x.classList.remove('on')); }
+$('#sheetBg').addEventListener('click', closeSheet);
+$('#sheetBg').addEventListener('touchmove', closeSheet, { passive: true });
+// swipe the sheet down to close
+(() => { let y0 = null; const s = $('#sheet');
+  s.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
+  s.addEventListener('touchend', e => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 50) closeSheet(); y0 = null; }); })();
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); closePanel(); } });
+
+// ------------------------------------------------------------ settings
+function openPanel(ev) {
+  ev && ev.stopPropagation();
+  const p = $('#panel');
+  const seg = (name, opts) => `<div class="seg">${opts.map(([v, label]) => `<button data-k="${name}" data-v="${v}" class="${String(settings[name]) === String(v) ? 'on' : ''}">${label}</button>`).join('')}</div>`;
+  p.innerHTML = `<div class="row"><span>Schrift</span>${seg('size', [[17, 'A'], [20, 'A'], [23, 'A'], [26, 'A']])}</div>
+    <div class="row"><span>Farben</span>${seg('colors', [[true, 'an'], [false, 'aus']])}</div>
+    <div class="row legend"><span><b class="m">der</b> · <b class="f">die</b> · <b class="n">das</b> – Nomen in der Farbe ihres Artikels</span></div>
+    <div class="row"><span>Hintergrund</span>${seg('theme', [['sepia', 'Papier'], ['white', 'Weiß'], ['dark', 'Nacht']])}</div>`;
+  p.querySelectorAll('.seg button').forEach((b, i) => {
+    if (b.dataset.k === 'size') b.style.fontSize = (12 + 2.5 * [0, 1, 2, 3][[17, 20, 23, 26].indexOf(+b.dataset.v)]) + 'px';
+    b.onclick = () => { let v = b.dataset.v; if (v === 'true' || v === 'false') v = v === 'true'; else if (!isNaN(+v)) v = +v;
+      settings[b.dataset.k] = v; applySettings(); openPanel(); };
+  });
+  p.classList.add('open');
+}
+function closePanel() { $('#panel').classList.remove('open'); }
+document.addEventListener('click', e => { if (!e.target.closest('#panel') && !e.target.closest('#setBtn')) closePanel(); });
+
+// ------------------------------------------------------------ my words
+function showWords() {
+  const list = Object.entries(words).sort((a, b) => b[1].added - a[1].added);
+  let html = `<div class="wrap"><div class="tabs"><a class="btn" href="#/p" style="flex:1;text-align:center">Üben (${Math.min(dueWords().length, DAILY)} heute)</a></div>`;
+  if (!list.length) html += `<div class="empty">Noch keine Wörter gespeichert.<br>Beim Lesen auf ein Wort tippen und ☆ drücken.</div>`;
+  else {
+    html += '<div class="list">';
+    for (const [k, w] of list) {
+      const lvl = Math.min(5, w.box || 0);
+      html += `<div class="word-row"><span class="wl">${w.c === 'noun' && w.g ? `<span class="art ${w.g}">${ART[w.g]}</span> ` : ''}${esc(w.l)}
+        <span class="level">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= lvl ? 'on' : ''}"></i>`).join('')}</span></span>
+        <span class="wt">${esc((w.t || '').split('; ').slice(0, 2).join(', '))}</span><button class="x" data-k="${esc(k)}" aria-label="Löschen">×</button></div>`;
+    }
+    html += '</div>';
+  }
+  html += `<div class="foot">Die Punkte zeigen, wie gut du ein Wort kannst.<br>Pro Tag kommen höchstens ${DAILY} Wörter dran – kein Stress, kein Rückstau.</div></div>`;
+  $('#app').innerHTML = topBar('Meine Wörter', '#/') + html;
+  document.querySelectorAll('.word-row .x').forEach(b => b.onclick = () => {
+    if (confirm('Dieses Wort löschen?')) { delete words[b.dataset.k]; store.set('words', words); showWords(); }
+  });
+  window.scrollTo(0, 0);
+}
+
+// ------------------------------------------------------------ practice
+let session = null;
+function showPractice() {
+  if (!session || session.done) {
+    let q = dueWords().slice(0, DAILY);
+    session = { queue: q.map(w => keyOf(w)), extra: false, total: q.length, right: 0, done: false };
+  }
+  renderPractice();
+}
+function renderPractice(state = 'front', pick = null) {
+  const app = $('#app');
+  const keyNow = session.queue[0];
+  let html = '<div class="wrap practice">';
+  if (!keyNow || !words[keyNow]) {
+    session.queue.shift();
+    if (session.queue.length) return renderPractice();
+    session.done = true;
+    const n = Object.keys(words).length;
+    html += `<div class="p-card"><div class="p-word">${session.total ? 'Fertig! 🎉' : (n ? 'Alles geübt ✓' : 'Noch nichts zu üben')}</div>
+      <p class="p-hint">${session.total ? `${session.right} von ${session.total} gewusst. Bis morgen!` : (n ? 'Heute ist nichts mehr fällig.' : 'Speichere beim Lesen Wörter mit ☆.')}</p>
+      <div class="btns" style="margin-top:18px"><a class="btn" href="#/">Weiterlesen</a>${n ? '<button class="btn ghost" id="moreBtn">Trotzdem üben</button>' : ''}</div></div></div>`;
+    app.innerHTML = topBar('Üben', '#/') + html;
+    const mb = $('#moreBtn'); if (mb) mb.onclick = () => {
+      const all = Object.values(words).sort(() => Math.random() - .5).slice(0, 10);
+      session = { queue: all.map(keyOf), extra: true, total: all.length, right: 0, done: false }; renderPractice();
+    };
+    return;
+  }
+  const w = words[keyNow];
+  const isNoun = w.c === 'noun' && w.g;
+  const ex = w.ex ? esc(w.ex).replace(new RegExp(`(^|[^\\p{L}])(${esc(w.w || w.l).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=[^\\p{L}]|$)`, 'u'), '$1<b>$2</b>') : '';
+  html += `<div class="p-count">${session.total - session.queue.length + 1} / ${session.total}</div><div class="p-card">`;
+  if (state === 'front') {
+    html += `<div class="p-word">${esc(w.l)}</div>`;
+    if (isNoun) html += `<div class="p-hint">der, die oder das?</div><div class="gender-btns">
+        <button class="m" data-g="m">der</button><button class="f" data-g="f">die</button><button class="n" data-g="n">das</button></div>`;
+    if (ex) html += `<div class="p-ex">${ex}</div>`;
+    if (!isNoun) html += `<div style="margin-top:22px"><button class="btn" id="showBtn">Bedeutung zeigen</button></div>`;
+  } else {
+    html += `<div class="p-word">${isNoun ? `<span class="art ${w.g}">${ART[w.g]}</span> ` : ''}${esc(w.l)}</div>`;
+    if (isNoun && pick) html += `<div class="feedback ${pick === w.g ? 'ok' : 'no'}">${pick === w.g ? 'Richtig!' : `Nicht ganz – es heißt ${ART[w.g]} ${esc(w.l)}`}</div>`;
+    if (w.p) html += `<div class="p-hint">Plural: die ${esc(w.p)}</div>`;
+    if (w.v) html += `<div class="p-hint">${esc(w.v)}</div>`;
+    html += `<div class="p-trans">${esc((w.t || '–').split('; ').slice(0, 3).join(' · '))}</div>`;
+    if (ex) html += `<div class="p-ex">${ex}</div><div class="p-src">${esc(w.src || '')}</div>`;
+    html += `<div class="p-answer"><button class="btn ghost" id="againBtn">Nochmal</button><button class="btn" id="knewBtn">Gewusst</button></div>`;
+  }
+  html += '</div></div>';
+  app.innerHTML = topBar('Üben', '#/') + html;
+  app.querySelectorAll('.gender-btns button').forEach(b => b.onclick = () => renderPractice('back', b.dataset.g));
+  const sb = $('#showBtn'); if (sb) sb.onclick = () => renderPractice('back');
+  const again = $('#againBtn'), knew = $('#knewBtn');
+  if (knew) {
+    if (isNoun && pick && pick !== w.g) knew.textContent = 'Wort gewusst';
+    knew.onclick = () => answer(true);
+    again.onclick = () => answer(false);
+  }
+}
+function answer(ok) {
+  const k = session.queue.shift(), w = words[k];
+  markDay();
+  if (!session.extra || ok) {
+    if (ok) { w.box = Math.min((w.box || 0) + 1, INTERVALS.length - 1); session.right++; }
+    else { w.box = 0; session.queue.push(k); session.total++; }
+    w.due = dayNumber() + INTERVALS[w.box];
+    store.set('words', words);
+  } else if (!ok) { session.queue.push(k); session.total++; }
+  renderPractice();
+}
+
+// ------------------------------------------------------------ start
+applySettings();
+route();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

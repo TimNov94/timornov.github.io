@@ -1,0 +1,1394 @@
+[
+ {
+  "id": "grimm",
+  "title": "Grimms Märchen",
+  "author": "Brüder Grimm",
+  "level": 1,
+  "about": "Die bekanntesten Märchen: Rotkäppchen, Hänsel und Gretel, Aschenputtel …",
+  "chapters": [
+   {
+    "t": "Marienkind",
+    "w": 1767
+   },
+   {
+    "t": "Die Wichtelmänner",
+    "w": 1065
+   },
+   {
+    "t": "Der treue Johannes",
+    "w": 2822
+   },
+   {
+    "t": "Die drei Männlein im Walde",
+    "w": 1870
+   },
+   {
+    "t": "Der Froschkönig oder der eiserne Heinrich",
+    "w": 1284
+   },
+   {
+    "t": "Der Wolf und die sieben jungen Geißlein",
+    "w": 1001
+   },
+   {
+    "t": "Die Scholle",
+    "w": 217
+   },
+   {
+    "t": "Die Bremer Stadtmusikanten",
+    "w": 1191
+   },
+   {
+    "t": "Das tapfere Schneiderlein",
+    "w": 2997
+   },
+   {
+    "t": "Daumesdick",
+    "w": 2090
+   },
+   {
+    "t": "Daumerlings Wanderschaft",
+    "w": 1473
+   },
+   {
+    "t": "Märchen von einem, der auszog das Fürchten zu lernen",
+    "w": 3433
+   },
+   {
+    "t": "Rapunzel",
+    "w": 1337
+   },
+   {
+    "t": "Tischchen deck dich, Goldesel und Knüppel aus dem Sack",
+    "w": 3498
+   },
+   {
+    "t": "Der Bärenhäuter",
+    "w": 1839
+   },
+   {
+    "t": "Brüderchen und Schwesterchen",
+    "w": 2253
+   },
+   {
+    "t": "Aschenputtel",
+    "w": 2418
+   },
+   {
+    "t": "Hänsel und Gretel",
+    "w": 2674
+   },
+   {
+    "t": "Dornröschen",
+    "w": 1217
+   },
+   {
+    "t": "Die Hochzeit der Frau Füchsin",
+    "w": 726
+   },
+   {
+    "t": "Der Zaunkönig und der Bär",
+    "w": 851
+   },
+   {
+    "t": "Sneewittchen",
+    "w": 2842
+   },
+   {
+    "t": "Die Geschenke des kleinen Volkes",
+    "w": 843
+   },
+   {
+    "t": "Die drei Feldscherer",
+    "w": 935
+   },
+   {
+    "t": "Der Fuchs und das Pferd",
+    "w": 457
+   },
+   {
+    "t": "Die Lebenszeit",
+    "w": 543
+   },
+   {
+    "t": "Der Gevatter Tod",
+    "w": 1117
+   },
+   {
+    "t": "Bruder Lustig",
+    "w": 3863
+   },
+   {
+    "t": "Frau Holle",
+    "w": 1082
+   },
+   {
+    "t": "König Drosselbart",
+    "w": 1530
+   },
+   {
+    "t": "Sechse kommen durch die ganze Welt",
+    "w": 1891
+   },
+   {
+    "t": "Der Teufel mit den drei goldenen Haaren",
+    "w": 2417
+   },
+   {
+    "t": "Jorinde und Joringel",
+    "w": 855
+   },
+   {
+    "t": "Die Rübe",
+    "w": 997
+   },
+   {
+    "t": "Die Brautschau",
+    "w": 145
+   },
+   {
+    "t": "Der Grabhügel",
+    "w": 1334
+   },
+   {
+    "t": "Der Schneider im Himmel",
+    "w": 3361
+   },
+   {
+    "t": "Der Hund und der Sperling",
+    "w": 2759
+   },
+   {
+    "t": "Rumpelstilzchen",
+    "w": 1011
+   },
+   {
+    "t": "Schneeweißchen und Rosenrot",
+    "w": 2261
+   },
+   {
+    "t": "Hans im Glück",
+    "w": 1893
+   },
+   {
+    "t": "Das Wasser des Lebens",
+    "w": 2091
+   },
+   {
+    "t": "Der Sperling und seine vier Kinder",
+    "w": 831
+   },
+   {
+    "t": "Die drei Handwerksburschen",
+    "w": 1046
+   },
+   {
+    "t": "Vom Tode des Hühnchens",
+    "w": 589
+   },
+   {
+    "t": "Die faule Spinnerin",
+    "w": 675
+   },
+   {
+    "t": "Die Drei Brüder",
+    "w": 610
+   },
+   {
+    "t": "Die sieben Schwaben",
+    "w": 943
+   },
+   {
+    "t": "Der Fuchs und die Frau Gevatterin",
+    "w": 339
+   },
+   {
+    "t": "Der Stiefel von Büffelleder",
+    "w": 1321
+   },
+   {
+    "t": "Der Wolf und der Fuchs",
+    "w": 668
+   },
+   {
+    "t": "Das alte Mütterchen",
+    "w": 311
+   },
+   {
+    "t": "Des Herrn und des Teufels Getier",
+    "w": 315
+   }
+  ],
+  "words": 79898
+ },
+ {
+  "id": "bechstein",
+  "title": "Bechsteins Märchenbuch",
+  "author": "Ludwig Bechstein",
+  "level": 1,
+  "about": "Lustige und spannende Volksmärchen, kurz und einfach erzählt.",
+  "chapters": [
+   {
+    "t": "Vom tapfern Schneiderlein",
+    "w": 2417
+   },
+   {
+    "t": "Das Märchen von den sieben Schwaben (1/2)",
+    "w": 2646
+   },
+   {
+    "t": "Das Märchen von den sieben Schwaben (2/2)",
+    "w": 2232
+   },
+   {
+    "t": "Vom Schwaben, der das Leberlein gefressen",
+    "w": 1121
+   },
+   {
+    "t": "Die Probestücke des Meisterdiebes",
+    "w": 2865
+   },
+   {
+    "t": "Die verzauberte Prinzessin",
+    "w": 3272
+   },
+   {
+    "t": "Der Schmied von Jüterbogk",
+    "w": 953
+   },
+   {
+    "t": "Vom Zornbraten",
+    "w": 3159
+   },
+   {
+    "t": "Hänsel und Gretel",
+    "w": 2020
+   },
+   {
+    "t": "Das Rotkäppchen",
+    "w": 1402
+   },
+   {
+    "t": "Das Rebhuhn",
+    "w": 622
+   },
+   {
+    "t": "Die Goldmaria und die Pechmaria",
+    "w": 1018
+   },
+   {
+    "t": "Hirsedieb",
+    "w": 1085
+   },
+   {
+    "t": "Der goldne Rehbock",
+    "w": 1101
+   },
+   {
+    "t": "Das Nußzweiglein",
+    "w": 1295
+   },
+   {
+    "t": "Der alte Zauberer und seine Kinder",
+    "w": 887
+   },
+   {
+    "t": "Gevatter Tod",
+    "w": 1366
+   },
+   {
+    "t": "Der Mann ohne Herz",
+    "w": 2147
+   },
+   {
+    "t": "Star und Badewännlein",
+    "w": 946
+   },
+   {
+    "t": "Die beiden kugelrunden Müller",
+    "w": 1025
+   },
+   {
+    "t": "Der Richter und der Teufel",
+    "w": 1082
+   },
+   {
+    "t": "Hans im Glücke",
+    "w": 1354
+   },
+   {
+    "t": "Die drei Federn",
+    "w": 723
+   },
+   {
+    "t": "Die sieben Raben",
+    "w": 1405
+   },
+   {
+    "t": "Das Tränenkrüglein",
+    "w": 298
+   },
+   {
+    "t": "Die schöne junge Braut",
+    "w": 630
+   },
+   {
+    "t": "Die Kornähren",
+    "w": 360
+   },
+   {
+    "t": "Vom Hühnchen und Hähnchen",
+    "w": 552
+   },
+   {
+    "t": "Die drei Hochzeitsgäste",
+    "w": 508
+   },
+   {
+    "t": "Der Hase und der Fuchs",
+    "w": 388
+   },
+   {
+    "t": "Gott Überall",
+    "w": 733
+   },
+   {
+    "t": "Der beherzte Flötenspieler",
+    "w": 1080
+   },
+   {
+    "t": "Der Hasenhüter",
+    "w": 1260
+   },
+   {
+    "t": "Das Märchen vom Mann im Monde",
+    "w": 200
+   },
+   {
+    "t": "Der König im Bade",
+    "w": 1589
+   },
+   {
+    "t": "Der kleine Däumling",
+    "w": 1684
+   },
+   {
+    "t": "Der Zauberwettkampf",
+    "w": 1392
+   },
+   {
+    "t": "Mann und Frau im Essigkrug",
+    "w": 1361
+   },
+   {
+    "t": "Das Kätzchen und die Stricknadeln",
+    "w": 306
+   },
+   {
+    "t": "Der Wettlauf zwischen dem Hasen und dem Igel",
+    "w": 1208
+   },
+   {
+    "t": "Oda und die Schlange",
+    "w": 483
+   },
+   {
+    "t": "Die drei Gaben",
+    "w": 611
+   },
+   {
+    "t": "Tischlein deck dich, Esel streck dich, Knüppel aus dem Sack",
+    "w": 1900
+   },
+   {
+    "t": "Die drei Musikanten",
+    "w": 2285
+   },
+   {
+    "t": "Der Müller und die Nixe",
+    "w": 1476
+   },
+   {
+    "t": "Goldener",
+    "w": 1284
+   },
+   {
+    "t": "Siebenschön",
+    "w": 1251
+   },
+   {
+    "t": "Des Königs Münster",
+    "w": 438
+   },
+   {
+    "t": "Des kleinen Hirten Glückstraum",
+    "w": 1975
+   },
+   {
+    "t": "Des Hundes Not",
+    "w": 1060
+   },
+   {
+    "t": "Das Märchen vom Schlaraffenland",
+    "w": 1118
+   },
+   {
+    "t": "Die Hexe und die Königskinder",
+    "w": 1518
+   },
+   {
+    "t": "Der Mönch und das Vögelein",
+    "w": 532
+   },
+   {
+    "t": "Die sieben Geißlein",
+    "w": 601
+   },
+   {
+    "t": "Schneeweißchen",
+    "w": 2782
+   },
+   {
+    "t": "Das Dornröschen",
+    "w": 1093
+   },
+   {
+    "t": "Die sieben Schwanen",
+    "w": 1978
+   },
+   {
+    "t": "Die drei Hunde",
+    "w": 1440
+   },
+   {
+    "t": "Schwan, kleb an!",
+    "w": 1285
+   },
+   {
+    "t": "Das Mäuslein Sambar, oder die treue Freundschaft der Tiere",
+    "w": 1203
+   },
+   {
+    "t": "Der Mann und die Schlange",
+    "w": 686
+   },
+   {
+    "t": "Der Hahn und der Fuchs",
+    "w": 815
+   },
+   {
+    "t": "Die Lebensgeschichte der Maus Sambar",
+    "w": 2769
+   },
+   {
+    "t": "Zitterinchen",
+    "w": 1058
+   },
+   {
+    "t": "Aschenbrödel",
+    "w": 919
+   },
+   {
+    "t": "Die Knaben mit den goldnen Sternlein",
+    "w": 1183
+   },
+   {
+    "t": "Der Wacholderbaum",
+    "w": 2957
+   },
+   {
+    "t": "Der weiße Wolf",
+    "w": 1294
+   },
+   {
+    "t": "Bruder Sparer und Bruder Vertuer",
+    "w": 395
+   },
+   {
+    "t": "Rupert, der Bärenhäuter",
+    "w": 2276
+   },
+   {
+    "t": "Das Märchen vom Ritter Blaubart",
+    "w": 929
+   },
+   {
+    "t": "Goldhähnchen",
+    "w": 1514
+   },
+   {
+    "t": "Die drei dummen Teufel",
+    "w": 1979
+   },
+   {
+    "t": "Die dankbaren Tiere",
+    "w": 783
+   },
+   {
+    "t": "Die vier klugen Gesellen",
+    "w": 2080
+   },
+   {
+    "t": "Vogel Holgott und Vogel Mosam",
+    "w": 507
+   },
+   {
+    "t": "Von zwei Affen",
+    "w": 952
+   },
+   {
+    "t": "Von dem Wolf und den Maushunden",
+    "w": 1030
+   },
+   {
+    "t": "Die Katze und die Maus",
+    "w": 665
+   },
+   {
+    "t": "Das Gruseln",
+    "w": 3543
+   }
+  ],
+  "words": 106339
+ },
+ {
+  "id": "andersen",
+  "title": "Andersens Märchen",
+  "author": "Hans Christian Andersen",
+  "level": 1,
+  "about": "Das hässliche Entlein, Der Schneemann, Das Feuerzeug und mehr.",
+  "chapters": [
+   {
+    "t": "Däumelieschen",
+    "w": 3562
+   },
+   {
+    "t": "Die Störche",
+    "w": 1307
+   },
+   {
+    "t": "Der fliegende Koffer",
+    "w": 1823
+   },
+   {
+    "t": "Der Schneemann",
+    "w": 1593
+   },
+   {
+    "t": "Es ist ein Unterschied",
+    "w": 1079
+   },
+   {
+    "t": "Das Feuerzeug",
+    "w": 2290
+   },
+   {
+    "t": "Das häßliche Entlein",
+    "w": 3149
+   },
+   {
+    "t": "Die Stopfnadel",
+    "w": 1046
+   },
+   {
+    "t": "Tölpelhans",
+    "w": 1146
+   },
+   {
+    "t": "Fünf in einer Schote",
+    "w": 1026
+   },
+   {
+    "t": "Das Märchen vom Sandmann",
+    "w": 3122
+   },
+   {
+    "t": "Die Theekanne",
+    "w": 474
+   },
+   {
+    "t": "Die Blumen der kleinen Ida",
+    "w": 2374
+   },
+   {
+    "t": "Das kleine Mädchen mit den Schwefelhölzern",
+    "w": 866
+   },
+   {
+    "t": "Die wilden Schwäne (1/2)",
+    "w": 2457
+   },
+   {
+    "t": "Die wilden Schwäne (2/2)",
+    "w": 2306
+   },
+   {
+    "t": "Die glückliche Familie",
+    "w": 873
+   },
+   {
+    "t": "Der Engel",
+    "w": 814
+   },
+   {
+    "t": "Der standhafte Zinnsoldat",
+    "w": 1479
+   },
+   {
+    "t": "Des Kaisers Nachtigall",
+    "w": 2812
+   },
+   {
+    "t": "Die Schneekönigin (1/3)",
+    "w": 3059
+   },
+   {
+    "t": "Die Schneekönigin (2/3)",
+    "w": 3045
+   },
+   {
+    "t": "Die Schneekönigin (3/3)",
+    "w": 2914
+   },
+   {
+    "t": "Fliedermütterchen",
+    "w": 2631
+   },
+   {
+    "t": "Der Tannenbaum",
+    "w": 2719
+   },
+   {
+    "t": "Das alte Haus",
+    "w": 2178
+   },
+   {
+    "t": "Der Buchweizen",
+    "w": 550
+   },
+   {
+    "t": "Die roten Schuhe",
+    "w": 3146
+   }
+  ],
+  "words": 55840
+ },
+ {
+  "id": "heidi1",
+  "title": "Heidi (Teil 1)",
+  "author": "Johanna Spyri",
+  "level": 1,
+  "about": "Heidi zieht zum Großvater auf die Alm – und muss dann nach Frankfurt.",
+  "chapters": [
+   {
+    "t": "Zum Alm-Öhi hinauf",
+    "w": 4293
+   },
+   {
+    "t": "Beim Großvater",
+    "w": 2470
+   },
+   {
+    "t": "Auf der Weide",
+    "w": 4265
+   },
+   {
+    "t": "Bei der Großmutter (1/2)",
+    "w": 2359
+   },
+   {
+    "t": "Bei der Großmutter (2/2)",
+    "w": 2311
+   },
+   {
+    "t": "Es kommt ein Besuch und dann noch einer, der mehr Folgen hat",
+    "w": 3669
+   },
+   {
+    "t": "Ein neues Kapitel und lauter neue Dinge",
+    "w": 2622
+   },
+   {
+    "t": "Fräulein Rottenmeier hat einen unruhigen Tag (1/2)",
+    "w": 2281
+   },
+   {
+    "t": "Fräulein Rottenmeier hat einen unruhigen Tag (2/2)",
+    "w": 2263
+   },
+   {
+    "t": "Im Hause Sesemann geht's unruhig zu (1/2)",
+    "w": 2707
+   },
+   {
+    "t": "Im Hause Sesemann geht's unruhig zu (2/2)",
+    "w": 2614
+   },
+   {
+    "t": "Eine Großmama",
+    "w": 3229
+   },
+   {
+    "t": "Heidi nimmt auf einer Seite zu und auf der anderen ab",
+    "w": 1836
+   },
+   {
+    "t": "Im Hause Sesemann spukt's",
+    "w": 3689
+   },
+   {
+    "t": "Am Sommerabend die Alm hinan (1/2)",
+    "w": 2919
+   },
+   {
+    "t": "Am Sommerabend die Alm hinan (2/2)",
+    "w": 2793
+   },
+   {
+    "t": "Am Sonntag, wenn's läutet (1/2)",
+    "w": 2413
+   },
+   {
+    "t": "Am Sonntag, wenn's läutet (2/2)",
+    "w": 2323
+   }
+  ],
+  "words": 51056
+ },
+ {
+  "id": "heidi2",
+  "title": "Heidi (Teil 2)",
+  "author": "Johanna Spyri",
+  "level": 1,
+  "about": "Heidi ist wieder auf der Alm, und Klara kommt zu Besuch.",
+  "chapters": [
+   {
+    "t": "Reisezurüstungen",
+    "w": 2521
+   },
+   {
+    "t": "Ein Gast auf der Alm",
+    "w": 3179
+   },
+   {
+    "t": "Eine Vergeltung",
+    "w": 3353
+   },
+   {
+    "t": "Der Winter im Dörfli",
+    "w": 4226
+   },
+   {
+    "t": "Der Winter dauert fort",
+    "w": 2484
+   },
+   {
+    "t": "Die fernen Freunde regen sich (1/2)",
+    "w": 2860
+   },
+   {
+    "t": "Die fernen Freunde regen sich (2/2)",
+    "w": 2834
+   },
+   {
+    "t": "Wie es auf der Alp weitergeht",
+    "w": 3138
+   },
+   {
+    "t": "Es geschieht, was keiner erwartet hat (1/2)",
+    "w": 2547
+   },
+   {
+    "t": "Es geschieht, was keiner erwartet hat (2/2)",
+    "w": 2533
+   },
+   {
+    "t": "Es wird Abschied genommen, aber auf Wiedersehen (1/3)",
+    "w": 2528
+   },
+   {
+    "t": "Es wird Abschied genommen, aber auf Wiedersehen (2/3)",
+    "w": 2559
+   },
+   {
+    "t": "Es wird Abschied genommen, aber auf Wiedersehen (3/3)",
+    "w": 2474
+   }
+  ],
+  "words": 37236
+ },
+ {
+  "id": "hauff1",
+  "title": "Kalif Storch und Der kleine Muck",
+  "author": "Wilhelm Hauff",
+  "level": 2,
+  "about": "Orientalische Märchen einer Karawane in der Wüste.",
+  "chapters": [
+   {
+    "t": "Die Karawane (1/2)",
+    "w": 2614
+   },
+   {
+    "t": "Die Karawane (2/2)",
+    "w": 2519
+   },
+   {
+    "t": "Kalif Storch",
+    "w": 3837
+   },
+   {
+    "t": "Die Geschichte von dem Gespensterschiff",
+    "w": 3964
+   },
+   {
+    "t": "Die Geschichte von der abgehauenen Hand (1/2)",
+    "w": 3212
+   },
+   {
+    "t": "Die Geschichte von der abgehauenen Hand (2/2)",
+    "w": 2737
+   },
+   {
+    "t": "Die Errettung Fatmes (1/2)",
+    "w": 3264
+   },
+   {
+    "t": "Die Errettung Fatmes (2/2)",
+    "w": 3124
+   },
+   {
+    "t": "Die Geschichte von dem kleinen Muck (1/2)",
+    "w": 3309
+   },
+   {
+    "t": "Die Geschichte von dem kleinen Muck (2/2)",
+    "w": 3207
+   },
+   {
+    "t": "Das Märchen vom falschen Prinzen (1/3)",
+    "w": 2704
+   },
+   {
+    "t": "Das Märchen vom falschen Prinzen (2/3)",
+    "w": 2707
+   },
+   {
+    "t": "Das Märchen vom falschen Prinzen (3/3)",
+    "w": 2577
+   }
+  ],
+  "words": 39775
+ },
+ {
+  "id": "hauff2",
+  "title": "Zwerg Nase",
+  "author": "Wilhelm Hauff",
+  "level": 2,
+  "about": "Märchen-Almanach 1827: Zwerg Nase, Der Affe als Mensch und mehr.",
+  "chapters": [
+   {
+    "t": "Der Scheik von Alessandria und seine Sklaven",
+    "w": 3053
+   },
+   {
+    "t": "Der Zwerg Nase (1/4)",
+    "w": 2846
+   },
+   {
+    "t": "Der Zwerg Nase (2/4)",
+    "w": 2767
+   },
+   {
+    "t": "Der Zwerg Nase (3/4)",
+    "w": 2691
+   },
+   {
+    "t": "Der Zwerg Nase (4/4)",
+    "w": 2766
+   },
+   {
+    "t": "Abner, der Jude, der nichts gesehen hat (1/2)",
+    "w": 2719
+   },
+   {
+    "t": "Abner, der Jude, der nichts gesehen hat (2/2)",
+    "w": 2308
+   },
+   {
+    "t": "Der Affe als Mensch (1/3)",
+    "w": 3003
+   },
+   {
+    "t": "Der Affe als Mensch (2/3)",
+    "w": 2991
+   },
+   {
+    "t": "Der Affe als Mensch (3/3)",
+    "w": 2963
+   },
+   {
+    "t": "Die Geschichte Almansors (1/2)",
+    "w": 2471
+   },
+   {
+    "t": "Die Geschichte Almansors (2/2)",
+    "w": 2437
+   }
+  ],
+  "words": 33015
+ },
+ {
+  "id": "regentrude",
+  "title": "Die Regentrude",
+  "author": "Theodor Storm",
+  "level": 2,
+  "about": "Ein Kunstmärchen: Ein heißer Sommer, und nur die Regentrude kann helfen.",
+  "chapters": [
+   {
+    "t": "Die Regentrude (1/3)",
+    "w": 3003
+   },
+   {
+    "t": "Die Regentrude (2/3)",
+    "w": 2964
+   },
+   {
+    "t": "Die Regentrude (3/3)",
+    "w": 2907
+   }
+  ],
+  "words": 8874
+ },
+ {
+  "id": "immensee",
+  "title": "Immensee",
+  "author": "Theodor Storm",
+  "level": 2,
+  "about": "Eine kurze, stille Liebesgeschichte – ein Klassiker für Deutschlernende.",
+  "chapters": [
+   {
+    "t": "Der Alte",
+    "w": 376
+   },
+   {
+    "t": "Die Kinder",
+    "w": 690
+   },
+   {
+    "t": "Im Walde",
+    "w": 1678
+   },
+   {
+    "t": "Da stand das Kind am Wege",
+    "w": 1394
+   },
+   {
+    "t": "Daheim",
+    "w": 1153
+   },
+   {
+    "t": "Ein Brief",
+    "w": 181
+   },
+   {
+    "t": "Immensee",
+    "w": 1582
+   },
+   {
+    "t": "Meine Mutter hat’s gewollt",
+    "w": 1089
+   },
+   {
+    "t": "Elisabeth",
+    "w": 1235
+   },
+   {
+    "t": "Der Alte",
+    "w": 141
+   }
+  ],
+  "words": 9519
+ },
+ {
+  "id": "arrabbiata",
+  "title": "L’Arrabbiata",
+  "author": "Paul Heyse",
+  "level": 2,
+  "about": "Eine Novelle aus Italien: Ein junger Fährmann und ein stolzes Mädchen.",
+  "chapters": [
+   {
+    "t": "L’Arrabbiata (1/2)",
+    "w": 3564
+   },
+   {
+    "t": "L’Arrabbiata (2/2)",
+    "w": 3362
+   }
+  ],
+  "words": 6926
+ },
+ {
+  "id": "verwandlung",
+  "title": "Die Verwandlung",
+  "author": "Franz Kafka",
+  "level": 2,
+  "about": "Gregor Samsa wacht eines Morgens als Käfer auf.",
+  "chapters": [
+   {
+    "t": "I (1/2)",
+    "w": 3179
+   },
+   {
+    "t": "I (2/2)",
+    "w": 2964
+   },
+   {
+    "t": "II (1/2)",
+    "w": 3571
+   },
+   {
+    "t": "II (2/2)",
+    "w": 3119
+   },
+   {
+    "t": "III (1/2)",
+    "w": 3269
+   },
+   {
+    "t": "III (2/2)",
+    "w": 3138
+   }
+  ],
+  "words": 19240
+ },
+ {
+  "id": "landarzt",
+  "title": "Ein Landarzt",
+  "author": "Franz Kafka",
+  "level": 3,
+  "about": "Kleine Erzählungen, darunter »Vor dem Gesetz« und »Ein Bericht für eine Akademie«.",
+  "chapters": [
+   {
+    "t": "Der neue Advokat",
+    "w": 260
+   },
+   {
+    "t": "Ein Landarzt",
+    "w": 2134
+   },
+   {
+    "t": "Auf der Galerie",
+    "w": 289
+   },
+   {
+    "t": "Ein altes Blatt",
+    "w": 688
+   },
+   {
+    "t": "Vor dem Gesetz",
+    "w": 585
+   },
+   {
+    "t": "Schakale und Araber",
+    "w": 1300
+   },
+   {
+    "t": "Ein Besuch im Bergwerk",
+    "w": 875
+   },
+   {
+    "t": "Das nächste Dorf",
+    "w": 65
+   },
+   {
+    "t": "Eine kaiserliche Botschaft",
+    "w": 327
+   },
+   {
+    "t": "Die Sorge des Hausvaters",
+    "w": 474
+   },
+   {
+    "t": "Elf Söhne",
+    "w": 1613
+   },
+   {
+    "t": "Ein Brudermord",
+    "w": 613
+   },
+   {
+    "t": "Ein Traum",
+    "w": 719
+   },
+   {
+    "t": "Ein Bericht für eine Akademie",
+    "w": 3203
+   }
+  ],
+  "words": 13145
+ },
+ {
+  "id": "schlemihl",
+  "title": "Peter Schlemihl",
+  "author": "Adelbert von Chamisso",
+  "level": 3,
+  "about": "Ein Mann verkauft seinen Schatten – und bekommt dafür unendlich viel Gold.",
+  "chapters": [
+   {
+    "t": "Kapitel 1",
+    "w": 2229
+   },
+   {
+    "t": "Kapitel 2",
+    "w": 1851
+   },
+   {
+    "t": "Kapitel 3",
+    "w": 1442
+   },
+   {
+    "t": "Kapitel 4",
+    "w": 3243
+   },
+   {
+    "t": "Kapitel 5",
+    "w": 2149
+   },
+   {
+    "t": "Kapitel 6",
+    "w": 1978
+   },
+   {
+    "t": "Kapitel 7",
+    "w": 1367
+   },
+   {
+    "t": "Kapitel 8",
+    "w": 1881
+   },
+   {
+    "t": "Kapitel 9",
+    "w": 1332
+   },
+   {
+    "t": "Kapitel 10",
+    "w": 1011
+   },
+   {
+    "t": "Kapitel 11",
+    "w": 1385
+   }
+  ],
+  "words": 19868
+ },
+ {
+  "id": "taugenichts",
+  "title": "Aus dem Leben eines Taugenichts",
+  "author": "Joseph von Eichendorff",
+  "level": 3,
+  "about": "Ein fröhlicher junger Mann zieht mit seiner Geige in die Welt – bis nach Italien.",
+  "chapters": [
+   {
+    "t": "Erstes Kapitel",
+    "w": 3105
+   },
+   {
+    "t": "Zweites Kapitel",
+    "w": 4140
+   },
+   {
+    "t": "Drittes Kapitel",
+    "w": 4388
+   },
+   {
+    "t": "Viertes Kapitel",
+    "w": 1787
+   },
+   {
+    "t": "Fünftes Kapitel",
+    "w": 1686
+   },
+   {
+    "t": "Sechstes Kapitel",
+    "w": 3230
+   },
+   {
+    "t": "Siebentes Kapitel",
+    "w": 2619
+   },
+   {
+    "t": "Achtes Kapitel",
+    "w": 4022
+   },
+   {
+    "t": "Neuntes Kapitel",
+    "w": 3320
+   },
+   {
+    "t": "Zehntes Kapitel",
+    "w": 3265
+   }
+  ],
+  "words": 31562
+ },
+ {
+  "id": "birnbaum",
+  "title": "Unterm Birnbaum",
+  "author": "Theodor Fontane",
+  "level": 3,
+  "about": "Ein Kriminalroman aus einem Dorf an der Oder.",
+  "chapters": [
+   {
+    "t": "I",
+    "w": 1764
+   },
+   {
+    "t": "II",
+    "w": 1495
+   },
+   {
+    "t": "III",
+    "w": 1878
+   },
+   {
+    "t": "IV",
+    "w": 2067
+   },
+   {
+    "t": "V",
+    "w": 2210
+   },
+   {
+    "t": "VI",
+    "w": 976
+   },
+   {
+    "t": "VII",
+    "w": 660
+   },
+   {
+    "t": "VIII",
+    "w": 1366
+   },
+   {
+    "t": "IX",
+    "w": 2170
+   },
+   {
+    "t": "X",
+    "w": 2194
+   },
+   {
+    "t": "XI",
+    "w": 1412
+   },
+   {
+    "t": "XII",
+    "w": 1043
+   },
+   {
+    "t": "XIII",
+    "w": 2849
+   },
+   {
+    "t": "XIV",
+    "w": 2062
+   },
+   {
+    "t": "XV",
+    "w": 1255
+   },
+   {
+    "t": "XVI",
+    "w": 1006
+   },
+   {
+    "t": "XVII",
+    "w": 2434
+   },
+   {
+    "t": "XVIII",
+    "w": 881
+   },
+   {
+    "t": "XIX",
+    "w": 1706
+   },
+   {
+    "t": "XX",
+    "w": 1647
+   }
+  ],
+  "words": 33075
+ },
+ {
+  "id": "geheimnis",
+  "title": "Brennendes Geheimnis",
+  "author": "Stefan Zweig",
+  "level": 3,
+  "about": "Ein Junge in einem Hotel in den Bergen merkt, dass die Erwachsenen ein Geheimnis haben.",
+  "chapters": [
+   {
+    "t": "Der Partner",
+    "w": 1621
+   },
+   {
+    "t": "Rasche Freundschaft",
+    "w": 1772
+   },
+   {
+    "t": "Terzett",
+    "w": 1282
+   },
+   {
+    "t": "Angriff",
+    "w": 1326
+   },
+   {
+    "t": "Die Elefanten",
+    "w": 1102
+   },
+   {
+    "t": "Geplänkel",
+    "w": 1463
+   },
+   {
+    "t": "Brennendes Geheimnis",
+    "w": 1488
+   },
+   {
+    "t": "Schweigen",
+    "w": 1647
+   },
+   {
+    "t": "Die Lügner",
+    "w": 2024
+   },
+   {
+    "t": "Spuren im Mondlicht",
+    "w": 1879
+   },
+   {
+    "t": "Der Überfall",
+    "w": 930
+   },
+   {
+    "t": "Gewitter",
+    "w": 1807
+   },
+   {
+    "t": "Erste Einsicht",
+    "w": 1326
+   },
+   {
+    "t": "Verwirrende Finsternis",
+    "w": 1166
+   },
+   {
+    "t": "Der letzte Traum",
+    "w": 1602
+   }
+  ],
+  "words": 22435
+ }
+]

@@ -1,0 +1,868 @@
+{
+ "_help": "Hand-written meanings for frequent little words, used instead of the big dictionary. Key: base form, or 'base form|class' (class: verb, adj, adv, pron, prep, conj, part, art) when the word has more than one role.",
+ "der|art": {
+  "l": "der, die, das",
+  "t": "the (definite article)"
+ },
+ "der|pron": {
+  "l": "der, die, das",
+  "t": "who, which, that (relative); this one, he/she/it"
+ },
+ "ein|art": {
+  "l": "ein, eine",
+  "t": "a, an"
+ },
+ "ein|pron": {
+  "l": "einer, eine, eines",
+  "t": "one, someone"
+ },
+ "ein|num": {
+  "l": "eins",
+  "t": "one"
+ },
+ "kein": {
+  "t": "no, not a, not any"
+ },
+ "ich": {
+  "t": "I"
+ },
+ "du": {
+  "t": "you (informal, one person)"
+ },
+ "er": {
+  "t": "he; it (for der-words)"
+ },
+ "sie": {
+  "t": "she; they; it (for die-words)"
+ },
+ "Sie": {
+  "t": "you (formal)"
+ },
+ "es": {
+  "t": "it"
+ },
+ "wir": {
+  "t": "we"
+ },
+ "ihr|pron": {
+  "t": "you (plural); her; their"
+ },
+ "mein": {
+  "t": "my"
+ },
+ "dein": {
+  "t": "your (informal)"
+ },
+ "sein|pron": {
+  "t": "his; its"
+ },
+ "unser": {
+  "t": "our"
+ },
+ "euer": {
+  "t": "your (plural)"
+ },
+ "sich": {
+  "t": "himself, herself, itself, themselves (reflexive)"
+ },
+ "man": {
+  "t": "one, you, people (in general)"
+ },
+ "dieser": {
+  "l": "dieser, diese, dieses",
+  "t": "this, these"
+ },
+ "jener": {
+  "l": "jener, jene, jenes",
+  "t": "that, those"
+ },
+ "welcher": {
+  "l": "welcher, welche, welches",
+  "t": "which; who, that"
+ },
+ "jeder": {
+  "l": "jeder, jede, jedes",
+  "t": "every, each"
+ },
+ "alle": {
+  "t": "all, everyone"
+ },
+ "all": {
+  "l": "alle",
+  "t": "all, everyone"
+ },
+ "selbst": {
+  "t": "-self (myself, himself …); even"
+ },
+ "selber": {
+  "t": "-self (myself, himself …)"
+ },
+ "nichts": {
+  "t": "nothing"
+ },
+ "etwas": {
+  "t": "something; somewhat, a little"
+ },
+ "jemand": {
+  "t": "somebody"
+ },
+ "niemand": {
+  "t": "nobody"
+ },
+ "wer": {
+  "t": "who"
+ },
+ "was": {
+  "t": "what; that, which"
+ },
+ "wo": {
+  "t": "where"
+ },
+ "wie": {
+  "t": "how; like, as"
+ },
+ "warum": {
+  "t": "why"
+ },
+ "wann": {
+  "t": "when (question)"
+ },
+ "und": {
+  "t": "and"
+ },
+ "oder": {
+  "t": "or"
+ },
+ "aber": {
+  "t": "but; (particle) really, indeed"
+ },
+ "sondern": {
+  "t": "but (rather) – after a negative"
+ },
+ "denn|conj": {
+  "t": "because, for"
+ },
+ "denn": {
+  "t": "then; (in questions) just, actually – softens or adds surprise"
+ },
+ "dass": {
+  "t": "that (conjunction)"
+ },
+ "daß": {
+  "l": "dass",
+  "t": "that (conjunction) – old spelling of »dass«"
+ },
+ "ob": {
+  "t": "whether, if"
+ },
+ "weil": {
+  "t": "because (verb goes to the end)"
+ },
+ "wenn": {
+  "t": "if; when, whenever"
+ },
+ "als": {
+  "t": "when (once, in the past); as; than"
+ },
+ "da|conj": {
+  "t": "as, since, because"
+ },
+ "da": {
+  "t": "there; then; here"
+ },
+ "damit": {
+  "t": "with it; so that"
+ },
+ "obwohl": {
+  "t": "although"
+ },
+ "während": {
+  "t": "while; during"
+ },
+ "bis": {
+  "t": "until; to, up to"
+ },
+ "seit": {
+  "t": "since; for (time)"
+ },
+ "nachdem": {
+  "t": "after (conjunction)"
+ },
+ "bevor": {
+  "t": "before (conjunction)"
+ },
+ "ehe": {
+  "t": "before (conjunction)"
+ },
+ "indem": {
+  "t": "by (doing); while"
+ },
+ "sodass": {
+  "t": "so that"
+ },
+ "so": {
+  "t": "so, like this, thus; then"
+ },
+ "doch": {
+  "t": "but, yet; after all; (particle) really, do …! – adds emphasis or contradicts"
+ },
+ "ja": {
+  "t": "yes; (particle) you know, of course, indeed"
+ },
+ "nein": {
+  "t": "no"
+ },
+ "nicht": {
+  "t": "not"
+ },
+ "schon": {
+  "t": "already; (particle) surely, really, it’s fine"
+ },
+ "noch": {
+  "t": "still; yet; even; another, more (noch ein …)"
+ },
+ "nur": {
+  "t": "only, just"
+ },
+ "auch": {
+  "t": "also, too; even"
+ },
+ "wohl": {
+  "t": "probably, well; (particle) I suppose"
+ },
+ "eben": {
+  "t": "just (now); simply, that’s how it is; even, flat"
+ },
+ "halt": {
+  "t": "simply, just (that’s how it is)"
+ },
+ "mal": {
+  "t": "times (3 mal 2); (particle) just, once – makes requests softer"
+ },
+ "einmal": {
+  "t": "once; one day; (nicht einmal) not even"
+ },
+ "gar": {
+  "t": "at all (gar nicht = not at all); even, quite"
+ },
+ "sehr": {
+  "t": "very, very much"
+ },
+ "zu|part": {
+  "t": "to (before an infinitive: zu gehen)"
+ },
+ "zu|adv": {
+  "t": "too (zu groß); closed"
+ },
+ "zu|prep": {
+  "t": "to, at, for"
+ },
+ "zu": {
+  "t": "to, at; too"
+ },
+ "in": {
+  "t": "in, into"
+ },
+ "an": {
+  "t": "at, on, to"
+ },
+ "auf": {
+  "t": "on, onto; up; open"
+ },
+ "aus": {
+  "t": "out of, from; made of; over, finished"
+ },
+ "bei": {
+  "t": "at, near, with (at someone’s place)"
+ },
+ "mit": {
+  "t": "with"
+ },
+ "nach": {
+  "t": "to (places); after; according to"
+ },
+ "von": {
+  "t": "from, of, by"
+ },
+ "vor": {
+  "t": "in front of, before; ago"
+ },
+ "hinter": {
+  "t": "behind"
+ },
+ "neben": {
+  "t": "next to, beside"
+ },
+ "über": {
+  "t": "over, above; about; via"
+ },
+ "unter": {
+  "t": "under, below; among"
+ },
+ "zwischen": {
+  "t": "between"
+ },
+ "durch": {
+  "t": "through; by"
+ },
+ "für": {
+  "t": "for"
+ },
+ "gegen": {
+  "t": "against; towards, around (time)"
+ },
+ "ohne": {
+  "t": "without"
+ },
+ "um": {
+  "t": "around; at (time); um … zu = in order to"
+ },
+ "wegen": {
+  "t": "because of"
+ },
+ "trotz": {
+  "t": "despite, in spite of"
+ },
+ "statt": {
+  "t": "instead of"
+ },
+ "außer": {
+  "t": "except, apart from"
+ },
+ "gegenüber": {
+  "t": "opposite, towards"
+ },
+ "zum": {
+  "l": "zu + dem",
+  "t": "to the"
+ },
+ "zur": {
+  "l": "zu + der",
+  "t": "to the"
+ },
+ "im": {
+  "l": "in + dem",
+  "t": "in the"
+ },
+ "ins": {
+  "l": "in + das",
+  "t": "into the"
+ },
+ "am": {
+  "l": "an + dem",
+  "t": "at the, on the"
+ },
+ "ans": {
+  "l": "an + das",
+  "t": "to the"
+ },
+ "vom": {
+  "l": "von + dem",
+  "t": "from the, of the"
+ },
+ "beim": {
+  "l": "bei + dem",
+  "t": "at the"
+ },
+ "aufs": {
+  "l": "auf + das",
+  "t": "onto the"
+ },
+ "hier": {
+  "t": "here"
+ },
+ "dort": {
+  "t": "there"
+ },
+ "nun": {
+  "t": "now; well"
+ },
+ "jetzt": {
+  "t": "now"
+ },
+ "dann": {
+  "t": "then"
+ },
+ "immer": {
+  "t": "always; (immer + comparative) more and more"
+ },
+ "nie": {
+  "t": "never"
+ },
+ "niemals": {
+  "t": "never"
+ },
+ "oft": {
+  "t": "often"
+ },
+ "wieder": {
+  "t": "again"
+ },
+ "sofort": {
+  "t": "immediately"
+ },
+ "bald": {
+  "t": "soon"
+ },
+ "gleich": {
+  "t": "right away; same, equal; like"
+ },
+ "ganz": {
+  "t": "whole, entire; quite, completely"
+ },
+ "viel": {
+  "t": "much, a lot; many"
+ },
+ "wenig": {
+  "t": "little, few"
+ },
+ "mehr": {
+  "t": "more; (nicht mehr) no longer"
+ },
+ "gern": {
+  "t": "gladly (gern + verb = to like doing)"
+ },
+ "gerne": {
+  "t": "gladly (gerne + verb = to like doing)"
+ },
+ "sein|verb": {
+  "l": "sein",
+  "t": "to be",
+  "v": "war · ist gewesen"
+ },
+ "haben|verb": {
+  "l": "haben",
+  "t": "to have",
+  "v": "hatte · hat gehabt"
+ },
+ "werden|verb": {
+  "l": "werden",
+  "t": "to become; (future) will; (passive) to be",
+  "v": "wurde · ist geworden"
+ },
+ "können|verb": {
+  "l": "können",
+  "t": "can, to be able to",
+  "v": "konnte · hat gekonnt"
+ },
+ "müssen|verb": {
+  "l": "müssen",
+  "t": "must, to have to",
+  "v": "musste · hat gemusst"
+ },
+ "sollen|verb": {
+  "l": "sollen",
+  "t": "should, to be supposed to",
+  "v": "sollte · hat gesollt"
+ },
+ "wollen|verb": {
+  "l": "wollen",
+  "t": "to want to",
+  "v": "wollte · hat gewollt"
+ },
+ "dürfen|verb": {
+  "l": "dürfen",
+  "t": "may, to be allowed to",
+  "v": "durfte · hat gedurft"
+ },
+ "mögen|verb": {
+  "l": "mögen",
+  "t": "to like; (möchte) would like; may",
+  "v": "mochte · hat gemocht"
+ },
+ "lassen|verb": {
+  "l": "lassen",
+  "t": "to let, to leave; to have something done",
+  "v": "ließ · hat gelassen"
+ },
+ "ihn": {
+  "l": "ihn (← er)",
+  "t": "him; it"
+ },
+ "ihm": {
+  "l": "ihm (← er/es)",
+  "t": "(to) him; (to) it"
+ },
+ "ihnen": {
+  "l": "ihnen (← sie)",
+  "t": "(to) them"
+ },
+ "Ihnen": {
+  "l": "Ihnen (← Sie)",
+  "t": "(to) you (formal)"
+ },
+ "uns": {
+  "t": "us; (to) us; ourselves"
+ },
+ "euch": {
+  "t": "you, (to) you (plural); yourselves"
+ },
+ "mich": {
+  "l": "mich (← ich)",
+  "t": "me; myself"
+ },
+ "mir": {
+  "l": "mir (← ich)",
+  "t": "(to) me; myself"
+ },
+ "dich": {
+  "l": "dich (← du)",
+  "t": "you; yourself (informal)"
+ },
+ "dir": {
+  "l": "dir (← du)",
+  "t": "(to) you; yourself (informal)"
+ },
+ "einander": {
+  "t": "each other"
+ },
+ "ander": {
+  "l": "andere",
+  "t": "other, different"
+ },
+ "letzt": {
+  "l": "letzte",
+  "t": "last"
+ },
+ "jed": {
+  "l": "jeder, jede, jedes",
+  "t": "every, each"
+ },
+ "manch": {
+  "l": "mancher, manche, manches",
+  "t": "some, many a"
+ },
+ "einiger": {
+  "l": "einige",
+  "t": "some, a few"
+ },
+ "einig": {
+  "l": "einige",
+  "t": "some, a few"
+ },
+ "folgender": {
+  "l": "folgende",
+  "t": "following"
+ },
+ "nächst": {
+  "l": "nächste",
+  "t": "next; nearest"
+ },
+ "her": {
+  "t": "here, towards the speaker; ago (lange her = long ago)"
+ },
+ "hin": {
+  "t": "there, away from the speaker"
+ },
+ "herauf": {
+  "t": "up (towards the speaker)"
+ },
+ "hinauf": {
+  "t": "up (away from the speaker)"
+ },
+ "herab": {
+  "t": "down (towards the speaker)"
+ },
+ "hinab": {
+  "t": "down (away from the speaker)"
+ },
+ "umher": {
+  "t": "around, about"
+ },
+ "desto": {
+  "t": "the (je … desto = the … the)"
+ },
+ "je": {
+  "t": "ever; each; (je … desto) the … the"
+ },
+ "entlang": {
+  "t": "along"
+ },
+ "darnach": {
+  "l": "danach",
+  "t": "after that, afterwards (old spelling)"
+ },
+ "es|pron": {
+  "t": "it"
+ },
+ "o": {
+  "t": "oh"
+ },
+ "ach": {
+  "t": "oh, ah, alas"
+ },
+ "nachmittags": {
+  "t": "in the afternoon"
+ },
+ "heut": {
+  "l": "heute",
+  "t": "today"
+ },
+ "heute": {
+  "t": "today"
+ },
+ "gestern": {
+  "t": "yesterday"
+ },
+ "morgen|adv": {
+  "t": "tomorrow"
+ },
+ "wissen|verb": {
+  "l": "wissen",
+  "t": "to know (a fact)",
+  "v": "wusste · hat gewusst"
+ },
+ "kennen|verb": {
+  "l": "kennen",
+  "t": "to know (a person, a place)",
+  "v": "kannte · hat gekannt"
+ },
+ "endlich": {
+  "t": "finally, at last"
+ },
+ "fast": {
+  "t": "almost, nearly"
+ },
+ "plötzlich": {
+  "t": "suddenly"
+ },
+ "zuerst": {
+  "t": "first, at first"
+ },
+ "zuletzt": {
+  "t": "last, finally"
+ },
+ "sogar": {
+  "t": "even"
+ },
+ "zwar": {
+  "t": "admittedly (zwar … aber = it is true … but)"
+ },
+ "freilich": {
+  "t": "of course, admittedly"
+ },
+ "kaum": {
+  "t": "hardly, barely"
+ },
+ "recht": {
+  "t": "right; quite, really"
+ },
+ "allein": {
+  "t": "alone; only; but (old)"
+ },
+ "eigentlich": {
+  "t": "actually, really"
+ },
+ "vielleicht": {
+  "t": "maybe, perhaps"
+ },
+ "wirklich": {
+  "t": "really, real"
+ },
+ "geh": {
+  "l": "gehen",
+  "t": "go! (geh = gehe)"
+ },
+ "seiner": {
+  "l": "sein",
+  "t": "his; its"
+ },
+ "n": {
+  "l": "’n (= ein, einen)",
+  "t": "a, an (spoken short form)"
+ },
+ "Leute|noun": {
+  "l": "Leute",
+  "t": "people",
+  "g": "f",
+  "p": "Leute",
+  "x": "nur Plural"
+ },
+ "Fenster|noun": {
+  "l": "Fenster",
+  "t": "window",
+  "g": "n",
+  "p": "Fenster"
+ },
+ "Alte|noun": {
+  "l": "Alte",
+  "t": "old man / old woman, the old one"
+ },
+ "anfangen|verb": {
+  "l": "anfangen",
+  "t": "to begin, to start",
+  "v": "fing an · hat angefangen"
+ },
+ "Herr|noun": {
+  "l": "Herr",
+  "t": "Mr.; gentleman; lord, master",
+  "g": "m",
+  "p": "Herren"
+ },
+ "Auge|noun": {
+  "l": "Auge",
+  "t": "eye",
+  "g": "n",
+  "p": "Augen"
+ },
+ "hören|verb": {
+  "l": "hören",
+  "t": "to hear; to listen",
+  "v": "hörte · hat gehört"
+ },
+ "rufen|verb": {
+  "l": "rufen",
+  "t": "to call, to shout",
+  "v": "rief · hat gerufen"
+ },
+ "denken|verb": {
+  "l": "denken",
+  "t": "to think",
+  "v": "dachte · hat gedacht"
+ },
+ "machen|verb": {
+  "l": "machen",
+  "t": "to make; to do",
+  "v": "machte · hat gemacht"
+ },
+ "setzen|verb": {
+  "l": "setzen",
+  "t": "to put, to place; (sich setzen) to sit down",
+  "v": "setzte · hat gesetzt"
+ },
+ "geben|verb": {
+  "l": "geben",
+  "t": "to give; (es gibt) there is / there are",
+  "v": "gab · hat gegeben"
+ },
+ "gehen|verb": {
+  "l": "gehen",
+  "t": "to go, to walk; (es geht) it works / it's okay",
+  "v": "ging · ist gegangen"
+ },
+ "erst": {
+  "t": "only, not until; first"
+ },
+ "weit": {
+  "t": "far; wide"
+ },
+ "lieb": {
+  "t": "dear, kind, sweet"
+ },
+ "Mensch|noun": {
+  "l": "Mensch",
+  "t": "human being, person",
+  "g": "m",
+  "p": "Menschen"
+ },
+ "Seite|noun": {
+  "l": "Seite",
+  "t": "side; page",
+  "g": "f",
+  "p": "Seiten"
+ },
+ "König|noun": {
+  "l": "König",
+  "t": "king",
+  "g": "m",
+  "p": "Könige"
+ },
+ "halten|verb": {
+  "l": "halten",
+  "t": "to hold; to stop; to keep",
+  "v": "hielt · hat gehalten"
+ },
+ "tragen|verb": {
+  "l": "tragen",
+  "t": "to carry; to wear",
+  "v": "trug · hat getragen"
+ },
+ "denn|adv": {
+  "t": "then; (in questions) just, actually – softens or adds surprise"
+ },
+ "hinein": {
+  "t": "in, inside (away from the speaker)"
+ },
+ "heraus": {
+  "t": "out (towards the speaker)"
+ },
+ "hinaus": {
+  "t": "out (away from the speaker)"
+ },
+ "herein": {
+  "t": "in (towards the speaker); come in!"
+ },
+ "fort": {
+  "t": "away, off; on (und so fort = and so on)"
+ },
+ "singen|verb": {
+  "l": "singen",
+  "t": "to sing",
+  "v": "sang · hat gesungen"
+ },
+ "Junge|noun": {
+  "l": "Junge",
+  "t": "boy",
+  "g": "m",
+  "p": "Jungen"
+ },
+ "Wagen|noun": {
+  "l": "Wagen",
+  "t": "cart, carriage, wagon; car",
+  "g": "m",
+  "p": "Wagen"
+ },
+ "fahren|verb": {
+  "l": "fahren",
+  "t": "to drive, to ride, to go (by vehicle)",
+  "v": "fuhr · ist gefahren"
+ },
+ "verstehen|verb": {
+  "l": "verstehen",
+  "t": "to understand",
+  "v": "verstand · hat verstanden"
+ },
+ "Boden|noun": {
+  "l": "Boden",
+  "t": "ground, floor; bottom",
+  "g": "m",
+  "p": "Böden"
+ },
+ "Hund|noun": {
+  "l": "Hund",
+  "t": "dog",
+  "g": "m",
+  "p": "Hunde"
+ },
+ "Glück|noun": {
+  "l": "Glück",
+  "t": "luck; happiness",
+  "g": "n"
+ },
+ "Stunde|noun": {
+  "l": "Stunde",
+  "t": "hour; lesson",
+  "g": "f",
+  "p": "Stunden"
+ },
+ "lustig": {
+  "t": "funny, merry, cheerful"
+ },
+ "stark": {
+  "t": "strong; heavy"
+ },
+ "schwer": {
+  "t": "heavy; difficult, hard"
+ },
+ "schlagen|verb": {
+  "l": "schlagen",
+  "t": "to hit, to beat, to strike",
+  "v": "schlug · hat geschlagen"
+ },
+ "Teufel|noun": {
+  "l": "Teufel",
+  "t": "devil",
+  "g": "m",
+  "p": "Teufel"
+ }
+}
