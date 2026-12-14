@@ -160,6 +160,11 @@
   <!-- ============ ADD ============ -->
   <section id="view-add">
     <h1><span id="add-title">Neue Ausgabe</span> <span><small id="head-month"></small><span class="pill hidden" id="sync-pill"></span></span></h1>
+    <div class="card hidden" id="who-ask" style="margin-bottom:12px">
+      <b>Wem gehört dieses Handy?</b>
+      <p class="note" style="margin:4px 0 10px">Einmal wählen: dann sieht man später, wer was erfasst hat.</p>
+      <div class="chips" id="who-ask-chips"></div>
+    </div>
     <div class="card">
       <div class="amount-wrap">
         <span>CHF</span>
@@ -205,7 +210,8 @@
       <strong id="m-name"></strong>
       <button id="m-next" aria-label="Nächster Monat">›</button>
     </div>
-    <div class="total"><div class="big num" id="m-total"></div><small id="m-sub"></small></div>
+    <div class="chips" id="m-who" style="justify-content:center;margin-top:10px"></div>
+    <div class="total"><div class="big num" id="m-total"></div><small id="m-sub"></small><small id="m-split" style="margin-top:2px"></small></div>
     <div class="card" id="m-cats"></div>
     <h2>Alle Ausgaben im Monat</h2>
     <div class="card" style="padding:2px 12px 6px" id="m-list"></div>
@@ -216,6 +222,7 @@
     <h1>Monatsvergleich</h1>
     <div class="chips scroll-chips" id="c-filter"></div>
     <div class="chips" id="c-range" style="margin-top:10px"></div>
+    <div class="chips" id="c-who" style="margin-top:10px"></div>
     <div class="card" style="margin-top:14px">
       <div class="stat" id="c-stat"></div>
       <div class="cmp" id="c-bars"></div>
@@ -240,7 +247,8 @@
         <summary class="note" style="cursor:pointer">Skript in der Tabelle aktualisieren (Jahresübersicht)</summary>
         <ol class="steps note" style="margin-top:10px">
           <li>Code kopieren: <button class="btn small" id="code-copy2">Code kopieren</button></li>
-          <li>In der Tabelle: <b>Erweiterungen → Apps Script</b>, alles löschen, einfügen, speichern 💾. (Neu bereitstellen ist nicht nötig.)</li>
+          <li>In der Tabelle: <b>Erweiterungen → Apps Script</b>, alles löschen, einfügen, speichern 💾.</li>
+          <li><b>Bereitstellen → Bereitstellungen verwalten</b> (Deploy → Manage deployments) → Stift ✏️ → Version: <b>Neue Version</b> → Bereitstellen. Die URL bleibt gleich.</li>
           <li>Die Tabelle neu laden. Oben erscheint das Menü <b>Budget → Jahresübersicht erstellen</b>.</li>
         </ol>
       </details>
@@ -262,6 +270,10 @@
           <p class="error hidden" id="sync-error"></p></li>
       </ol>
     </div>
+
+    <h2>Dieses Handy gehört</h2>
+    <div class="card"><div class="chips" id="s-who"></div>
+      <p class="note" style="margin-bottom:0">Neue Ausgaben von diesem Handy werden mit diesem Namen gespeichert.</p></div>
 
     <h2>Monatsbudget (optional)</h2>
     <div class="card" id="s-budgets"></div>
@@ -316,6 +328,9 @@ const CATS = [
 ];
 const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
 const DEFAULT_STORES = ['Migros', 'Coop', 'Aldi', 'Lidl', 'Denner'];
+const PEOPLE = ['Timor', 'Magi'];
+let me = localStorage.getItem('budget.me') || '';   // who uses this phone (not synced: each phone has its own)
+let who = 'all';                                      // person filter in month and compare views
 const KEY = 'budget.v1';
 
 function load() {
@@ -351,6 +366,7 @@ function fromSheet(e) {
   const c = CATS.find(c => c.name.toLowerCase() === String(e.cat).toLowerCase() || c.id === e.cat);
   const out = { id: e.id, date: e.date, amount: +e.amount, cat: c ? c.id : 'other', created: e.created || 0 };
   if (e.store) out.store = e.store;
+  if (e.by) out.by = String(e.by);
   const note = c ? e.note : [e.cat, e.note].filter(Boolean).join(': ');   // unknown category typed in the sheet
   if (note) out.note = note;
   return out;
@@ -424,6 +440,8 @@ const sum = list => list.reduce((s, e) => s + e.amount, 0);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const parseAmount = s => { const v = parseFloat(String(s).replace(/[’'\s]/g, '').replace(',', '.')); return isFinite(v) ? Math.round(v * 100) / 100 : NaN; };
 const inMonth = ym => db.entries.filter(e => monthOf(e.date) === ym);
+const inMonthW = ym => inMonth(ym).filter(e => who === 'all' || e.by === who);
+const whoChips = () => ['all', ...PEOPLE].map(p => `<button class="chip" data-who="${p}" aria-pressed="${p === who}">${p === 'all' ? 'Alle' : p}</button>`).join('');
 const sortEntries = list => list.slice().sort((a, b) => b.date.localeCompare(a.date) || b.created - a.created);
 const label = e => e.cat === 'groceries' && e.store ? e.store : (e.cat === 'other' && e.note ? e.note : CAT[e.cat].name);
 
@@ -432,6 +450,7 @@ function itemHTML(e, showDate) {
   if (e.cat === 'groceries' && e.store) sub.push(CAT[e.cat].name);
   if (e.note && !(e.cat === 'other')) sub.push(esc(e.note));
   if (e.cat === 'other' && e.note) sub.push('Anderes');
+  if (e.by) sub.push(esc(e.by));
   if (showDate) sub.push(new Date(e.date + 'T12:00').toLocaleDateString('de-CH', { day: 'numeric', month: 'short' }));
   return `<li class="item tap" data-id="${e.id}"><span class="ico">${CAT[e.cat].icon}</span>
     <span class="what"><div>${esc(label(e))}</div><small>${sub.join(' · ')}</small></span>
@@ -563,6 +582,9 @@ $('save').onclick = () => {
   if (form.cat === 'other' && !note) { $('note').focus(); return err('Kurz notieren, wofür es war'); }
   const date = $('date').value || todayISO();
   const entry = { id: form.editing || uid(), date, amount, cat: form.cat, created: Date.now() };
+  const old = form.editing && db.entries.find(x => x.id === form.editing);
+  const by = old ? old.by : me;                      // an edit keeps who entered it
+  if (by) entry.by = by;
   if (store) entry.store = store;
   if (note) entry.note = note;
 
@@ -594,7 +616,10 @@ $('delete-entry').onclick = () => {
   resetForm(); renderAdd();
 };
 
+function setMe(p) { me = p; localStorage.setItem('budget.me', p); toast(`Dieses Handy: ${p} ✓`); render(); }
 function renderAdd() {
+  $('who-ask').classList.toggle('hidden', !!me);
+  if (!me) $('who-ask-chips').innerHTML = PEOPLE.map(p => `<button class="chip" data-me="${p}">${p}</button>`).join('');
   renderCats(); renderStores(); syncForm();
   const m = curMonth();
   $('head-month').innerHTML = `${monthName(m).split(' ')[0]}: ${money(sum(inMonth(m)))}`;
@@ -609,6 +634,7 @@ document.addEventListener('click', e => {
 
 /* ---------- Month ---------- */
 let shownMonth = curMonth();
+$('m-who').onclick = e => { const b = e.target.closest('[data-who]'); if (b) { who = b.dataset.who; renderMonth(); } };
 $('m-prev').onclick = () => { shownMonth = addMonths(shownMonth, -1); renderMonth(); };
 $('m-next').onclick = () => { shownMonth = addMonths(shownMonth, 1); renderMonth(); };
 
@@ -622,13 +648,19 @@ function barRow(name, value, max, budget, extra) {
 }
 
 function renderMonth() {
-  const list = inMonth(shownMonth);
+  const list = inMonthW(shownMonth);
   const total = sum(list);
   $('m-name').textContent = monthName(shownMonth);
   $('m-next').disabled = shownMonth >= curMonth();
   $('m-total').textContent = 'CHF ' + chf(total);
-  const prev = sum(inMonth(addMonths(shownMonth, -1)));
-  const tb = db.budgets.total;
+  const prev = sum(inMonthW(addMonths(shownMonth, -1)));
+  $('m-who').innerHTML = whoChips();
+  $('m-who').classList.toggle('hidden', !db.entries.some(e => e.by));
+  const all = inMonth(shownMonth);
+  $('m-split').textContent = who === 'all' && all.some(e => e.by)
+    ? PEOPLE.map(p => `${p}: CHF ${chf(sum(all.filter(e => e.by === p)))}`).join(' · ') : '';
+  const budgets = who === 'all' ? db.budgets : {};   // budgets are for both together
+  const tb = budgets.total;
   let sub = `${list.length} ${list.length === 1 ? 'Ausgabe' : 'Ausgaben'}`;
   if (tb) sub += ` · CHF ${chf(Math.abs(tb - total))} ${total > tb ? 'über Budget' : 'übrig'}`;
   else if (prev) sub += ` · Vormonat: CHF ${chf(prev)}`;
@@ -644,8 +676,8 @@ function renderMonth() {
   for (const c of CATS) {
     const items = list.filter(e => e.cat === c.id);
     const v = sum(items);
-    if (!v && !db.budgets[c.id]) continue;
-    html += barRow(`${c.icon} ${c.name}`, v, max, db.budgets[c.id]);
+    if (!v && !budgets[c.id]) continue;
+    html += barRow(`${c.icon} ${c.name}`, v, max, budgets[c.id]);
     if (c.id === 'groceries' && items.length) {
       const by = {};
       items.forEach(e => { const k = e.store || 'ohne Angabe'; by[k] = (by[k] || 0) + e.amount; });
@@ -687,11 +719,13 @@ function renderCompare() {
   const fs = filters();
   if (!fs.some(f => f.id === cFilter)) cFilter = 'all';
   $('c-filter').innerHTML = fs.map(f => `<button class="chip" data-f="${esc(f.id)}" aria-pressed="${f.id === cFilter}">${esc(f.name)}</button>`).join('');
+  $('c-who').innerHTML = whoChips();
+  $('c-who').classList.toggle('hidden', !db.entries.some(e => e.by));
   $('c-range').innerHTML = [3, 6, 12].map(n => `<button class="chip" data-r="${n}" aria-pressed="${n === cRange}">${n} Monate</button>`).join('');
 
   const months = [];
   for (let i = 0; i < cRange; i++) months.push(addMonths(curMonth(), -i));
-  const vals = months.map(m => ({ m, v: sum(inMonth(m).filter(e => matches(e, cFilter))) }));
+  const vals = months.map(m => ({ m, v: sum(inMonthW(m).filter(e => matches(e, cFilter))) }));
   const max = Math.max(1, ...vals.map(x => x.v));
   const first = db.entries.length ? db.entries.reduce((a, e) => e.date < a ? e.date : a, '9999').slice(0, 7) : curMonth();
   const full = vals.filter(x => x.m !== curMonth() && x.m >= first);
@@ -709,20 +743,21 @@ function renderCompare() {
   if (cFilter === 'cat:groceries' || cFilter.startsWith('store:')) {
     $('c-table-title').textContent = 'Lebensmittel nach Geschäft';
     const set = new Set();
-    months.forEach(m => inMonth(m).forEach(e => e.cat === 'groceries' && set.add(e.store || 'ohne Angabe')));
+    months.forEach(m => inMonthW(m).forEach(e => e.cat === 'groceries' && set.add(e.store || 'ohne Angabe')));
     cols = [...set].map(s => ({ name: s, fn: e => e.cat === 'groceries' && (e.store || 'ohne Angabe') === s }));
   } else {
     $('c-table-title').textContent = 'Nach Kategorie';
     cols = CATS.map(c => ({ name: c.icon + ' ' + c.name, fn: e => e.cat === c.id }));
   }
-  cols = cols.filter(c => months.some(m => inMonth(m).some(c.fn)));
+  cols = cols.filter(c => months.some(m => inMonthW(m).some(c.fn)));
   if (!cols.length) { $('c-table').innerHTML = '<div class="empty">Noch keine Daten</div>'; return; }
   const th = 'style="padding:6px 8px;font-size:.78rem;color:var(--muted);text-align:left;white-space:nowrap;font-weight:600"';
   const td = 'style="padding:6px 8px;font-size:.85rem;white-space:nowrap;border-top:1px solid var(--line)"';
   $('c-table').innerHTML = `<table style="border-collapse:collapse;width:100%"><tr><th ${th}></th>${cols.map(c => `<th ${th}>${esc(c.name)}</th>`).join('')}</tr>` +
-    months.map(m => `<tr><td ${td}><b>${monthName(m, true)}</b></td>${cols.map(c => { const v = sum(inMonth(m).filter(c.fn)); return `<td ${td}>${v ? `<span class="num">${chf(v)}</span>` : '<span style="color:var(--muted)">–</span>'}</td>`; }).join('')}</tr>`).join('') +
+    months.map(m => `<tr><td ${td}><b>${monthName(m, true)}</b></td>${cols.map(c => { const v = sum(inMonthW(m).filter(c.fn)); return `<td ${td}>${v ? `<span class="num">${chf(v)}</span>` : '<span style="color:var(--muted)">–</span>'}</td>`; }).join('')}</tr>`).join('') +
     '</table>';
 }
+$('c-who').onclick = e => { const b = e.target.closest('[data-who]'); if (b) { who = b.dataset.who; renderCompare(); } };
 $('c-filter').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { cFilter = b.dataset.f; renderCompare(); } };
 $('c-range').onclick = e => { const b = e.target.closest('[data-r]'); if (b) { cRange = +b.dataset.r; renderCompare(); } };
 
@@ -733,6 +768,7 @@ function renderSettings() {
     <input class="field" inputmode="decimal" data-budget="${r.id}" placeholder="—" value="${db.budgets[r.id] || ''}"></label>`).join('');
   $('s-stores').innerHTML = db.stores.map(s => `<span class="chip store-tag">${esc(s)}<button data-del="${esc(s)}" aria-label="Entfernen">×</button></span>`).join('');
   renderSyncSettings();
+  $('s-who').innerHTML = PEOPLE.map(p => `<button class="chip" data-me="${p}" aria-pressed="${p === me}">${p}</button>`).join('');
   const n = db.entries.length;
   $('s-count').textContent = n ? `${n} Ausgaben gespeichert, seit ${new Date(db.entries.reduce((a, e) => e.date < a ? e.date : a, '9999') + 'T12:00').toLocaleDateString('de-CH')}` : '';
 }
@@ -742,6 +778,7 @@ $('s-budgets').onchange = e => {
   if (v > 0) db.budgets[i.dataset.budget] = v; else delete db.budgets[i.dataset.budget];
   persist(); queue(opSettings()); toast('Gespeichert ✓');
 };
+$('who-ask-chips').onclick = $('s-who').onclick = e => { const b = e.target.closest('[data-me]'); if (b) setMe(b.dataset.me); };
 $('s-stores').onclick = e => {
   const b = e.target.closest('[data-del]'); if (!b) return;
   db.stores = db.stores.filter(s => s !== b.dataset.del); persist(); queue(opSettings()); renderSettings();
@@ -766,8 +803,8 @@ async function shareOrDownload(name, text, type) {
 $('backup').onclick = () => shareOrDownload(`budget-backup-${todayISO()}.json`, JSON.stringify(db), 'application/json');
 $('csv').onclick = () => {
   const q = s => `"${String(s ?? '').replace(/"/g, '""')}"`;
-  const lines = [['Datum', 'Kategorie', 'Geschäft', 'Notiz', 'Betrag CHF'].map(q).join(',')];
-  sortEntries(db.entries).reverse().forEach(e => lines.push([e.date, CAT[e.cat].name, e.store, e.note, e.amount.toFixed(2)].map(q).join(',')));
+  const lines = [['Datum', 'Kategorie', 'Geschäft', 'Notiz', 'Betrag CHF', 'Von'].map(q).join(',')];
+  sortEntries(db.entries).reverse().forEach(e => lines.push([e.date, CAT[e.cat].name, e.store, e.note, e.amount.toFixed(2), e.by].map(q).join(',')));
   shareOrDownload(`budget-${todayISO()}.csv`, '﻿' + lines.join('\r\n'), 'text/csv');
 };
 $('restore-btn').onclick = () => $('restore').click();
