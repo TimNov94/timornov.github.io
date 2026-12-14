@@ -149,7 +149,10 @@ function writeSettings(st, s) {
 // Jahresbudgets. Grüne Zeilen füllen sich automatisch aus der App, blaue Zeilen von Hand ausfüllen.
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Budget').addItem('Jahresübersicht erstellen', 'buildOverview').addToUi();
+  SpreadsheetApp.getUi().createMenu('Budget')
+    .addItem('Jahresübersicht erstellen', 'buildOverview')
+    .addItem('Formeln schützen (aktuelle Lasche)', 'protectActive')
+    .addToUi();
 }
 
 const OVERVIEW = [
@@ -290,5 +293,34 @@ function buildOverview() {
   sh.setFrozenRows(2);
   sh.setFrozenColumns(1);
   ss.setActiveSheet(sh);
+  SpreadsheetApp.flush();
+  protectOverview(sh);
   if (ui) ui.alert('Fertig ✓ Die Lasche «' + name + '» ist erstellt.');
+}
+
+// Schützt alles ausser den blauen Feldern. Wer ein geschütztes Feld ändern will, bekommt zuerst
+// eine Warnung und kann abbrechen (Monate vor der App lassen sich so trotzdem von Hand eintragen).
+function protectActive() {
+  const ui = SpreadsheetApp.getUi();
+  const sh = SpreadsheetApp.getActiveSheet();
+  if (!/^\d{4}$/.test(sh.getName())) return ui.alert('Bitte zuerst die Lasche des Jahres öffnen (z. B. «2026»).');
+  const n = protectOverview(sh);
+  ui.alert('Fertig ✓ Formeln und Summen sind geschützt. Frei bleiben ' + n + ' blaue Bereiche zum Ausfüllen.');
+}
+
+function protectOverview(sh) {
+  sh.getProtections(SpreadsheetApp.ProtectionType.SHEET).forEach(p => p.remove());
+  const last = sh.getLastRow();
+  const formulas = sh.getRange(1, 1, last, 14).getFormulas();
+  const free = [];
+  let start = null;
+  for (let r = 1; r <= last + 1; r++) {
+    const f = formulas[r - 1];
+    // a manual row: label, no formulas in the months, and a total formula =SUM(Br:Mr)
+    const manual = f && f[13] === '=SUM(B' + r + ':M' + r + ')' && f.slice(1, 13).every(x => !x);
+    if (manual && start === null) start = r;
+    if (!manual && start !== null) { free.push(sh.getRange(start, 2, r - start, 12)); start = null; }
+  }
+  sh.protect().setDescription('Formeln (Budget-App)').setWarningOnly(true).setUnprotectedRanges(free);
+  return free.length;
 }
