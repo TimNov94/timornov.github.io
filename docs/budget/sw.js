@@ -1,5 +1,5 @@
 // Keeps the app working offline. Bump VERSION after changing any file so phones get the update.
-const VERSION = 'budget-v4';
+const VERSION = 'budget-v5';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png', './sheets-script.js'];
 
 self.addEventListener('install', e => {
