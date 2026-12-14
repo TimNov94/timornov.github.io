@@ -137,6 +137,15 @@
   nav button[aria-current="page"] { color: var(--accent); font-weight: 700; }
   nav button[aria-current="page"] b { filter: none; opacity: 1; }
 
+  .pill { font-size: .78rem; color: var(--muted); background: var(--card); border: 1px solid var(--line);
+    border-radius: 99px; padding: 3px 9px; margin-inline-start: 8px; cursor: pointer; white-space: nowrap; }
+  .pill.err { color: var(--danger); border-color: var(--danger); }
+  ol.steps { padding-inline-start: 20px; margin: 0; }
+  ol.steps li { margin: 0 0 14px; }
+  textarea.code { width: 100%; height: 140px; font: 11px/1.4 ui-monospace, Menlo, monospace; background: var(--bg);
+    color: var(--ink); border: 1.5px solid var(--line); border-radius: 10px; padding: 8px; margin-top: 8px; }
+  .btn.small { display: inline-block; width: auto; padding: 9px 14px; font-size: .9rem; margin-top: 8px; }
+  a.btn { text-align: center; text-decoration: none; }
   .toast { position: fixed; left: 50%; bottom: calc(88px + var(--safe-b)); transform: translateX(-50%) translateY(20px);
     background: var(--ink); color: var(--bg); padding: 10px 14px 10px 18px; border-radius: 12px; display: flex; gap: 14px;
     align-items: center; opacity: 0; pointer-events: none; transition: .2s; z-index: 10; font-size: .95rem; white-space: nowrap; }
@@ -150,7 +159,7 @@
 
   <!-- ============ ADD ============ -->
   <section id="view-add">
-    <h1><span id="add-title">Neue Ausgabe</span> <small id="head-month"></small></h1>
+    <h1><span id="add-title">Neue Ausgabe</span> <span><small id="head-month"></small><span class="pill hidden" id="sync-pill"></span></span></h1>
     <div class="card">
       <div class="amount-wrap">
         <span>CHF</span>
@@ -219,6 +228,33 @@
   <section id="view-settings" class="hidden">
     <h1>Einstellungen</h1>
 
+    <h2>Google Sheets (Synchronisation)</h2>
+    <div class="card" id="sync-on">
+      <p style="margin:0 0 4px"><b id="sync-state"></b></p>
+      <p class="note" style="margin:0" id="sync-detail"></p>
+      <a class="btn" id="sync-open" target="_blank" rel="noopener">Tabelle öffnen</a>
+      <button class="btn ghost" id="sync-now">Jetzt synchronisieren</button>
+      <button class="btn ghost" id="sync-share">Link fürs zweite Handy</button>
+      <p class="note">Der Link verbindet ein anderes Handy mit derselben Tabelle. Nur an euch selbst schicken: wer ihn hat, kann die Ausgaben sehen und ändern.</p>
+      <button class="btn danger" id="sync-off">Verbindung trennen</button>
+    </div>
+    <div class="card" id="sync-setup">
+      <p class="note" style="margin-top:0">Einmal einrichten, am einfachsten am Computer (diese Seite dort im Browser öffnen). Danach den Link an beide Handys schicken.</p>
+      <ol class="steps note">
+        <li>Eine neue Google-Tabelle erstellen: <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> und ihr einen Namen geben, z. B. «Budget».</li>
+        <li>In der Tabelle: <b>Erweiterungen → Apps Script</b>. Den vorhandenen Code löschen, diesen Code einfügen und speichern (💾):<br>
+          <button class="btn small" id="code-copy">Code kopieren</button>
+          <textarea class="code" id="code" readonly></textarea></li>
+        <li><b>Bereitstellen → Neue Bereitstellung</b> → Zahnrad → <b>Web-App</b>.<br>
+          Ausführen als: <b>Ich</b> · Zugriff: <b>Jeder</b> → Bereitstellen → Zugriff autorisieren.<br>
+          Falls Google warnt «App nicht überprüft»: <b>Erweitert → Zu … wechseln</b> (das ist euer eigenes Skript).</li>
+        <li>Die <b>Web-App-URL</b> kopieren und hier einfügen:
+          <input class="field" id="sync-url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" style="margin-top:8px">
+          <button class="btn" id="sync-connect">Verbinden</button>
+          <p class="error hidden" id="sync-error"></p></li>
+      </ol>
+    </div>
+
     <h2>Monatsbudget (optional)</h2>
     <div class="card" id="s-budgets"></div>
 
@@ -233,7 +269,7 @@
 
     <h2>Backup &amp; Export</h2>
     <div class="card">
-      <p class="note" style="margin-top:0">Die Daten sind nur auf diesem Handy gespeichert. Ab und zu ein Backup machen (z. B. per WhatsApp oder Mail an euch selbst schicken).</p>
+      <p class="note" style="margin-top:0" id="backup-note"></p>
       <button class="btn" id="backup">Backup (Datei)</button>
       <button class="btn ghost" id="restore-btn">Backup laden / von anderem Handy zusammenführen</button>
       <input type="file" id="restore" accept=".json,application/json" class="hidden">
@@ -284,6 +320,83 @@ function load() {
 }
 let db = load();
 function persist() { localStorage.setItem(KEY, JSON.stringify(db)); }
+
+/* ---------- Google Sheets sync ----------
+   Every change goes into an outbox; the outbox is sent to the sheet's script, which answers with
+   everything in the sheet. The sheet is the shared truth; changes not yet sent are laid on top. */
+const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+let sync = readJSON('budget.sync', null);          // { url, token, lastSync, sheetUrl }
+let outbox = readJSON('budget.outbox', []);
+let syncState = sync ? 'idle' : 'off', syncErr = '', syncing = false, syncTimer;
+const saveSync = () => sync ? localStorage.setItem('budget.sync', JSON.stringify(sync)) : localStorage.removeItem('budget.sync');
+const saveOutbox = () => localStorage.setItem('budget.outbox', JSON.stringify(outbox));
+
+const opPut = e => ({ op: 'put', entry: Object.assign({}, e, { cat: CAT[e.cat].name }) });
+const opDel = id => ({ op: 'del', id });
+const opSettings = () => ({ op: 'settings', stores: db.stores, budgets: db.budgets });
+function queue(...ops) {
+  if (!sync) return;
+  outbox.push(...ops); saveOutbox(); updateSyncUI();
+  clearTimeout(syncTimer); syncTimer = setTimeout(doSync, 300);
+}
+function fromSheet(e) {
+  if (!e || !e.id || !(e.amount > 0) || !/^\d{4}-\d\d-\d\d$/.test(e.date)) return null;
+  const c = CATS.find(c => c.name.toLowerCase() === String(e.cat).toLowerCase() || c.id === e.cat);
+  const out = { id: e.id, date: e.date, amount: +e.amount, cat: c ? c.id : 'other', created: e.created || 0 };
+  if (e.store) out.store = e.store;
+  const note = c ? e.note : [e.cat, e.note].filter(Boolean).join(': ');   // unknown category typed in the sheet
+  if (note) out.note = note;
+  return out;
+}
+function applyLocal(op) {
+  if (op.op === 'put') { const e = fromSheet(op.entry); if (!e) return; const i = db.entries.findIndex(x => x.id === e.id); i >= 0 ? db.entries[i] = e : db.entries.push(e); }
+  if (op.op === 'del') db.entries = db.entries.filter(x => x.id !== op.id);
+}
+async function doSync() {
+  if (!sync || syncing) return;
+  if (!navigator.onLine) { syncState = 'offline'; updateSyncUI(); return; }
+  syncing = true; syncState = 'busy'; updateSyncUI();
+  const ops = outbox.slice();
+  try {
+    const res = await fetch(sync.url, { method: 'POST', body: JSON.stringify({ token: sync.token, ops }) });
+    const d = await res.json();
+    if (!d.ok) throw new Error(d.error === 'token' ? 'Der Schlüssel passt nicht zum Skript in der Tabelle.' : d.error);
+    if (!sync) return;                                 // disconnected meanwhile
+    outbox = outbox.slice(ops.length); saveOutbox();
+    db.entries = d.entries.map(fromSheet).filter(Boolean);
+    outbox.forEach(applyLocal);
+    if (d.settings && !outbox.some(o => o.op === 'settings')) {
+      if (Array.isArray(d.settings.stores)) db.stores = d.settings.stores;
+      if (d.settings.budgets) db.budgets = d.settings.budgets;
+    }
+    persist();
+    Object.assign(sync, { lastSync: Date.now(), sheetUrl: d.sheetUrl || sync.sheetUrl }); saveSync();
+    syncState = 'ok'; syncErr = '';
+  } catch (e) {
+    syncState = 'error';
+    syncErr = e instanceof TypeError ? 'Keine Verbindung zur Tabelle.' : e.message;
+  } finally { syncing = false; }
+  updateSyncUI();
+  const a = document.activeElement;
+  if (!(view === 'settings' && a && a.tagName === 'INPUT')) render();
+  if (syncState === 'ok' && outbox.length) doSync();
+}
+async function connect(url, token) {
+  sync = { url, token }; saveSync();
+  outbox = [...db.entries.map(opPut), opSettings(), ...outbox.filter(o => o.op !== 'put')]; saveOutbox();
+  await doSync();
+  if (syncState !== 'ok') { const err = syncErr; sync = null; saveSync(); outbox = []; saveOutbox(); syncState = 'off'; syncErr = err; updateSyncUI(); return false; }
+  return true;
+}
+function updateSyncUI() {
+  const pill = $('sync-pill'); if (!pill) return;
+  pill.classList.toggle('hidden', !sync);
+  const n = outbox.length;
+  pill.classList.toggle('err', syncState === 'error');
+  pill.textContent = syncState === 'busy' ? '☁︎ …' : syncState === 'error' ? '☁︎ Fehler' :
+    (syncState === 'offline' || n) ? `☁︎ offline${n ? ' · ' + n : ''}` : '☁︎ ✓';
+}
+
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
 /* ---------- Helpers ---------- */
@@ -434,7 +547,7 @@ $('save').onclick = () => {
       store = $('store-new').value.trim();
       if (!store) return err('Wie heisst das Geschäft?');
       const known = db.stores.find(s => s.toLowerCase() === store.toLowerCase());
-      if (known) store = known; else db.stores.push(store);
+      if (known) store = known; else { db.stores.push(store); queue(opSettings()); }
     }
   }
   const note = $('note').value.trim();
@@ -450,12 +563,14 @@ $('save').onclick = () => {
     entry.created = before.created;
     db.entries[i] = entry;
     persist();
-    toast('Aktualisiert ✓', () => { db.entries[db.entries.findIndex(x => x.id === entry.id)] = before; persist(); render(); });
+    queue(opPut(entry));
+    toast('Aktualisiert ✓', () => { db.entries[db.entries.findIndex(x => x.id === entry.id)] = before; persist(); queue(opPut(before)); render(); });
     resetForm();
   } else {
     db.entries.push(entry);
     persist();
-    toast(`Gespeichert ✓ ${chf(amount)}`, () => { db.entries = db.entries.filter(x => x.id !== entry.id); persist(); render(); });
+    queue(opPut(entry));
+    toast(`Gespeichert ✓ ${chf(amount)}`, () => { db.entries = db.entries.filter(x => x.id !== entry.id); persist(); queue(opDel(entry.id)); render(); });
     resetForm();
   }
   renderAdd();
@@ -465,7 +580,8 @@ $('delete-entry').onclick = () => {
   const i = db.entries.findIndex(x => x.id === form.editing); if (i < 0) return;
   const [removed] = db.entries.splice(i, 1);
   persist();
-  toast('Gelöscht', () => { db.entries.push(removed); persist(); render(); });
+  queue(opDel(removed.id));
+  toast('Gelöscht', () => { db.entries.push(removed); persist(); queue(opPut(removed)); render(); });
   resetForm(); renderAdd();
 };
 
@@ -607,6 +723,7 @@ function renderSettings() {
   $('s-budgets').innerHTML = rows.map(r => `<label class="set-row"><span>${r.name}</span>
     <input class="field" inputmode="decimal" data-budget="${r.id}" placeholder="—" value="${db.budgets[r.id] || ''}"></label>`).join('');
   $('s-stores').innerHTML = db.stores.map(s => `<span class="chip store-tag">${esc(s)}<button data-del="${esc(s)}" aria-label="Entfernen">×</button></span>`).join('');
+  renderSyncSettings();
   const n = db.entries.length;
   $('s-count').textContent = n ? `${n} Ausgaben gespeichert, seit ${new Date(db.entries.reduce((a, e) => e.date < a ? e.date : a, '9999') + 'T12:00').toLocaleDateString('de-CH')}` : '';
 }
@@ -614,16 +731,16 @@ $('s-budgets').onchange = e => {
   const i = e.target.closest('[data-budget]'); if (!i) return;
   const v = parseAmount(i.value);
   if (v > 0) db.budgets[i.dataset.budget] = v; else delete db.budgets[i.dataset.budget];
-  persist(); toast('Gespeichert ✓');
+  persist(); queue(opSettings()); toast('Gespeichert ✓');
 };
 $('s-stores').onclick = e => {
   const b = e.target.closest('[data-del]'); if (!b) return;
-  db.stores = db.stores.filter(s => s !== b.dataset.del); persist(); renderSettings();
+  db.stores = db.stores.filter(s => s !== b.dataset.del); persist(); queue(opSettings()); renderSettings();
 };
 $('s-store-add').onclick = () => {
   const v = $('s-store-new').value.trim(); if (!v) return;
   if (!db.stores.some(s => s.toLowerCase() === v.toLowerCase())) db.stores.push(v);
-  $('s-store-new').value = ''; persist(); renderSettings();
+  $('s-store-new').value = ''; persist(); queue(opSettings()); renderSettings();
 };
 
 async function shareOrDownload(name, text, type) {
@@ -655,7 +772,7 @@ $('restore').onchange = async e => {
     db.entries.push(...add);
     (d.stores || []).forEach(s => { if (typeof s === 'string' && !db.stores.includes(s)) db.stores.push(s); });
     if (d.budgets && !Object.keys(db.budgets).length) db.budgets = d.budgets;
-    persist(); renderSettings();
+    persist(); queue(...add.map(opPut), opSettings()); renderSettings();
     toast(add.length ? `${add.length} Ausgaben hinzugefügt ✓` : 'Keine neuen Ausgaben in der Datei');
   } catch (err) { toast('Diese Datei ist kein Backup dieser App'); }
 };
@@ -666,11 +783,93 @@ $('wipe').onclick = () => {
   toast('Alles gelöscht', () => { db = JSON.parse(before); persist(); render(); });
 };
 
+/* ---------- Sync settings ---------- */
+function setupToken() {
+  let t = localStorage.getItem('budget.setupToken');
+  if (!t) {
+    t = Array.from(crypto.getRandomValues(new Uint8Array(18)), b => b.toString(16).padStart(2, '0')).join('');
+    localStorage.setItem('budget.setupToken', t);
+  }
+  return t;
+}
+let scriptSource = null;
+async function scriptCode() {
+  if (!scriptSource) scriptSource = await (await fetch('sheets-script.js', { cache: 'no-cache' })).text();
+  return scriptSource.replace('__TOKEN__', setupToken());
+}
+function renderSyncSettings() {
+  $('sync-on').classList.toggle('hidden', !sync);
+  $('sync-setup').classList.toggle('hidden', !!sync);
+  $('wipe').classList.toggle('hidden', !!sync);
+  $('backup-note').textContent = sync
+    ? 'Alles ist in der Google-Tabelle gespeichert. Ein Backup als Datei ist trotzdem möglich.'
+    : 'Ohne Google Sheets sind die Daten nur auf diesem Handy gespeichert. Ab und zu ein Backup machen (z. B. per WhatsApp oder Mail an euch selbst schicken).';
+  if (sync) {
+    const t = sync.lastSync ? new Date(sync.lastSync).toLocaleString('de-CH', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : '–';
+    $('sync-state').textContent = syncState === 'error' ? '⚠︎ Synchronisation fehlgeschlagen' : syncState === 'busy' ? 'Synchronisiere …' : 'Verbunden ✓';
+    $('sync-state').style.color = syncState === 'error' ? 'var(--danger)' : '';
+    $('sync-detail').textContent = (syncState === 'error' ? syncErr + ' ' : '') + `Zuletzt synchronisiert: ${t}` +
+      (outbox.length ? ` · ${outbox.length} Änderung(en) warten auf Internet` : '');
+    $('sync-open').classList.toggle('hidden', !sync.sheetUrl);
+    if (sync.sheetUrl) $('sync-open').href = sync.sheetUrl;
+  } else if (!$('code').value) {
+    scriptCode().then(c => $('code').value = c).catch(() => {});
+  }
+}
+$('code-copy').onclick = async () => {
+  const c = await scriptCode();
+  $('code').value = c;
+  try { await navigator.clipboard.writeText(c); toast('Code kopiert ✓'); }
+  catch (e) { $('code').select(); toast('Bitte den Code markieren und kopieren'); }
+};
+$('sync-connect').onclick = async () => {
+  const url = $('sync-url').value.trim();
+  const err = m => { $('sync-error').textContent = m; $('sync-error').classList.remove('hidden'); };
+  $('sync-error').classList.add('hidden');
+  if (!/^https?:\/\/\S+$/.test(url)) return err('Bitte die Web-App-URL einfügen (beginnt mit https://script.google.com/…).');
+  $('sync-connect').disabled = true; $('sync-connect').textContent = 'Verbinde …';
+  const ok = await connect(url, setupToken());
+  $('sync-connect').disabled = false; $('sync-connect').textContent = 'Verbinden';
+  if (ok) { toast('Verbunden ✓'); renderSettings(); }
+  else err(syncErr + ' Prüfen: richtige URL? Zugriff «Jeder»? Code mit Speichern übernommen und neu bereitgestellt?');
+};
+$('sync-now').onclick = async () => { await doSync(); renderSettings(); };
+$('sync-off').onclick = () => {
+  if (outbox.length && !confirm(`${outbox.length} Änderung(en) wurden noch nicht übertragen und gehen in der Tabelle verloren. Trotzdem trennen?`)) return;
+  if (!outbox.length && !confirm('Verbindung zur Google-Tabelle trennen? Die Tabelle bleibt unverändert, die Daten bleiben auf diesem Handy.')) return;
+  sync = null; saveSync(); outbox = []; saveOutbox(); syncState = 'off'; updateSyncUI(); renderSettings();
+};
+$('sync-share').onclick = async () => {
+  const link = location.origin + location.pathname + '#connect=' + btoa(JSON.stringify({ u: sync.url, t: sync.token }));
+  if (navigator.share) { try { await navigator.share({ title: 'Unser Budget', url: link }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(link); toast('Link kopiert ✓'); } catch (e) { prompt('Link kopieren:', link); }
+};
+$('sync-pill').onclick = () => show('settings');
+
+async function connectFromLink() {
+  const m = location.hash.match(/^#connect=(.+)$/);
+  if (!m) return;
+  history.replaceState(null, '', location.pathname);
+  let d; try { d = JSON.parse(atob(decodeURIComponent(m[1]))); } catch (e) { return toast('Der Link ist ungültig'); }
+  if (!d.u || !d.t) return toast('Der Link ist ungültig');
+  if (sync && sync.url === d.u && sync.token === d.t) return toast('Schon verbunden ✓');
+  if (!confirm('Dieses Handy mit eurer Google-Tabelle verbinden?' + (db.entries.length ? ` Die ${db.entries.length} Ausgaben auf diesem Handy werden dabei in die Tabelle übernommen.` : ''))) return;
+  localStorage.setItem('budget.setupToken', d.t);
+  if (await connect(d.u, d.t)) { toast('Verbunden ✓'); render(); }
+  else toast('Verbindung fehlgeschlagen: ' + syncErr);
+}
+
 /* ---------- Start ---------- */
 resetForm();
 render();
 window.addEventListener('storage', () => { db = load(); render(); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); doSync(); } });
+window.addEventListener('online', doSync);
+window.addEventListener('offline', () => { if (sync) { syncState = 'offline'; updateSyncUI(); } });
+setInterval(() => { if (!document.hidden) doSync(); }, 30000);
+updateSyncUI();
+doSync();
+connectFromLink();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
