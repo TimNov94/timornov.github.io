@@ -154,17 +154,19 @@ function writeSettings(st, s) {
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Budget')
     .addItem('Jahresübersicht erstellen', 'buildOverview')
+    .addItem('Aktuelle Lasche aktualisieren', 'upgradeActive')
     .addItem('Formeln schützen (aktuelle Lasche)', 'protectActive')
     .addToUi();
 }
 
+const SUBS = 'Subscriptions (Spotify, Google, Claude …)';
 const OVERVIEW = [
   ['section', 'INCOME', 'in'],
   ['row', 'Salary Magalie'], ['row', 'Salary Timor'], ['row', 'State Benefits'], ['row', 'Investment Income'], ['row', 'Other (gifts?)'],
   ['total', 'Total Income'],
   ['section', 'Household Expenses', 'out'],
   ['row', 'Rent'], ['row', 'Home / Contents Insurance'], ['row', 'Electricity'], ['row', 'Heating'], ['row', 'Mobile Phone'],
-  ['row', 'TV Licence / Cable / Satellite'], ['row', 'Management Fees'], ['row', 'Waste Disposal'], ['row', 'Furniture'],
+  ['row', 'TV Licence / Cable / Satellite'], ['row', SUBS], ['row', 'Management Fees'], ['row', 'Waste Disposal'], ['row', 'Furniture'],
   ['row', 'Repairs'], ['row', 'Other'],
   ['app', 'Other (from app)', 'Anderes'],
   ['app', 'Food (Migros, Coop, Lidl, Aldi)', 'Lebensmittel'],
@@ -296,9 +298,122 @@ function buildOverview() {
   sh.setFrozenRows(2);
   sh.setFrozenColumns(1);
   ss.setActiveSheet(sh);
+  applyFormulas(sh, year);
   SpreadsheetApp.flush();
   protectOverview(sh);
   if (ui) ui.alert('Fertig ✓ Die Lasche «' + name + '» ist erstellt.');
+}
+
+// Bringt eine bestehende Jahres-Lasche auf den neuesten Stand, ohne Eingetragenes zu löschen:
+// fehlende Zeilen (z. B. Abos) werden eingefügt, alle Formeln neu gesetzt, der Kontostand
+// (Balance) startet mit dem Stand Ende Vorjahr, und der Schutz wird erneuert.
+function upgradeActive() {
+  const ui = SpreadsheetApp.getUi();
+  const sh = SpreadsheetApp.getActiveSheet();
+  if (!/^\d{4}$/.test(sh.getName())) return ui.alert('Bitte zuerst die Lasche des Jahres öffnen (z. B. «2027»).');
+  upgradeOverview(sh);
+  ui.alert('Fertig ✓ Die Lasche «' + sh.getName() + '» ist aktualisiert. Eure Einträge sind unverändert.');
+}
+
+function upgradeOverview(sh) {
+  ensureRow(sh, SUBS, 'TV Licence / Cable / Satellite');
+  applyFormulas(sh, parseInt(sh.getName(), 10));
+  SpreadsheetApp.flush();
+  protectOverview(sh);
+}
+
+function ensureRow(sh, label, after) {
+  const labels = sh.getRange(1, 1, sh.getLastRow(), 1).getValues().map(r => String(r[0]).trim());
+  if (labels.indexOf(label) >= 0) return;
+  const r = labels.indexOf(after) + 1;
+  if (!r) return;
+  sh.insertRowAfter(r);
+  sh.getRange(r, 1, 1, 15).copyFormatToRange(sh, 1, 15, r + 1, r + 1);
+  sh.getRange(r + 1, 1).setValue(label);
+}
+
+// Sets every formula of a yearly tab from its labels in column A. Typed numbers stay as they are,
+// also in green rows (months before the app). Rows added by hand inside a section count in its total.
+function applyFormulas(sh, year) {
+  const ss = sh.getParent();
+  const last = sh.getLastRow();
+  const rng = sh.getRange(1, 1, last, 15);
+  const vals = rng.getValues(), forms = rng.getFormulas();
+  const out = vals.map((row, i) => row.map((v, j) => forms[i][j] || v));
+  const L = c => String.fromCharCode(64 + c);
+  const A = 'Ausgaben!';
+  const sumApp = (m, cat, store) => '=SUMIFS(' + A + '$E:$E,' + A + '$B:$B,"' + cat + '"' + (store ? ',' + A + '$C:$C,"' + store + '"' : '') +
+    ',' + A + '$A:$A,">="&DATE(' + year + ',' + m + ',1),' + A + '$A:$A,"<"&DATE(' + year + ',' + (m + 1) + ',1))';
+  const set = (r, c, f) => { out[r - 1][c - 1] = f; };
+  const rowTotals = r => { set(r, 14, '=SUM(B' + r + ':M' + r + ')'); set(r, 15, '=N' + r + '/12'); };
+
+  const sections = {}, items = {};
+  let cur = null;
+  OVERVIEW.forEach(it => {
+    if (it[0] === 'section') { cur = it[1]; sections[cur] = it[2]; items[cur] = {}; }
+    else if (it[1]) items[cur][it[1]] = it;
+  });
+
+  let sec = null, counted = [], food = 0, storeFirst = 0;
+  const inT = [], outT = [];
+  let rIn = 0, rOut = 0, rNet = 0, rBal = 0, rLegend = 0;
+  for (let r = 3; r <= last; r++) {
+    const raw = String(vals[r - 1][0]), label = raw.trim();
+    if (!label) continue;
+    if (sections[label] && sec === null && !rIn) { sec = label; counted = []; food = 0; continue; }
+    if (label.indexOf('Grün =') === 0) { rLegend = r; continue; }
+    if (sec === null) {                                // summary at the bottom
+      if (label === 'Total Income') rIn = r;
+      if (label === 'Total Expenditure') rOut = r;
+      if (label === 'Income after expenses') rNet = r;
+      if (label === 'Balance') rBal = r;
+      continue;
+    }
+    const it = items[sec][label];
+    if (it && it[0] === 'total') {
+      for (let c = 2; c <= 14; c++) set(r, c, counted.length ? '=SUM(' + counted.map(x => L(c) + x).join(',') + ')' : '=0');
+      set(r, 15, '=N' + r + '/12');
+      (sections[sec] === 'in' ? inT : outT).push(r);
+      sec = null;
+      continue;
+    }
+    if (food && /^\s/.test(raw)) {                    // per-shop breakdown under Food, not counted
+      for (let m = 1; m <= 12; m++) set(r, m + 1, label === 'other shops'
+        ? '=' + L(m + 1) + food + (r > storeFirst ? '-SUM(' + L(m + 1) + storeFirst + ':' + L(m + 1) + (r - 1) + ')' : '')
+        : sumApp(m, 'Lebensmittel', label));
+      rowTotals(r);
+      continue;
+    }
+    if (it && it[0] === 'app') {
+      for (let m = 1; m <= 12; m++) if (forms[r - 1][m] || vals[r - 1][m] === '') set(r, m + 1, sumApp(m, it[2]));
+    }
+    food = it && it[0] === 'app' && it[2] === 'Lebensmittel' ? r : 0;
+    storeFirst = r + 1;
+    rowTotals(r);
+    counted.push(r);
+  }
+
+  let prevRef = null;
+  const prev = ss.getSheetByName(String(year - 1));
+  if (prev) {
+    const pl = prev.getRange(1, 1, prev.getLastRow(), 1).getValues().map(x => String(x[0]).trim());
+    const pr = pl.lastIndexOf('Balance') + 1;
+    if (pr) prevRef = "IFERROR('" + (year - 1) + "'!M" + pr + ',0)';
+  }
+  const line = (r, f) => { if (!r) return; for (let c = 2; c <= 14; c++) set(r, c, f(L(c))); set(r, 15, '=N' + r + '/12'); };
+  line(rIn, c => inT.length ? '=' + inT.map(x => c + x).join('+') : '=0');
+  line(rOut, c => outT.length ? '=' + outT.map(x => c + x).join('+') : '=0');
+  if (rIn && rOut) line(rNet, c => '=' + c + rIn + '-' + c + rOut);
+  if (rBal && rNet) {
+    set(rBal, 2, '=' + (prevRef ? prevRef + '+' : '') + 'B' + rNet);
+    for (let c = 3; c <= 13; c++) set(rBal, c, '=' + L(c - 1) + rBal + '+' + L(c) + rNet);
+    set(rBal, 14, '=M' + rBal);
+    set(rBal, 15, '');
+  }
+  if (rLegend) set(rLegend, 1, 'Grün = automatisch aus der App (Lasche «Ausgaben»).  Blau = von Hand ausfüllen.  ' +
+    'Monate vor der App dürfen auch in grünen Feldern von Hand überschrieben werden.' +
+    (prevRef ? '  Balance startet mit dem Stand Ende ' + (year - 1) + '.' : ''));
+  sh.getRange(3, 1, last - 2, 15).setValues(out.slice(2));   // rows 1–2 (title, months) stay untouched
 }
 
 // Schützt alles ausser den blauen Feldern. Wer ein geschütztes Feld ändern will, bekommt zuerst
