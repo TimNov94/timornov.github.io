@@ -1,2 +1,10 @@
 tools/lesen/cache/
 __pycache__/
+
+# Private: never upload these to the public repository
+my-files/
+.claude/
+.env*
+*.key
+*.pem
+~$*

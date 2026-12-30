@@ -246,6 +246,9 @@ main {
     transition: opacity 2s ease-in-out;
 }
 .hero img.is-active.is-loaded { opacity: 1; }
+/* Only the active photo is ever visible: without this, the general ".fade.is-loaded" rule would
+   also show the waiting photo, which would then cover the one whose name is written on the page */
+.hero img.fade:not(.is-active), .tall img.fade:not(.is-active) { opacity: 0; }
 /* A very slow zoom on the photo being shown ("Ken Burns"), which makes the opening feel alive */
 .hero img.is-active.is-loaded, .hero img.is-leaving {
     transform: scale(1.08);
@@ -565,6 +568,13 @@ main:has(> .tall:last-child) + .site-footer { margin-top: -90px; position: relat
 /* ---------- 9. Contact ---------- */
 .contact { max-width: 640px; margin: 0 auto; text-align: center; }
 .contact .lead { margin-bottom: 40px; }
+.contact-email { margin: 0 0 20px; overflow-wrap: anywhere; }
+.contact-email a {
+    font-family: var(--serif-display); font-weight: 300; font-size: clamp(1.5rem, 4vw, 2.3rem); letter-spacing: 1px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--accent); transition: color 0.3s;
+}
+.contact-email a:hover { color: var(--accent-light); }
+.back-links { margin-top: 30px !important; }
 .contact form { display: flex; flex-direction: column; gap: 30px; text-align: left; margin-top: 20px; }
 .field label { display: block; margin-bottom: 4px; }
 .field input, .field textarea {

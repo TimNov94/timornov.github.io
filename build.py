@@ -267,6 +267,16 @@ def count_label(lang, n, one, many):
 
 
 # ---------------------------------------------------------------- layout
+def csp():
+    """The list of places the browser may load things from. Anything else, such as a script
+    someone managed to sneak in, is refused by the visitor's browser."""
+    form = '/'.join(site['form_endpoint'].split('/')[:3])  # the form service, once there is one
+    return '; '.join([
+        "default-src 'none'", "script-src 'self'", "img-src 'self' data:",
+        "style-src 'self' https://fonts.googleapis.com", 'font-src https://fonts.gstatic.com',
+        f"connect-src 'self' {form}".strip(), f"form-action 'self' {form}".strip(), "base-uri 'none'"])
+
+
 def layout(lang, key, title, description, body, root=None, share_image=None, body_class=''):
     t = T[lang]
     if root is None:
@@ -298,6 +308,8 @@ def layout(lang, key, title, description, body, root=None, share_image=None, bod
 <html lang="{lang}" class="no-js">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{csp()}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(description)}">
@@ -730,7 +742,9 @@ def build_contact(lang):
   <p class="form-status" role="status" aria-live="polite"></p>
 </form>'''
     else:
-        form = f'<p class="notice">{esc(t["form_soon"])}</p>'
+        form = '' if site.get('email') else f'<p class="notice">{esc(t["form_soon"])}</p>'
+    if site.get('email'):
+        form = f'<p class="contact-email"><a href="mailto:{esc(site["email"])}">{esc(site["email"])}</a></p>\n  {form}'
     rel = chapter_picture('contact')
     body = f'''{cover(root, t['contact_title'], rel, eyebrow=f"{t['home_base']} · {HOME_COORDS}", short=True)}
 <div class="contact">
@@ -757,7 +771,7 @@ def build_404():
   {page_head(t['notfound_title'])}
   <p>{esc(t['notfound_text'])}</p>
   <p lang="de">{esc(T['de']['notfound_text'])}</p>
-  <p style="margin-top:30px"><a href="{base}">{esc(t['back_home'])}</a> · <a href="{base}de/" lang="de">{esc(T['de']['back_home'])}</a></p>
+  <p class="back-links"><a href="{base}">{esc(t['back_home'])}</a> · <a href="{base}de/" lang="de">{esc(T['de']['back_home'])}</a></p>
 </div>'''
     page = layout('en', '404', t['notfound_title'], t['notfound_text'], body, root=base)
     (DOCS / '404.html').write_text(page.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1), 'utf-8')
