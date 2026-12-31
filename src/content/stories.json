@@ -1,5 +1,39 @@
 [
   {
+    "slug": "desert-awakens-kenya",
+    "journey": "kenya",
+    "cover": "",
+    "photos": [],
+    "quote": {
+      "en": "I promised myself that I would always take the picture with my eyes first.",
+      "de": "Ich habe mir versprochen, den Moment immer zuerst mit den Augen zu fotografieren."
+    },
+    "title": {
+      "en": "When the Desert Awakens",
+      "de": "Wenn die Wüste erwacht"
+    },
+    "place": {
+      "en": "Lodwar, northwest Kenya · December 2019",
+      "de": "Lodwar, Nordwestkenia · Dezember 2019"
+    },
+    "text": {
+      "en": [
+        "Roy and I were sleeping in a cheap hostel, in a room with two single beds. Behind us was a two-day journey to the western side of Lake Turkana in Kenya, not far from the Ugandan border. I woke up very early. Roy did not want to come along and watch the town of Lodwar wake up, so I went out alone, about an hour before sunrise, with my small tripod, my camera and a bag of nuts.",
+        "An old local man gave me a lift on his motorbike to the centre of town. From there I climbed a small hill on the northern edge of Lodwar, where an enormous statue of Jesus looks south over the open desert. The ride and the climb woke me up, and gave me good energy for a new day on our way to the adventures we had come to Africa for.",
+        "It was very quiet. I stood there alone and watched a red sunrise above the dust in the air, which made the landscape beautiful and strange.",
+        "I promised myself that I would always take the picture with my eyes first, and only if there was time left, and I wanted to, would I take out the camera. It is one of the things that taught me to value beautiful moments in places I may never see again.",
+        "A short meditation as the sun began to rise, and then I took out the camera, for just a few minutes. That is how the photograph of that morning was made: between the rays of the rising sun, in this quiet landscape, only a few hundred metres from a town waking up to a new day."
+      ],
+      "de": [
+        "Roy und ich schliefen in einem billigen Hostel, in einem Zimmer mit zwei Einzelbetten. Hinter uns lag eine zweitägige Reise an die Westseite des Turkanasees in Kenia, nicht weit von der Grenze zu Uganda. Ich wachte sehr früh auf. Roy wollte nicht mitkommen, um zu erleben, wie die Stadt Lodwar erwacht. Also ging ich allein los, etwa eine Stunde vor Sonnenaufgang, mit dem kleinen Stativ, der Kamera und einem Beutel Nüsse.",
+        "Ein alter Einheimischer nahm mich auf seinem Motorrad mit ins Stadtzentrum. Von dort stieg ich zu Fuss auf einen kleinen Hügel im Norden der Stadt, wo eine riesige Jesus-Statue nach Süden über die offene Wüste blickt. Die Fahrt und der Aufstieg machten mich wach und gaben mir gute Energie für einen neuen Tag auf dem Weg zu den Abenteuern, für die wir nach Afrika gekommen waren.",
+        "Es war sehr still. Ich stand allein da und sah zu, wie die Sonne rot über dem Staub in der Luft aufging, der die Landschaft schön und ungewohnt machte.",
+        "Ich habe mir versprochen, den Moment immer zuerst mit den Augen zu fotografieren und die Kamera erst dann hervorzuholen, wenn noch Zeit bleibt und ich es möchte. Das gehört zu den Dingen, die mich gelehrt haben, schöne Momente an Orten zu schätzen, die ich vielleicht nie wiedersehen werde.",
+        "Eine kurze Meditation, während die Sonne aufzugehen begann, dann holte ich für wenige Minuten die Kamera hervor. So entstand das Bild jenes Morgens: zwischen den Strahlen der aufgehenden Sonne, in dieser stillen Landschaft, nur ein paar Hundert Meter von der Stadt entfernt, die zu einem neuen Tag erwacht."
+      ]
+    }
+  },
+  {
     "slug": "rhododendron-festival-bhutan",
     "journey": "bhutan",
     "cover": "",

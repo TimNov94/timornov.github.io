@@ -20,6 +20,13 @@
       "de": "Dschelada-Herden am Rand der Steilwand, Kaffeezeremonien in rauchigen Berghäusern und Gesichter, die ich nicht vergessen werde."
     }
   },
+  "kenya": {
+    "name": { "en": "Kenya", "de": "Kenia" },
+    "region": { "en": "Turkana, the northwest", "de": "Turkana, der Nordwesten" },
+    "coords": "3.12°N · 35.60°E",
+    "cover": "",
+    "intro": { "en": "", "de": "" }
+  },
   "antarctica": {
     "name": { "en": "Antarctica", "de": "Antarktis" },
     "region": { "en": "The Antarctic Peninsula", "de": "Antarktische Halbinsel" },

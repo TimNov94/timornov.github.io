@@ -473,6 +473,10 @@ def journey_card(root, lang, j):
 </a>'''
 
 
+# Two story cards side by side, or three when the stories fill whole rows of three
+STORY_CARDS = 'cards' if len(stories) % 3 == 0 else 'cards two'
+
+
 def story_card(root, lang, s):
     t = T[lang]
     if s.get('cover'):
@@ -573,7 +577,7 @@ def build_home(lang):
 
 <section class="reveal" aria-labelledby="s-title">
   <h2 class="section-title" id="s-title">{esc(t['stories'])}</h2>
-  <div class="cards two">
+  <div class="{STORY_CARDS}">
 {''.join(story_card(root, lang, s) for s in stories)}
   </div>
 </section>
@@ -652,7 +656,7 @@ def build_stories(lang):
     rel = chapter_picture('stories')
     eyebrow = count_label(lang, len(stories), 'story_one', 'story_many')
     body = f'''{cover(root, t['stories'], rel, eyebrow=eyebrow, sub=t['stories_intro'], short=True)}
-<div class="cards two">
+<div class="{STORY_CARDS}">
 {''.join(story_card(root, lang, s) for s in stories)}
 </div>
 {next_chapter(root, lang, 'stories')}'''
